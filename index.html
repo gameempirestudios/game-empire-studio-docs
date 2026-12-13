@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Empire Studio | Commercial Game Templates — Official Documentation</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-active: #38bdf8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 270px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 28px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.brand {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(56,189,248,0.15);
+  color: var(--sidebar-active);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.brand h1 { font-size: 19px; color: #ffffff; line-height: 1.25; }
+.brand p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.nav-group {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 16px 12px 6px;
+}
+.nav-group:first-of-type { margin-top: 0; }
+.nav-list { list-style: none; }
+.nav-list li { margin-bottom: 4px; }
+.nav-list a {
+  display: block;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-list a:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+
+.main {
+  margin-left: 270px;
+  flex: 1;
+  padding: 40px 48px 80px;
+  max-width: 1060px;
+}
+.hero {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 36px;
+  border-radius: 14px;
+  margin-bottom: 32px;
+}
+.hero h2 { font-size: 28px; margin-bottom: 10px; color: #fff; border: none; padding: 0; }
+.hero p { color: #cbd5e1; font-size: 15px; max-width: 740px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.meta-pill {
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 21px;
+  color: #0f172a;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+p { margin-bottom: 12px; font-size: 15px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+.game-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.game-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+.status-badge.live { background: #dcfce7; color: #15803d; }
+.status-badge.soon { background: #e2e8f0; color: #475569; }
+.game-card h3 { font-size: 20px; color: #0f172a; margin-bottom: 8px; }
+.game-card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.engine-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: #334155;
+}
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn-primary {
+  display: block;
+  text-align: center;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+.sub-links {
+  display: flex;
+  gap: 8px;
+}
+.btn-secondary {
+  flex: 1;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.badge-disabled {
+  display: block;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  padding: 11px 16px;
+  border-radius: 8px;
+}
+
+.standards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.standard-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f8fafc;
+}
+.standard-box h4 { font-size: 14.5px; color: #0f172a; margin-bottom: 5px; }
+.standard-box p { font-size: 13px; color: var(--muted); margin: 0; }
+
+.callout {
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.success { border-left-color: var(--success); background: var(--success-soft); }
+.callout strong { display: block; margin-bottom: 4px; color: #0f172a; }
+
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { position: relative; width: 100%; height: auto; padding: 20px; }
+  .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-list li { margin: 0; }
+  .nav-group { width: 100%; }
+  .main { margin-left: 0; padding: 22px 18px 60px; }
+  section { padding: 20px; }
+}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge">Official Docs Portal</span>
+      <h1>Game Empire Studio</h1>
+      <p>Multi-Engine Game Templates<br/>Godot 4 &bull; Unity 6 &bull; GameMaker</p>
+    </div>
+
+    <div class="nav-group">Game Templates</div>
+    <ul class="nav-list">
+      <li><a href="hippo-jump/index.html">Hippo Jump (All Engines)</a></li>
+      <li><a href="hippo-jump/godot.html">&nbsp;&nbsp;&bull; Godot 4 Edition</a></li>
+      <li><a href="hippo-jump/unity.html">&nbsp;&nbsp;&bull; Unity 6 Edition</a></li>
+    </ul>
+
+    <div class="nav-group">Studio Portal</div>
+    <ul class="nav-list">
+      <li><a href="#templates">1. Browse Templates</a></li>
+      <li><a href="#architecture">2. Studio Standards</a></li>
+      <li><a href="#live-demos">3. Live Google Play Demos</a></li>
+      <li><a href="#support">4. Buyer Support</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h2>Game Empire Studio | Documentation Portal</h2>
+      <p>Welcome to the official technical documentation hub for our commercial mobile game templates. Select your game template and target engine below for step-by-step setup, reskinning guides, AdMob &amp; In-App Purchase configuration, and store build checklists.</p>
+      <div class="meta-row">
+        <span class="meta-pill">Godot 4.7+ (GDScript)</span>
+        <span class="meta-pill">Unity 6 LTS (C#)</span>
+        <span class="meta-pill">GameMaker (GML)</span>
+        <span class="meta-pill">AdMob + UMP + IAP</span>
+        <span class="meta-pill">Clean Modular Architecture</span>
+      </div>
+    </div>
+
+    <section id="templates">
+      <h2>1. Game Templates</h2>
+      <p>Choose a template below to open its engine selector or jump straight to your engine's manual:</p>
+
+      <div class="game-grid">
+        <div class="game-card">
+          <div>
+            <span class="status-badge live">Available Now</span>
+            <h3>Hippo Jump</h3>
+            <p>Portrait 2D vertical arcade platformer with 300 levels (3 modes &times; 100), star ratings, coin economy, item &amp; skin shop, lucky wheel, 30-day daily bonus, 30 achievements, and reactive mascot.</p>
+            <div class="tag-row">
+              <span class="engine-pill">Godot 4 (v1.0.3)</span>
+              <span class="engine-pill">Unity 6 (v1.0.0)</span>
+              <span class="engine-pill">EN / ES / PT</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="hippo-jump/index.html">Open Hippo Jump Documentation &rarr;</a>
+            <div class="sub-links">
+              <a class="btn-secondary" href="hippo-jump/godot.html">Godot 4 Manual</a>
+              <a class="btn-secondary" href="hippo-jump/unity.html">Unity 6 Manual</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div>
+            <span class="status-badge soon">In Preparation</span>
+            <h3>Search Word Pro</h3>
+            <p>Complete offline word search puzzle game template featuring procedural grid generation, category &amp; difficulty progression, 30-day daily reward, achievements, and multi-language word lists.</p>
+            <div class="tag-row">
+              <span class="engine-pill">Godot 4</span>
+              <span class="engine-pill">Unity 6</span>
+              <span class="engine-pill">GameMaker</span>
+              <span class="engine-pill">EN / ES / PT</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="badge-disabled">Documentation Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>2. Studio Engineering Standards</h2>
+      <p>Every template published by Game Empire Studio follows the same production-ready architecture across engines:</p>
+      <div class="standards-grid">
+        <div class="standard-box">
+          <h4>Single-Asset Tuning</h4>
+          <p>All gameplay physics, economy values, colors, and feature switches live in one Inspector config asset.</p>
+        </div>
+        <div class="standard-box">
+          <h4>Zero-Setup Safe Mode</h4>
+          <p>Built-in mock providers simulate ads, purchases, and leaderboards in the Editor with zero SDK errors.</p>
+        </div>
+        <div class="standard-box">
+          <h4>Policy-Safe Monetization</h4>
+          <p>AdMob Banner, throttled Interstitials, opt-in Rewarded ads, Google UMP consent, and Remove Ads IAP.</p>
+        </div>
+        <div class="standard-box">
+          <h4>Automated Test Suites</h4>
+          <p>Unit and integration smoke tests verify core rules, save migration, and economy balance before store upload.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-demos">
+      <h2>3. Live Google Play Demos</h2>
+      <div class="callout success">
+        <strong>Test Our Published Releases on Android</strong>
+        Play <strong>Hippo Jumping</strong> live on Google Play: <a href="https://play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump</a>.<br/>
+        <small><em>Brand note: <b>Game Empire Studio</b> (source-code template brand) and <b>Harpia Studio Games</b> (Google Play publishing label) are owned and operated by the same sole developer and copyright holder.</em></small>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2>4. Buyer Support</h2>
+      <p>Purchased one of our templates on CodeCanyon or the Unity Asset Store and need technical help? Reach out with your purchase code, template name, engine version, and target platform:</p>
+      <div class="callout">
+        <strong>Developer Support Email</strong>
+        <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Game Empire Studio (Mobile Publishing Label: Harpia Studio Games). All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hippo Jump | Godot 4 Arcade Platformer Game Template — Documentation</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-active: #38bdf8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --code-bg: #1e293b;
+  --code-text: #e2e8f0;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 270px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 28px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.brand {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(56,189,248,0.15);
+  color: var(--sidebar-active);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.brand h1 { font-size: 19px; color: #ffffff; line-height: 1.25; }
+.brand p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.nav-list { list-style: none; }
+.nav-list li { margin-bottom: 4px; }
+.nav-list a {
+  display: block;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-list a:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+
+.main {
+  margin-left: 270px;
+  flex: 1;
+  padding: 40px 48px 80px;
+  max-width: 1060px;
+}
+.hero {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 36px;
+  border-radius: 14px;
+  margin-bottom: 32px;
+}
+.hero h2 { font-size: 28px; margin-bottom: 10px; color: #fff; border: none; padding: 0; }
+.hero p { color: #cbd5e1; font-size: 15px; max-width: 720px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.meta-pill {
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 21px;
+  color: #0f172a;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 16px; color: #1e293b; margin: 20px 0 8px; }
+p { margin-bottom: 12px; font-size: 15px; }
+ul, ol { margin: 8px 0 16px 22px; font-size: 15px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 16px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+pre code { background: transparent; color: inherit; padding: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+
+.callout {
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 14px 0 18px;
+  font-size: 14px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout.success { border-left-color: var(--success); background: var(--success-soft); }
+.callout strong { display: block; margin-bottom: 4px; color: #0f172a; }
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.screenshot-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+  text-align: center;
+}
+.screenshot-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+.screenshot-card figcaption {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+}
+.faq-item h4 {
+  font-size: 15px;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+.faq-item p {
+  font-size: 14px;
+  margin-bottom: 0;
+  color: #334155;
+}
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.engine-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f8fafc;
+}
+.engine-card h4 { font-size: 15px; color: #0f172a; margin-bottom: 6px; }
+.engine-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.badge-soon {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { position: relative; width: 100%; height: auto; padding: 20px; }
+  .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-list li { margin: 0; }
+  .main { margin-left: 0; padding: 22px 18px 60px; }
+  section { padding: 20px; }
+}
+.nav-group { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin: 16px 12px 6px; }
+.nav-group:first-of-type { margin-top: 0; }
+.steps { counter-reset: step; list-style: none; margin-left: 0; }
+.steps > li { position: relative; padding-left: 40px; margin-bottom: 14px; }
+.steps > li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps > li > strong:first-child { display: block; }
+.path { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; color: #334155; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.two-col > div { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: #f8fafc; }
+.two-col h4 { font-size: 14px; margin-bottom: 6px; color: #0f172a; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tag.off { background: #fee2e2; color: #b91c1c; }
+.tag.on { background: #dcfce7; color: #15803d; }
+.sheet-demo { display: flex; gap: 6px; margin: 10px 0; }
+.sheet-demo div { border: 2px dashed #94a3b8; border-radius: 4px; font-size: 11px; color: #475569; display: flex; align-items: flex-end; justify-content: center; padding: 4px; background: #fff; }
+.faq-item ul { font-size: 14px; margin: 6px 0 0 18px; color: #334155; }
+.faq-item ul li { margin-bottom: 4px; }
+.toc-note { font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .nav-group { width: 100%; } }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div style="display:flex;gap:12px;margin-bottom:10px;font-size:12px;">
+        <a href="../index.html" style="color:#38bdf8;text-decoration:none;">&larr; Studio Portal</a>
+        <span style="color:#475569;">|</span>
+        <a href="index.html" style="color:#38bdf8;text-decoration:none;">All Engines</a>
+      </div>
+      <span class="brand-badge">Godot 4 Edition • v1.0.3</span>
+      <h1>Hippo Jump</h1>
+      <p>Godot 4 Arcade Platformer Game Template<br/>by Game Empire Studio</p>
+    </div>
+    <div class="nav-group">Getting started</div>
+    <ul class="nav-list">
+      <li><a href="#overview">1. Overview &amp; Live Demo</a></li>
+      <li><a href="#screenshots">2. Screenshots</a></li>
+      <li><a href="#quickstart">3. Quick Start &amp; Package Contents</a></li>
+      <li><a href="#architecture">4. Structure &amp; Architecture</a></li>
+    </ul>
+    <div class="nav-group">Customize</div>
+    <ul class="nav-list">
+      <li><a href="#config">5. GameConfig &amp; Feature Switches</a></li>
+      <li><a href="#reskinning">6. Reskinning Overview</a></li>
+      <li><a href="#sprites">7. Swapping Gameplay Sprites (no code)</a></li>
+      <li><a href="#localization">8. Languages</a></li>
+    </ul>
+    <div class="nav-group">For developers</div>
+    <ul class="nav-list">
+      <li><a href="#gdscript-examples">9. GDScript Examples</a></li>
+      <li><a href="#save-data">10. Save Data &amp; Migration</a></li>
+      <li><a href="#tests">11. Running the Tests</a></li>
+    </ul>
+    <div class="nav-group">Monetization &amp; services</div>
+    <ul class="nav-list">
+      <li><a href="#plugins">12. Plugin Binaries</a></li>
+      <li><a href="#admob-ids">13. AdMob IDs (where to put yours)</a></li>
+      <li><a href="#ad-policy">14. Ad Rules at Runtime</a></li>
+      <li><a href="#iap">15. Remove Ads IAP</a></li>
+      <li><a href="#social">16. Google Play Games</a></li>
+    </ul>
+    <div class="nav-group">Publishing</div>
+    <ul class="nav-list">
+      <li><a href="#export-android">17. Export: Android</a></li>
+      <li><a href="#export-ios">18. Export: iOS + StoreKit IAP</a></li>
+      <li><a href="#export-web">19. Export: Web</a></li>
+    </ul>
+    <div class="nav-group">Help</div>
+    <ul class="nav-list">
+      <li><a href="#troubleshooting">20. Troubleshooting</a></li>
+      <li><a href="#credits">21. Credits &amp; Licenses</a></li>
+      <li><a href="#support">22. Support &amp; Changelog</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="hero" id="overview">
+      <h2>Hippo Jump | Godot 4 Arcade Platformer Game Template</h2>
+      <p>A complete portrait 2D vertical jumper for Godot 4: 3 modes &times; 100 levels, star rating, coin economy, item and skin shop, lucky wheel, 30-day daily reward, 30 achievements, reactive mascot, AdMob (banner, interstitial, rewarded) with Google UMP consent, Remove Ads in-app purchase, Google Play Games and English / Spanish / Portuguese localization.</p>
+      <div class="meta-row">
+        <span class="meta-pill">Version: v1.0.3</span>
+        <span class="meta-pill">Engine: Godot 4.7.x (GDScript)</span>
+        <span class="meta-pill">Targets: Android / iOS / Web</span>
+        <span class="meta-pill">AdMob + IAP</span>
+        <span class="meta-pill">Languages: EN / ES / PT</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Overview &amp; Live Demo</h2>
+      <p>Thank you for purchasing <strong>Hippo Jump (Godot 4 Edition)</strong> by <strong>Game Empire Studio</strong>. The sample game inside the template is called <em>Hippo Jumping</em>; you are expected to rename and reskin it.</p>
+      <p>How the project is organised, in one sentence: <strong>game rules live in plain GDScript classes with no nodes</strong> (<code>scripts/core/</code>), <strong>every tunable value lives in one Inspector resource</strong> (<code>resources/default_config.tres</code>), and <strong>ads, purchases and leaderboards sit behind autoloads with safe mock fallbacks</strong>, so the game runs in the editor with zero setup.</p>
+      <div class="callout success">
+        <strong>Live Android Demo (Google Play)</strong>
+        Play the published build: <a href="https://play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump" target="_blank" rel="noopener noreferrer">Hippo Jumping on Google Play</a>.<br/>
+        <small><em>Brand note: <b>Game Empire Studio</b> (template publishing brand) and <b>Harpia Studio Games</b> (Google Play publishing label) are owned and operated by the same sole developer and copyright holder.</em></small>
+      </div>
+      <h3>Requirements</h3>
+      <table>
+        <thead><tr><th>To&hellip;</th><th>You need</th></tr></thead>
+        <tbody>
+          <tr><td>Open, edit and play in the editor / desktop / Web</td><td>Godot <strong>4.7.x</strong> standard build (developed and tested on 4.7.2 stable). No C# / .NET, no plugin binaries, no accounts.</td></tr>
+          <tr><td>Export to Android</td><td>Godot export templates, Android SDK, JDK 17, the plugin binaries (<a href="#plugins">section 12</a>). Step by step: <a href="#export-android">section 17</a>.</td></tr>
+          <tr><td>Export to iOS</td><td>A Mac with Xcode, an Apple Developer Program membership, the AdMob iOS binaries and a StoreKit plugin. Step by step, including the recommended StoreKit plugin: <a href="#export-ios">section 18</a>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="screenshots">
+      <h2>2. Screenshots</h2>
+      <p>The main screens included out of the box:</p>
+      <div class="screenshot-grid">
+        <figure class="screenshot-card"><img src="screenshots/01_main_menu.jpg" alt="Main Menu screen" /><figcaption>Main Menu</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/02_gameplay.jpg" alt="Gameplay HUD screen" /><figcaption>Gameplay &amp; HUD</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/03_win.jpg" alt="Level complete popup" /><figcaption>Level Complete</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/04_levels.jpg" alt="Level selection grid" /><figcaption>Level Select &amp; Stars</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/05_shop_skins.jpg" alt="Shop and skins screen" /><figcaption>Shop, Skins &amp; Remove Ads</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/06_lucky_wheel.jpg" alt="Lucky wheel screen" /><figcaption>Lucky Wheel</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/07_daily_bonus.jpg" alt="Daily bonus calendar" /><figcaption>30-Day Daily Reward</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/08_achievements.jpg" alt="Achievements screen" /><figcaption>Achievements</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>3. Quick Start &amp; Package Contents</h2>
+      <ol class="steps">
+        <li><strong>Unzip</strong> the package to a clean folder.</li>
+        <li><strong>Import</strong> In the Godot Project Manager click <em>Import</em> and select <code>Project/project.godot</code>. Wait for the first import (the <code>.godot/</code> cache is rebuilt automatically).</li>
+        <li><strong>Play</strong> Press <strong>F5</strong>. The main scene is <code>scenes/ui/splash.tscn</code>; the game renders at 1080&times;1920 (desktop window 540&times;960).</li>
+        <li><strong>Controls</strong> Arrow keys / A-D, hold the left or right half of the screen, or tilt the phone.</li>
+        <li><strong>Customize</strong> Double-click <code>resources/default_config.tres</code> in the FileSystem dock; every setting appears in the Inspector with a tooltip.</li>
+      </ol>
+      <div class="callout">
+        <strong>Package contents</strong>
+        <code>Project/</code> &mdash; the Godot 4 project. It is the <strong>only</strong> project root; every path in this guide is relative to it.<br/>
+        <code>Project/README.md</code> &mdash; technical overview and test commands.<br/>
+        <code>Project/STORE_SETUP.md</code> &mdash; short publishing checklist (package name, keystore, AdMob, IAP, Play Games).<br/>
+        <code>Documentation/</code> &mdash; this guide and its screenshots.<br/>
+        Not included: build outputs, editor cache (<code>.godot/</code>), plugin binaries (<code>bin/</code>), keystores, or any publisher account data.
+      </div>
+      <div class="callout">
+        <strong>Safe mode by default</strong>
+        In the editor, on desktop and on Web (or whenever a plugin binary is missing in a debug build) ads, purchases and Play Games use mock providers: they print what would happen, show a "TEST AD" overlay, simulate purchases and never raise errors. The whole game can be tested immediately.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>4. Project Structure &amp; Architecture</h2>
+<pre><code>Project/
+├── project.godot                  # settings, input map, autoload registry
+├── export_presets.cfg             # Android (APK), Android Release AAB, Web presets &mdash; no keystore
+├── README.md / STORE_SETUP.md
+├── resources/
+│   └── default_config.tres        # GameConfig: every buyer-editable setting (incl. AdMob placeholders)
+├── data/languages/                # en.json, es.json, pt.json (UTF-8)
+├── assets/
+│   ├── audio/                     # music + SFX (.ogg / .wav)
+│   └── sprites/
+│       ├── gameplay/              # player, platforms, thorns, coins, hearts, potion, finish flags
+│       ├── backgrounds/           # 4 theme backgrounds + side-wall scrollers
+│       ├── mascot/                # mascot sheet + mascot_frames.tres
+│       └── ui/                    # logo, title, wheel, stars, padlock
+├── scenes/
+│   ├── ui/                        # splash, main_menu, level_select, shop, roulette,
+│   │                              # daily_bonus, achievements, settings, mascot
+│   └── levels/game.tscn           # gameplay scene
+├── scripts/
+│   ├── autoload/                  # event_bus, app, profile, audio_service, ad_manager,
+│   │   │                          # purchases, social_manager, router
+│   │   ├── ads/                   # AdProvider, MockAdProvider, PoingAdMobProvider
+│   │   └── social/                # SocialProvider, MockSocialProvider, PlayGamesSocialProvider
+│   ├── core/                      # engine-free rules: PlayerProgress (save model), DailyReward,
+│   │                              # AchievementBook, EconomyRules, AdPolicy, LevelRules,
+│   │                              # PlatformSpawner, JumperBody, RunSession, Localization, SeededRandom
+│   ├── entities/                  # PlatformView, PickupView, PlayerView, SpriteSheets (frame rectangles)
+│   ├── levels/game.gd             # class GameController: gameplay bridge
+│   ├── resources/game_config.gd   # class GameConfig (documented @export groups)
+│   └── ui/                        # UIKit widget factory, ScreenBase, GameHud, MascotController, screens/*
+├── addons/                        # AdMob, Google Play Billing, Play Game Services (scripts only, MIT)
+└── tests/                         # test_core.gd (unit), smoke_test.tscn, store_shots.tscn</code></pre>
+
+      <h3>Autoloads (global singletons)</h3>
+      <table>
+        <thead><tr><th>Autoload</th><th>File</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td><code>EventBus</code></td><td class="path">scripts/autoload/event_bus.gd</td><td>Global signals (<code>coins_changed</code>, <code>level_won</code>, <code>level_lost</code>, <code>achievement_claimed</code>, <code>daily_claimed</code>, <code>ad_rewarded</code>, <code>ads_removed_changed</code>, <code>language_changed</code>, &hellip;). Whoever changes state emits; whoever displays state listens.</td></tr>
+          <tr><td><code>App</code></td><td class="path">scripts/autoload/app.gd</td><td>Read-only content: <code>App.config</code> (GameConfig), translations via <code>App.t(key, args)</code>, local day and safe-area helpers.</td></tr>
+          <tr><td><code>Profile</code></td><td class="path">scripts/autoload/profile.gd</td><td>Owner of player progress (<code>Profile.progress</code>). Every change goes through it and is saved to <code>user://save.json</code> (<a href="#save-data">section 10</a>).</td></tr>
+          <tr><td><code>Audio</code></td><td class="path">scripts/autoload/audio_service.gd</td><td>Music and SFX playback with saved volumes / mute.</td></tr>
+          <tr><td><code>AdManager</code></td><td class="path">scripts/autoload/ad_manager.gd</td><td>The only place the game talks to ads (banner, interstitial, rewarded, UMP consent), with the pacing rules of <a href="#ad-policy">section 14</a>.</td></tr>
+          <tr><td><code>Purchases</code></td><td class="path">scripts/autoload/purchases.gd</td><td>Remove Ads non-consumable: buy, restore, ownership. Google Play Billing on Android, simulated in editor/desktop/Web; iOS via the recipe in <a href="#export-ios">section 18</a>.</td></tr>
+          <tr><td><code>SocialManager</code></td><td class="path">scripts/autoload/social_manager.gd</td><td>Google Play Games sign-in, leaderboard and achievements, with a mock provider.</td></tr>
+          <tr><td><code>Router</code></td><td class="path">scripts/autoload/router.gd</td><td>Screen navigation and the selected mode / level.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="config">
+      <h2>5. GameConfig &amp; Feature Switches</h2>
+      <p>All settings live in <code>resources/default_config.tres</code> (class <code>GameConfig</code>, <code>scripts/resources/game_config.gd</code>). Every field has a tooltip in the Inspector. Groups: Player Movement, Health, Platforms, Modes, Unlocking, Continue, Wallet, Item Shop, Skins, Roulette, Daily Reward, Achievements, AdMob, In-App Purchases, Google Play Games, Mascot, UI Colors, UI Shape, Safe Area, Themes, Audio, Localization &amp; Links.</p>
+      <div class="callout warn">
+        <strong>Edit the .tres, not the script</strong>
+        The values saved in <code>default_config.tres</code> override the defaults written in <code>game_config.gd</code>. Always change settings in the Inspector so they are stored in the <code>.tres</code>.
+      </div>
+      <h3>Feature switches</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Default</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>enable_ads</code></td><td><code>true</code></td><td>Master switch for banner, interstitial and rewarded ads.</td></tr>
+          <tr><td><code>show_banner_on_menus</code></td><td><code>true</code></td><td>Adaptive banner on menu screens (never over gameplay).</td></tr>
+          <tr><td><code>iap_enabled</code></td><td><code>true</code></td><td>Remove Ads and Restore Purchases buttons.</td></tr>
+          <tr><td><code>shop_enabled</code></td><td><code>true</code></td><td>Item / skin shop.</td></tr>
+          <tr><td><code>roulette_enabled</code></td><td><code>true</code></td><td>Lucky wheel screen.</td></tr>
+          <tr><td><code>daily_reward_enabled</code></td><td><code>true</code></td><td>30-day daily reward and menu notification.</td></tr>
+          <tr><td><code>achievements_enabled</code></td><td><code>true</code></td><td>Achievements screen.</td></tr>
+          <tr><td><code>show_mascot</code></td><td><code>true</code></td><td>Reactive mascot on menus and result panels.</td></tr>
+          <tr><td><code>unlock_with_coins_enabled</code></td><td><code>true</code></td><td>Buy the next locked level with coins.</td></tr>
+          <tr><td><code>continue_with_ad_enabled</code> / <code>win_double_with_ad</code> / <code>daily_double_with_ad</code></td><td><code>true</code></td><td>Optional rewarded-ad buttons (continue, x2 level coins, x2 daily).</td></tr>
+          <tr><td><code>play_games_enabled</code></td><td><code>false</code></td><td>Google Play Games sign-in, leaderboard and achievements.</td></tr>
+          <tr><td><code>touch_steering_enabled</code></td><td><code>true</code></td><td>Steer by holding the left / right half of the screen.</td></tr>
+        </tbody>
+      </table>
+      <h3>Common balance values</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Default</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>jump_velocity</code> / <code>gravity</code></td><td>1500 / 2350</td><td>Bounce height (&asymp; 478 px).</td></tr>
+          <tr><td><code>move_speed</code></td><td>330</td><td>Horizontal speed.</td></tr>
+          <tr><td><code>base_platforms_per_mode</code></td><td>20, 40, 60</td><td>Level length per mode (&times;2 from level 51).</td></tr>
+          <tr><td><code>start_hearts</code></td><td>3</td><td>Hearts per run.</td></tr>
+          <tr><td><code>continue_price</code></td><td>50</td><td>Coins to continue (or a rewarded ad).</td></tr>
+          <tr><td><code>shop_item_ids</code> / <code>shop_item_prices</code></td><td>spin, heart, potion / 100, 200, 300</td><td>Item shop.</td></tr>
+          <tr><td><code>skin_ids</code> / <code>skin_prices</code></td><td>classic, pink, mint, gold / 0, 500, 1000, 2500</td><td>Skin shop (tints in <code>skin_tints</code>).</td></tr>
+          <tr><td><code>daily_rewards</code></td><td>30 values</td><td>Coins per streak day.</td></tr>
+          <tr><td><code>achievement_star_goals</code> / <code>_coin_goals</code> / <code>_level_goals</code></td><td>10 values each</td><td>The 30 achievements (reward = goal &times; <code>achievement_reward_multipliers</code>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="reskinning">
+      <h2>6. Reskinning Overview</h2>
+      <p>Panels and buttons are drawn with native <code>StyleBoxFlat</code> styles (no UI images), so colors, corner radius, shadows and font sizes change from the <em>UI Colors</em> and <em>UI Shape</em> groups of GameConfig.</p>
+      <table>
+        <thead><tr><th>Asset</th><th>Where</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gameplay art</strong></td><td><code>assets/sprites/gameplay/</code></td><td>See the beginner guide in <a href="#sprites">section 7</a>.</td></tr>
+          <tr><td><strong>Themes</strong> (4)</td><td><code>assets/sprites/backgrounds/</code></td><td>GameConfig &rarr; Themes: one background per theme in <code>theme_backgrounds</code>, one tiling side wall in <code>theme_scrollers</code> (same order). Each run picks a theme at random; to force one, see <a href="#gdscript-examples">example 9.4</a>.</td></tr>
+          <tr><td><strong>Skins</strong></td><td>GameConfig &rarr; Skins</td><td>Add an id, price and tint color to <code>skin_ids</code>, <code>skin_prices</code>, <code>skin_tints</code> (same position in all three), plus a <code>skin_&lt;id&gt;</code> text in each language file.</td></tr>
+          <tr><td><strong>Mascot</strong></td><td><code>assets/sprites/mascot/</code></td><td>Assign any <code>SpriteFrames</code> with <code>idle</code>, <code>happy</code>, <code>win</code>, <code>lose</code> animations to <code>mascot_frames</code>.</td></tr>
+          <tr><td><strong>Audio</strong></td><td><code>assets/audio/</code></td><td>GameConfig &rarr; Audio: <code>music</code> and the <code>sfx</code> dictionary (click, coin, heart, hit, win, lose, purchase, daily).</td></tr>
+          <tr><td><strong>Branding</strong></td><td><code>icon.png</code>, <code>assets/sprites/ui/</code></td><td>Replace the app icon, logo and title art with your own.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sprites">
+      <h2>7. Swapping Gameplay Sprites (no programming needed)</h2>
+      <h3>What is a sprite sheet?</h3>
+      <p>Instead of one PNG per picture, the gameplay art is packed into a few big PNGs called <strong>sprite sheets</strong>. For example <code>player-sheet0.png</code> holds several poses of the hippo side by side. The game cuts each pose out of the sheet using a <strong>frame rectangle</strong>.</p>
+      <h3>What does "frame rectangle" mean in practice?</h3>
+      <p>A frame rectangle is just four numbers that say <em>where a picture sits inside the PNG</em>:</p>
+<pre><code>Rect2(x, y, width, height)
+       │  │    │      └─ height of the picture in pixels
+       │  │    └──────── width of the picture in pixels
+       │  └───────────── distance from the TOP edge of the PNG to the picture
+       └──────────────── distance from the LEFT edge of the PNG to the picture</code></pre>
+      <p>Example: <code>Rect2(1, 99, 256, 96)</code> means "start 1 pixel from the left and 99 pixels from the top, then take a box 256 pixels wide and 96 pixels tall". All rectangles are listed in one file: <code>scripts/entities/sprite_sheets.gd</code>.</p>
+
+      <h3>Option A &mdash; Same layout (easiest, zero code)</h3>
+      <ol class="steps">
+        <li><strong>Open the original PNG</strong> (e.g. <code>assets/sprites/gameplay/platform-sheet0.png</code>) in any image editor (Photoshop, GIMP, Krita, Aseprite, Photopea&hellip;).</li>
+        <li><strong>Paint your art on top</strong> in a new layer, keeping each picture inside the same box. Keep the PNG the same width and height and keep transparent pixels transparent.</li>
+        <li><strong>Save over the original file</strong> with the same name (PNG, with transparency).</li>
+        <li><strong>Back in Godot</strong> the file is re-imported automatically. Press F5 &mdash; your art is in the game.</li>
+      </ol>
+      <table>
+        <thead><tr><th>File (in <code>assets/sprites/gameplay/</code>)</th><th>What it contains</th><th>Box size (px)</th></tr></thead>
+        <tbody>
+          <tr><td><code>player-sheet0.png</code>, <code>player-sheet1.png</code></td><td>Hippo poses: up, down, hit, win</td><td>100 &times; 170 each</td></tr>
+          <tr><td><code>platform-sheet0.png</code></td><td>Solid platform, one row per theme (4)</td><td>256 &times; 96</td></tr>
+          <tr><td><code>platform_cracked-sheet0/1.png</code></td><td>Cracked platform intact + broken, per theme</td><td>256 &times; 96</td></tr>
+          <tr><td><code>platform_win-sheet0.png</code></td><td>Finish platform, per theme</td><td>1082 &times; &asymp;130</td></tr>
+          <tr><td><code>thorn-sheet0.png</code></td><td>Thorns, per theme</td><td>127 &times; &asymp;52</td></tr>
+          <tr><td><code>coins-sheet0.png</code></td><td>6 coin animation frames (3 &times; 2 grid)</td><td>70 &times; 70</td></tr>
+          <tr><td><code>heart-sheet0.png</code>, <code>portion-sheet0.png</code>, <code>finish_flag-*.png</code>, <code>player_protection-*.png</code></td><td>Single images / simple animations (whole file is used)</td><td>any size</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Option B &mdash; Your own layout (edit numbers only)</h3>
+      <p>If your new art has a different size or arrangement, you only change numbers in <code>scripts/entities/sprite_sheets.gd</code>. No programming knowledge is needed beyond editing numbers.</p>
+      <ol class="steps">
+        <li><strong>Measure your frames</strong> In your image editor, select a frame with the rectangle tool and read its position (X, Y) and size (W, H) from the info panel. In Godot you can also create an <code>AtlasTexture</code>, assign your PNG and use <em>Edit Region</em> to see the numbers.</li>
+        <li><strong>Open</strong> <code>scripts/entities/sprite_sheets.gd</code> (double-click it in the FileSystem dock).</li>
+        <li><strong>Replace the numbers</strong> of the matching line, keeping commas and brackets as they are. Save with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd>.</li>
+        <li><strong>Adjust the hitbox</strong> if the character is much bigger or smaller: GameConfig &rarr; Player Movement &rarr; <code>player_hitbox</code> (default 70 &times; 150). The hitbox, not the picture, decides collisions.</li>
+      </ol>
+      <h3>Before / after example: a bigger hippo</h3>
+      <p>You drew a new hippo whose frames are <strong>120 &times; 200</strong> px, placed in one row in a new <code>player-sheet0.png</code> (4 frames for "up", starting at x = 0):</p>
+      <div class="sheet-demo">
+        <div style="width:60px;height:100px">x=0</div><div style="width:60px;height:100px">x=120</div><div style="width:60px;height:100px">x=240</div><div style="width:60px;height:100px">x=360</div>
+      </div>
+      <div class="two-col">
+        <div><h4>Before</h4>
+<pre><code>"up": [5.0, false,
+  [0, Rect2(307, 1, 100, 170)],
+  [0, Rect2(409, 1, 100, 170)],
+  [0, Rect2(1, 173, 100, 170)],
+  [0, Rect2(103, 173, 100, 170)]],</code></pre></div>
+        <div><h4>After</h4>
+<pre><code>"up": [5.0, false,
+  [0, Rect2(0, 0, 120, 200)],
+  [0, Rect2(120, 0, 120, 200)],
+  [0, Rect2(240, 0, 120, 200)],
+  [0, Rect2(360, 0, 120, 200)]],</code></pre></div>
+      </div>
+      <p>How to read one entry: <code>[0, Rect2(120, 0, 120, 200)]</code> = "take it from sheet <strong>0</strong> (<code>player-sheet0.png</code>; 1 would be <code>player-sheet1.png</code>), 120 px from the left, 0 px from the top, 120 wide, 200 tall". The first two values of each animation are its speed in frames per second (<code>5.0</code>) and whether it loops (<code>false</code>). Repeat the same idea for <code>"down"</code>, <code>"hit"</code> and <code>"win"</code>.</p>
+      <div class="callout">
+        <strong>Tip</strong>
+        Keep a copy of the original PNGs. If something looks cut or shifted in game, the rectangle numbers do not match the picture: re-measure that frame.
+      </div>
+    </section>
+
+    <section id="localization">
+      <h2>8. Languages</h2>
+      <p>Texts are stored in <code>data/languages/&lt;code&gt;.json</code> with the format <code>{ "code": "en", "strings": { "key": "text {0}" } }</code>. English, Spanish and Portuguese are included; the device language is used on first launch, and the player can change it in Settings.</p>
+      <h3>Adding a language (e.g. German)</h3>
+      <ol>
+        <li>Copy <code>data/languages/en.json</code> to <code>de.json</code> and set <code>"code": "de"</code>.</li>
+        <li>Translate the values, keeping every key and every <code>{0}</code> placeholder.</li>
+        <li>Add <code>"de"</code> to <code>languages</code> in <code>resources/default_config.tres</code>.</li>
+      </ol>
+    </section>
+
+    <section id="gdscript-examples">
+      <h2>9. GDScript Examples (common extension points)</h2>
+      <p>All snippets use the real autoloads and classes of the project and can be pasted into any script of a scene that runs after the splash screen.</p>
+
+      <h3>9.1 Reacting to global events</h3>
+<pre><code>func _ready() -&gt; void:
+	EventBus.coins_changed.connect(_on_coins_changed)
+	EventBus.level_won.connect(_on_level_won)
+	EventBus.ads_removed_changed.connect(func(removed: bool) -&gt; void:
+		$NoAdsBadge.visible = removed)
+
+func _on_coins_changed(total: int) -&gt; void:
+	$CoinLabel.text = str(total)
+
+func _on_level_won(mode: int, level: int, stars: int, coins: int) -&gt; void:
+	print("Won mode %d level %d with %d stars (+%d coins)" % [mode, level, stars, coins])</code></pre>
+
+      <h3>9.2 Adding and spending coins with the Profile system</h3>
+      <p>Always change coins through <code>Profile</code>: it saves to disk and emits <code>EventBus.coins_changed</code>, so every label updates by itself.</p>
+<pre><code># Coins the player EARNED by playing: count toward the "Earn N coins" achievements.
+Profile.add_coins(25, true)
+
+# Gift / reward coins (daily bonus, ads, promo codes): do NOT count toward coin achievements.
+Profile.add_coins(500, false)
+
+# Spending: returns false (and emits EventBus.purchase_failed("not_enough_coins")) if the player can't afford it.
+if Profile.try_spend(300):
+	print("Bought! Coins left: %d" % Profile.progress.coins)
+else:
+	print("Not enough coins")
+
+# Reading values
+var balance: int = Profile.progress.coins
+var earned_ever: int = Profile.progress.lifetime_coins</code></pre>
+
+      <h3>9.3 Unlocking / claiming achievements from code</h3>
+      <p>In-game achievements are <em>goal based</em>: an achievement becomes claimable automatically when the player's stars, lifetime earned coins or completed levels reach its goal (<code>AchievementBook</code>, <code>scripts/core/achievement_book.gd</code>). Indexes: 0&ndash;9 stars, 10&ndash;19 coins, 20&ndash;29 levels.</p>
+<pre><code># Check the state of achievement #12 (third coin goal)
+var cfg: GameConfig = App.config
+match AchievementBook.status(cfg, Profile.progress, 12):
+	AchievementBook.Status.LOCKED:    print("progress: %d%%" % int(AchievementBook.ratio(cfg, Profile.progress, 12) * 100))
+	AchievementBook.Status.CLAIMABLE: print("ready to claim")
+	AchievementBook.Status.CLAIMED:   print("already claimed")
+
+# Claim every achievement that is ready (pays the coin reward, saves, emits achievement_claimed)
+func claim_all_ready() -&gt; int:
+	var total: int = 0
+	for i: int in AchievementBook.count(App.config):
+		if AchievementBook.status(App.config, Profile.progress, i) == AchievementBook.Status.CLAIMABLE:
+			total += Profile.claim_achievement(i)
+	return total
+
+# Unlock a Google Play Games achievement for a custom event of your own
+# (only does something on Android with Play Games enabled and the player signed in)
+if SocialManager.is_enabled() and SocialManager.signed_in:
+	SocialManager.provider.unlock_achievement("CgkIxxxxxxxxxEAIQAQ")  # your achievement ID</code></pre>
+      <p>To add more in-game achievements, append a goal to one of the three goal arrays in GameConfig and a matching Play Games ID to <code>play_games_achievement_ids</code> at the same position (see <a href="#social">section 16</a>). Do not reorder existing goals after release: claimed achievements are saved by index (<a href="#save-data">section 10</a>).</p>
+
+      <h3>9.4 Changing the active theme at runtime</h3>
+      <p>The gameplay scene (<code>class GameController</code>, <code>scripts/levels/game.gd</code>) chooses one of the 4 visual themes when it starts and remembers it in the static variable <code>GameController.last_theme</code>. Set it before loading a level to force a theme:</p>
+<pre><code># Force theme 2 (0..3 = order of theme_backgrounds / theme_scrollers) for the next run
+GameController.last_theme = 2
+Router.start_level(Router.selected_mode, Router.selected_level)
+
+# Theme per mode: Easy = 0, Normal = 1, Hard = 2
+GameController.last_theme = Router.selected_mode
+Router.start_level(Router.selected_mode, Router.selected_level)
+
+# Back to random on the next run
+GameController.last_theme = -1</code></pre>
+      <p>The theme is applied when the scene is built, so to change it in the middle of a run, reload the level (<code>Router.start_level(...)</code>). Menu screens use <code>theme_backgrounds[0]</code>; override <code>_background_texture()</code> in a screen script (see <code>scripts/ui/screen_base.gd</code>) to change it.</p>
+
+      <h3>9.5 Adding an opt-in rewarded button</h3>
+<pre><code>var cfg: GameConfig = App.config
+$WatchAdButton.visible = AdManager.is_rewarded_ready()
+$WatchAdButton.pressed.connect(func() -&gt; void:
+	AdManager.show_rewarded("shop_coins", cfg.rewarded_coins_amount, func(ok: bool) -&gt; void:
+		if ok:
+			Profile.add_coins(cfg.rewarded_coins_amount, false)
+			Audio.play_sfx("coin")))</code></pre>
+
+      <h3>9.6 Showing an interstitial at a natural break</h3>
+<pre><code># Respects every-N-levels, cooldown and grace (section 14); on_done always runs exactly once.
+AdManager.on_level_finished(func() -&gt; void:
+	Router.go(Router.LEVEL_SELECT))</code></pre>
+
+      <h3>9.7 Giving items and unlocking levels</h3>
+<pre><code># Buy one shop item with coins (price from shop_item_prices)
+Profile.buy_item("potion")
+
+# Unlock the next locked level of mode 0 with coins
+var level: int = Profile.progress.first_locked_level(0)
+if level &gt;= 0:
+	Profile.try_unlock_level(0, level)</code></pre>
+    </section>
+
+    <section id="save-data">
+      <h2>10. Save Data &amp; Migration</h2>
+      <h3>Where and how progress is saved</h3>
+      <ul>
+        <li>File: <code>user://save.json</code> (constant <code>SAVE_PATH</code> in <code>scripts/autoload/profile.gd</code>). In the editor use <em>Project &rarr; Open User Data Folder</em> to see it. On Android/iOS it lives in the app's private storage and is removed when the app is uninstalled.</li>
+        <li>Model: <code>PlayerProgress</code> (<code>scripts/core/player_progress.gd</code>) converts itself with <code>to_dict()</code> / <code>from_dict()</code>.</li>
+        <li>When: after every change made through <code>Profile</code> (coins, purchases, levels, settings&hellip;), so a crash never loses more than the current run.</li>
+        <li>Remove Ads is <em>also</em> stored by Google Play / the App Store and restored on reinstall; everything else is local only.</li>
+      </ul>
+      <h3>File layout (version 1)</h3>
+<pre><code>{
+  "version": 1,                       // PlayerProgress.SAVE_VERSION
+  "economy":   { "coins": 1250, "lifetime_coins": 3400,
+                 "owned_skins": ["classic", "pink"], "equipped_skin": "pink" },
+  "inventory": { "spins": 1, "extra_hearts": 0, "potions": 2 },
+  "levels":    { "stars": [[3, 3, 2, 0, -1, ...],     // mode 0 (Easy), 100 entries
+                           [0, -1, ...],              // mode 1 (Normal)
+                           [0, -1, ...]] },           // mode 2 (Hard)
+                                                      // -1 locked, 0 unlocked, 1..3 best stars
+  "achievements": { "claimed": [0, 1, 10] },          // indexes, see section 9.3
+  "daily":     { "last_claim_day": 20431, "streak": 4, "last_seen_utc": 1765327000 },
+  "settings":  { "music_volume": 0.7, "sfx_volume": 1.0, "music_muted": false,
+                 "sfx_muted": false, "language": "en" },
+  "ads":       { "removed": false, "levels_since_interstitial": 2 }
+}</code></pre>
+      <h3>What is already safe without any migration</h3>
+      <p><code>from_dict()</code> reads every value with a default, so these changes in an update do <strong>not</strong> break old saves:</p>
+      <ul>
+        <li>Adding a new field (add it to the class, <code>to_dict()</code> and <code>from_dict()</code> with a default).</li>
+        <li>Increasing <code>levels_per_mode</code> or adding a mode (new levels start locked; old stars are copied).</li>
+        <li>Adding skins, shop items, daily reward values or languages.</li>
+        <li>Corrupted / unreadable file: the game logs a warning and starts a new save instead of crashing.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Changes that need a migration (or must be avoided after release)</strong>
+        Renaming or moving a key &middot; changing the meaning or unit of a value &middot; reordering or removing achievement goals (claimed achievements are saved by <em>index</em>) &middot; reducing <code>levels_per_mode</code> (extra stars are dropped) &middot; renaming skin ids (owned skins are saved by id).
+      </div>
+      <h3>Migration strategy (copy this pattern)</h3>
+      <ol class="steps">
+        <li><strong>Bump the version</strong> in <code>scripts/core/player_progress.gd</code>: <code>const SAVE_VERSION: int = 2</code>.</li>
+        <li><strong>Add a migrate function</strong> to <code>PlayerProgress</code> that upgrades old dictionaries one version at a time:
+<pre><code>## Upgrades a save dictionary from any older version to SAVE_VERSION.
+static func migrate(data: Dictionary) -&gt; Dictionary:
+	var version: int = int(data.get("version", 1))
+	if version &lt; 2:
+		# Example: v2 renamed inventory "potions" to "shields".
+		var inv: Dictionary = data.get("inventory", {})
+		if inv.has("potions"):
+			inv["shields"] = inv["potions"]
+			inv.erase("potions")
+		data["inventory"] = inv
+		version = 2
+	# if version &lt; 3: ... next migration goes here
+	data["version"] = version
+	return data</code></pre></li>
+        <li><strong>Call it before loading</strong> and keep a backup of the old file, in <code>_load()</code> of <code>scripts/autoload/profile.gd</code>, replacing the last line:
+<pre><code>	var data: Dictionary = parsed as Dictionary
+	var old_version: int = int(data.get("version", 1))
+	if old_version &lt; PlayerProgress.SAVE_VERSION:
+		DirAccess.copy_absolute(save_path, save_path.get_basename() + "_v%d_backup.json" % old_version)
+		data = PlayerProgress.migrate(data)
+	return PlayerProgress.from_dict(data, App.config)</code></pre></li>
+        <li><strong>Update</strong> <code>to_dict()</code> / <code>from_dict()</code> to use the new key names.</li>
+        <li><strong>Test</strong> by copying a real v1 <code>save.json</code> into the user data folder, running the game and checking coins, stars and Remove Ads. Add a check to <code>tests/test_core.gd</code> that feeds an old dictionary to <code>migrate()</code>.</li>
+      </ol>
+      <p>Never delete fields in <code>migrate()</code> that the old app version still needs if players can downgrade (rare on stores). Keep each step small and never skip a version number.</p>
+    </section>
+
+    <section id="tests">
+      <h2>11. Running the Tests</h2>
+      <p>The template ships with automated checks so you can confirm your changes did not break anything essential. They are excluded from every export preset (<code>tests/*</code>).</p>
+      <table>
+        <thead><tr><th>Test</th><th>What it checks</th></tr></thead>
+        <tbody>
+          <tr><td><code>tests/test_core.gd</code></td><td>Unit tests of the engine-free rules: random generator, level rules, spawner, physics, run session, save model, achievements, daily reward, economy, ad policy, localization (104 checks).</td></tr>
+          <tr><td><code>tests/smoke_test.tscn</code></td><td>Integration tour: plays levels with an autopilot, wins, loses, continues, buys, spins, claims, changes language; uses a temporary save file, so your real progress is untouched (31 checks).</td></tr>
+          <tr><td><code>tests/store_shots.tscn</code></td><td>Not a test: captures clean store screenshots of every screen.</td></tr>
+        </tbody>
+      </table>
+      <h3>From the editor (easiest)</h3>
+      <ul>
+        <li><strong>Smoke test:</strong> open <code>tests/smoke_test.tscn</code> and press <strong>F6</strong> (Run Current Scene). Watch the Output panel: it ends with a line such as <code>smoke test: 31 checks, 0 failures</code>; failed checks are printed in red as <code>FAIL: &hellip;</code>.</li>
+        <li><strong>Unit tests:</strong> <code>tests/test_core.gd</code> is a <code>SceneTree</code> script, so it runs from the command line below (one line, about two seconds). Output: <code>core tests: 104 checks, 0 failures</code>.</li>
+      </ul>
+      <h3>From the command line (CI-friendly)</h3>
+      <p>Run inside the <code>Project/</code> folder. The process exit code equals the number of failures (0 = all good).</p>
+<pre><code># macOS: G=/Applications/Godot.app/Contents/MacOS/Godot
+# Windows: set G="C:\Godot\Godot_v4.7.2-stable_win64_console.exe"   (use %G% below)
+# Linux:   G=~/bin/godot
+$G --headless --path . --import                                    # first time only
+$G --headless --path . --script res://tests/test_core.gd          # unit tests
+$G --headless --fixed-fps 60 --path . res://tests/smoke_test.tscn # smoke test
+
+# Optional: screenshot tour into a folder (needs a window, not headless)
+$G --rendering-method gl_compatibility --fixed-fps 60 --path . res://tests/smoke_test.tscn -- --capture=/tmp/shots</code></pre>
+      <div class="callout">
+        <strong>When to run them</strong>
+        After changing GameConfig balance values, editing anything in <code>scripts/core/</code>, changing the save format (add a migration check), and before every store upload. If you deliberately change a rule (e.g. daily rewards), update the matching expected value in <code>test_core.gd</code>.
+      </div>
+    </section>
+
+    <section id="plugins">
+      <h2>12. Plugin Binaries (required for device builds only)</h2>
+      <p>The plugin scripts are included in <code>addons/</code> and already enabled, but their native binaries (<code>bin/</code> folders) are <strong>not shipped</strong>. They are only needed to export to Android / iOS:</p>
+      <table>
+        <thead><tr><th>Plugin</th><th>How to get the binaries</th></tr></thead>
+        <tbody>
+          <tr><td>Poing Studios AdMob 5.1.0<br/><code>addons/admob</code></td><td><em>Project &rarr; Tools &rarr; AdMob Manager &rarr; Android &rarr; Download &amp; Install</em> (and <em>iOS &rarr; Download &amp; Install</em> for iOS).</td></tr>
+          <tr><td>Google Play Billing 3.3.0<br/><code>addons/GodotGooglePlayBilling</code></td><td>Download release 3.3.0 from <a href="https://github.com/godot-sdk-integrations/godot-google-play-billing/releases" target="_blank" rel="noopener noreferrer">GitHub</a> and copy only its <code>bin/</code> folder into <code>addons/GodotGooglePlayBilling/</code>.</td></tr>
+          <tr><td>Play Game Services 3.4.0<br/><code>addons/GodotPlayGameServices</code></td><td>Download release 3.4.0 from <a href="https://github.com/godot-sdk-integrations/godot-play-game-services/releases" target="_blank" rel="noopener noreferrer">GitHub</a> and copy only its <code>bin/</code> folder into <code>addons/GodotPlayGameServices/</code>.</td></tr>
+          <tr><td>iOS In-App Purchase (iOS only, not included)</td><td>See <a href="#export-ios">section 18</a>.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>Keep the included AdMob scripts</strong>
+        <code>addons/admob/gdscript</code> contains a small compatibility fix for Godot 4.6+ (see <code>addons/admob/PATCHED_FOR_GODOT_4.6.0.txt</code>). Download only the binaries; do not replace the whole addon.
+      </div>
+    </section>
+
+    <section id="admob-ids">
+      <h2>13. AdMob IDs &mdash; where to put yours</h2>
+      <div class="callout warn">
+        <strong>No publisher data is included &mdash; you must use your own IDs</strong>
+        This package contains <strong>no real AdMob publisher ID, App ID or Ad Unit ID</strong>. Only Google's official public test IDs (<code>ca-app-pub-3940256099942544&hellip;</code>) and obvious placeholders (<code>ca-app-pub-XXXXXXXXXXXXXXXX&hellip;</code>) are shipped. Revenue goes only to the account whose IDs you enter, so replace every placeholder with IDs from <strong>your own</strong> AdMob account before publishing.
+      </div>
+      <h3>Every place an AdMob ID lives in the project</h3>
+      <table>
+        <thead><tr><th>File</th><th>What is there</th><th>Do you edit it?</th></tr></thead>
+        <tbody>
+          <tr><td class="path">Project/resources/default_config.tres<br/>(lines 45&ndash;52)</td><td>The 8 placeholders <code>admob_app_id_android/ios</code>, <code>admob_banner_android/ios</code>, <code>admob_interstitial_android/ios</code>, <code>admob_rewarded_android/ios</code>.</td><td><span class="tag on">YES</span> In the Inspector &rarr; AdMob group. The 6 ad-unit fields are used by the game when <code>use_test_ids = false</code>.</td></tr>
+          <tr><td class="path">Project Settings &rarr; AdMob &rarr; General &rarr; Android / iOS &rarr; App ID<br/>(saved in <code>Project/project.godot</code>)</td><td>Not set in the package, so the AdMob plugin falls back to Google's test App IDs (constants in <code>Project/addons/admob/internal/services/project_settings_service.gd</code>, lines 27&ndash;28).</td><td><span class="tag on">YES</span> This is the App ID the SDK really uses: the plugin writes it into the Android manifest / iOS <code>Info.plist</code> (<code>GADApplicationIdentifier</code>) at export. Turn on <em>Advanced Settings</em> in Project Settings to see it.</td></tr>
+          <tr><td class="path">Project/scripts/resources/game_config.gd<br/>(lines 184&ndash;198)</td><td>Class defaults: placeholder App IDs and empty unit IDs (overridden by the .tres).</td><td><span class="tag off">NO</span></td></tr>
+          <tr><td class="path">Project/scripts/autoload/ad_manager.gd<br/>(lines 11&ndash;20, <code>TEST_IDS</code>)</td><td>Google's official public test unit IDs, used while <code>use_test_ids = true</code> and in debug builds.</td><td><span class="tag off">NO</span></td></tr>
+          <tr><td class="path">Project/addons/admob/&hellip; (sample/, skills/, internal/)</td><td>Third-party plugin files (MIT); contain only Google's public test IDs.</td><td><span class="tag off">NO</span></td></tr>
+        </tbody>
+      </table>
+      <p>The <code>admob_app_id_android</code> / <code>admob_app_id_ios</code> fields in GameConfig are a reference copy for you; enter the same App ID in Project Settings, because that is the one that is exported.</p>
+      <h3>Go-live order</h3>
+      <ol class="steps">
+        <li><strong>Create</strong> your app and 3 ad units (Banner, Interstitial, Rewarded) per platform in your AdMob account.</li>
+        <li><strong>App ID</strong> in Project Settings &rarr; AdMob &rarr; General &rarr; Android / iOS &rarr; App ID.</li>
+        <li><strong>Unit IDs</strong> in <code>default_config.tres</code> (AdMob group).</li>
+        <li><strong>Test</strong> on a device with <code>use_test_ids = true</code>. Never click your own live ads.</li>
+        <li><strong>Release</strong> set <code>use_test_ids = false</code>. With <code>test_ids_in_debug_builds = true</code> (default) debug builds keep showing test ads, so only release builds show live ads.</li>
+        <li><strong>app-ads.txt</strong> publish it on the developer website listed in your store page.</li>
+      </ol>
+      <p>Other fields to replace: <code>remove_ads_product_id</code> (<code>remove_ads</code>), <code>privacy_policy_url</code> (<code>https://your-website.com/privacy-policy.html</code>), <code>more_games_url</code>, package name <code>com.yourcompany.hippojump</code> in <code>export_presets.cfg</code>, and the Play Games IDs (<a href="#social">section 16</a>).</p>
+    </section>
+
+    <section id="ad-policy">
+      <h2>14. Ad Rules at Runtime (plain language)</h2>
+      <p>All ad decisions are made in two files: <code>scripts/autoload/ad_manager.gd</code> (what to show) and <code>scripts/core/ad_policy.gd</code> (when an interstitial is allowed). The values are in GameConfig &rarr; AdMob.</p>
+      <h3>Which ads exist and where</h3>
+      <table>
+        <thead><tr><th>Format</th><th>Where it appears</th><th>After "Remove Ads"</th></tr></thead>
+        <tbody>
+          <tr><td>Banner</td><td>Bottom of menu screens, inside the safe area. Hidden as soon as a level starts.</td><td><span class="tag off">OFF</span> hidden immediately, never requested again</td></tr>
+          <tr><td>Interstitial</td><td>Only when the player leaves a finished level (taps Next, Retry or Home on the win / lose panel), and only if the rules below allow it.</td><td><span class="tag off">OFF</span> never shown</td></tr>
+          <tr><td>Rewarded</td><td>Only when the player taps an opt-in button: Continue, x2 level coins, +coins in the Shop, Claim x2 daily.</td><td><span class="tag on">ON</span> kept, because the player chooses to watch them for a reward</td></tr>
+        </tbody>
+      </table>
+      <p>The purchase is stored in the save (<code>ads.removed</code>), survives Settings &rarr; Erase data, and is restored from the store on reinstall. If you prefer to hide rewarded buttons too after the purchase, check <code>AdManager.ads_removed()</code> before showing them.</p>
+      <h3>How the interstitial rules interact</h3>
+      <p>Each time a level ends, three gates are checked <strong>in this order</strong>. An interstitial is shown only if <em>all three</em> pass <em>and</em> an ad is already loaded:</p>
+      <ol class="steps">
+        <li><strong>Frequency (every N levels)</strong> <code>interstitial_every_n_levels</code> = 3. A counter (<code>levels_since_interstitial</code>, saved, so it survives app restarts) goes up by 1 on every finished level, win or loss. Below N: no ad.</li>
+        <li><strong>Grace period</strong> <code>interstitial_grace_seconds</code> = 60. No interstitial during the first 60 s after the app starts, so a returning player is never hit by an ad right away.</li>
+        <li><strong>Cooldown</strong> <code>interstitial_cooldown_seconds</code> = 90. At least 90 s between two interstitials, however fast the player finishes levels.</li>
+      </ol>
+      <p>When an interstitial is shown, the counter goes back to 0. When a gate blocks it (or no ad is loaded yet), the counter keeps its value, so the ad simply moves to the next finished level that passes all gates. The effective rule is therefore: <strong>at most one interstitial per N finished levels and per cooldown, never in the first seconds of a session, never during gameplay.</strong></p>
+      <table>
+        <thead><tr><th>Example (defaults)</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>App opened, levels end at 20 s, 35 s, 50 s</td><td>Counter reaches 3 at 50 s, but grace (60 s) blocks it &rarr; no ad.</td></tr>
+          <tr><td>4th level ends at 70 s</td><td>Counter 4 &ge; 3, grace passed, no previous ad &rarr; <strong>interstitial</strong>, counter = 0.</td></tr>
+          <tr><td>Next 3 levels end at 100 s, 120 s, 140 s</td><td>Counter 3, but only 70 s since the last ad (&lt; 90) &rarr; no ad.</td></tr>
+          <tr><td>Next level ends at 170 s</td><td>Counter 4, 100 s since the last ad &rarr; <strong>interstitial</strong>.</td></tr>
+        </tbody>
+      </table>
+      <h3>Hard frequency cap</h3>
+      <p>The template has no separate "max ads per hour" counter: the cooldown is the in-app cap (90 s &rArr; at most 40 per hour in theory, far fewer in practice). If you want an absolute cap, also set <em>Frequency capping</em> on your interstitial ad unit in the AdMob console (ad unit &rarr; Advanced settings). It is applied by Google on top of the in-app rules.</p>
+      <h3>Tuning safely</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Default</th><th>Suggested range</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>interstitial_every_n_levels</code></td><td>3</td><td>2 &ndash; 5</td><td>1 means after every level: aggressive and more likely to frustrate players.</td></tr>
+          <tr><td><code>interstitial_cooldown_seconds</code></td><td>90</td><td>60 &ndash; 180</td><td>Protects players who finish short levels quickly.</td></tr>
+          <tr><td><code>interstitial_grace_seconds</code></td><td>60</td><td>30 &ndash; 120</td><td>Avoids an ad right after launch.</td></tr>
+        </tbody>
+      </table>
+      <p>Keep these principles when you change values or add placements, to stay in line with AdMob's placement policies: show interstitials only at natural breaks (never on app launch, on Back, or while the player is acting), never place a banner over gameplay or buttons, and keep rewarded ads opt-in with the reward clearly stated. Always read the current <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob program policies</a> for your app.</p>
+      <h3>Consent (GDPR / US states) and audience</h3>
+      <ul>
+        <li><code>request_consent_on_start = true</code>: Google UMP runs <em>before</em> the ads SDK initialises. The consent form is shown only where it is required and only if you published a message in AdMob &rarr; Privacy &amp; messaging. The game is never blocked: if the user declines or the form fails, the game continues (ads may be limited or not served).</li>
+        <li>Settings shows an <strong>Ad privacy choices</strong> button when UMP reports it is required (lets the user change consent).</li>
+        <li><code>ads_child_directed</code> (COPPA tag, default false) and <code>ads_max_content_rating</code> (<code>"G"</code>, <code>"PG"</code>, <code>"T"</code>, <code>"MA"</code>; default <code>"PG"</code>) must match your real audience and store declaration.</li>
+      </ul>
+    </section>
+
+    <section id="iap">
+      <h2>15. Remove Ads In-App Purchase</h2>
+      <p>API (<code>Purchases</code> autoload): <code>Purchases.buy(product_id)</code>, <code>Purchases.restore()</code>, <code>Purchases.owns(product_id)</code>; signals <code>purchase_completed(product_id)</code>, <code>purchase_failed(product_id, error)</code>, <code>purchases_restored()</code>. On success the purchase calls <code>Profile.set_ads_removed(true)</code>, which emits <code>EventBus.ads_removed_changed</code>.</p>
+      <table>
+        <thead><tr><th>Platform</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>Editor / desktop / Web</td><td>Simulated: buying always succeeds (for testing).</td></tr>
+          <tr><td>Android</td><td>Google Play Billing 3.3.0 already wired: connect &rarr; query product &rarr; purchase &rarr; acknowledge &rarr; grant. Pending (cash) payments are granted only when completed. <code>restore()</code> runs on every start, so reinstalling restores the purchase.</td></tr>
+          <tr><td>iOS</td><td>Needs a StoreKit plugin + a short code addition: full guide in <a href="#export-ios">section 18</a>.</td></tr>
+          <tr><td>Device build without a store plugin</td><td>Debug: simulated. Release: the purchase fails with <code>billing_unavailable</code> (never granted for free).</td></tr>
+        </tbody>
+      </table>
+      <h3>Android setup</h3>
+      <ol class="steps">
+        <li><strong>Binaries</strong> Install the Google Play Billing <code>bin/</code> folder (<a href="#plugins">section 12</a>).</li>
+        <li><strong>Product</strong> In Google Play Console &rarr; your app &rarr; Monetize &rarr; Products &rarr; In-app products, create a product with ID <code>remove_ads</code> (or change <code>remove_ads_product_id</code> in GameConfig to your ID) and activate it.</li>
+        <li><strong>Upload a build</strong> Products can only be bought from a build uploaded to a testing track (internal testing is enough) and installed from Google Play by a license tester account.</li>
+        <li><strong>Price label</strong> The button shows the localized price returned by the store; <code>remove_ads_price_label</code> is only the fallback text.</li>
+      </ol>
+    </section>
+
+    <section id="social">
+      <h2>16. Google Play Games (Android, optional)</h2>
+      <p>Disabled by default (<code>play_games_enabled = false</code>). All IDs ship as placeholders: <code>play_games_app_id = "YOUR_PLAY_GAMES_APP_ID"</code>, <code>play_games_leaderboard_id = "YOUR_LEADERBOARD_ID"</code> and 30 <code>play_games_achievement_ids</code> (<code>"YOUR_ACHIEVEMENT_ID_01"</code> &hellip;). Any ID that still starts with <code>YOUR_</code> is ignored on device.</p>
+      <ol class="steps">
+        <li><strong>Play Console</strong> Create the Play Games Services project, link your app and the OAuth credentials (SHA-1 of every signing key you use: debug keystore, upload key and the Play App Signing key).</li>
+        <li><strong>Leaderboard</strong> Create 1 leaderboard: integer, "larger is better". The game submits the player's total stars.</li>
+        <li><strong>Achievements</strong> Create 30 <em>standard</em> (not incremental) achievements in the in-game order: 1&ndash;10 stars, 11&ndash;20 coins, 21&ndash;30 levels.</li>
+        <li><strong>GameConfig</strong> Set <code>play_games_enabled = true</code>, <code>play_games_app_id</code>, <code>play_games_leaderboard_id</code> and the 30 achievement IDs in the same order.</li>
+        <li><strong>Export presets</strong> Enter the numeric Game ID in <em>Project &rarr; Export &rarr; Android &rarr; godot_play_game_services/game_id</em> in <strong>both</strong> Android presets (shipped as <code>0</code>).</li>
+        <li><strong>Testers</strong> While the Play Games project is unpublished, add your Google accounts as testers.</li>
+      </ol>
+      <p><code>SocialManager</code>: <code>sign_in()</code>, <code>show_leaderboard()</code>, <code>show_achievements()</code>, <code>sync_progress()</code> (submits total stars and unlocks every reached achievement; runs automatically after wins, coin changes and claims), signal <code>signed_in_changed(signed_in: bool)</code>.</p>
+    </section>
+
+    <section id="export-android">
+      <h2>17. Export: Android (step by step)</h2>
+      <ol class="steps">
+        <li><strong>Tools</strong> Install the Godot 4.7 export templates (<em>Editor &rarr; Manage Export Templates&hellip;</em>), the Android SDK and JDK 17, and point to them in <em>Editor Settings &rarr; Export &rarr; Android</em>.</li>
+        <li><strong>Gradle template</strong> <em>Project &rarr; Install Android Build Template&hellip;</em> (once). The included presets already have <em>Use Gradle Build</em> enabled (required by the AdMob plugin).</li>
+        <li><strong>Plugin binaries</strong> Download them as described in <a href="#plugins">section 12</a>.</li>
+        <li><strong>Package name</strong> In <em>Project &rarr; Export</em>, presets <em>Android</em> (debug APK) and <em>Android Release AAB</em>: set <code>package/unique_name</code> (placeholder <code>com.yourcompany.hippojump</code>), <code>package/name</code>, <code>version/code</code> (increase on every upload) and <code>version/name</code>.</li>
+        <li><strong>Keystore</strong> <strong>No keystore or password is included.</strong> Create one (<code>keytool -genkeypair -v -keystore my-release.keystore -alias my-alias -keyalg RSA -keysize 2048 -validity 10000</code>) and fill <em>Keystore &rarr; Release / Release User / Release Password</em> in the AAB preset. Keep it outside the project folder.</li>
+        <li><strong>IDs</strong> AdMob (<a href="#admob-ids">section 13</a>), Remove Ads product (<a href="#iap">section 15</a>), Play Games (<a href="#social">section 16</a>), privacy policy URL.</li>
+        <li><strong>Test</strong> Export the debug APK, install it on a phone and check: test ads load, consent flow, Remove Ads purchase (from a testing track), Restore purchases.</li>
+        <li><strong>Release</strong> <code>use_test_ids = false</code>, export the AAB with <em>Export With Debug</em> unchecked and upload it to Google Play Console.</li>
+      </ol>
+      <p>The same checklist in text form is in <code>Project/STORE_SETUP.md</code>.</p>
+    </section>
+
+    <section id="export-ios">
+      <h2>18. Export: iOS + StoreKit In-App Purchase (step by step)</h2>
+      <div class="callout">
+        <strong>What you need</strong>
+        A Mac with Xcode (recent version, iOS deployment target 15+), an Apple Developer Program membership, the Godot 4.7 export templates, and a real iPhone/iPad for testing (StoreKit and AdMob do not work reliably in the simulator).
+      </div>
+
+      <h3>Part A &mdash; AdMob on iOS</h3>
+      <ol class="steps">
+        <li><strong>iOS binaries</strong> <em>Project &rarr; Tools &rarr; AdMob Manager &rarr; iOS &rarr; Download &amp; Install</em>.</li>
+        <li><strong>App ID</strong> <em>Project Settings</em> (Advanced Settings on) &rarr; <em>AdMob &rarr; General &rarr; iOS &rarr; App ID</em>: your iOS AdMob App ID. The plugin adds it to <code>Info.plist</code> as <code>GADApplicationIdentifier</code> at export.</li>
+        <li><strong>Unit IDs</strong> <code>admob_banner_ios</code>, <code>admob_interstitial_ios</code>, <code>admob_rewarded_ios</code> in <code>default_config.tres</code>.</li>
+        <li><strong>Privacy (ATT)</strong> The template does not trigger Apple's App Tracking Transparency prompt by itself. If you want personalised ads on iOS, create an <em>IDFA explainer</em> message in AdMob &rarr; Privacy &amp; messaging (shown by UMP, which then triggers the ATT prompt) and add <code>NSUserTrackingUsageDescription</code> to <code>Info.plist</code> (iOS export preset &rarr; additional plist content, or in Xcode). Without it, ads are served non-personalised. Also check Google's current SKAdNetwork identifiers list in the <a href="https://developers.google.com/admob/ios/quick-start" target="_blank" rel="noopener noreferrer">Google Mobile Ads iOS quick start</a>.</li>
+      </ol>
+
+      <h3>Part B &mdash; Recommended StoreKit plugin</h3>
+      <p>We recommend <strong>Godot iOS plugin for In-App purchase</strong> by hrk4649 (MIT, StoreKit 2 in Swift, tested by its author with Godot 4.7): <a href="https://github.com/hrk4649/godot_ios_plugin_iap" target="_blank" rel="noopener noreferrer">github.com/hrk4649/godot_ios_plugin_iap</a>. Its singleton is <code>IOSInAppPurchase</code>; all calls go through <code>request(name, data)</code> and all answers come back on one <code>response(response_name, data)</code> signal.</p>
+      <ol class="steps">
+        <li><strong>Install</strong> In Godot open the <em>AssetLib</em> tab, search "Godot iOS plugin for In-App purchase", click <em>Download</em>. In the install dialog turn <strong>off</strong> "Ignore asset root" so its <code>ios/</code> folder is copied to the project root (<code>res://ios/plugins/&hellip;</code>). Alternatively download the release zip from GitHub and extract the <code>ios</code> folder into <code>Project/</code>.</li>
+        <li><strong>App Store Connect</strong> Create the app with your Bundle ID, accept the Paid Apps agreement, then <em>Monetization &rarr; In-App Purchases &rarr; +</em>: type <strong>Non-Consumable</strong>, Product ID <code>remove_ads</code> (must equal <code>remove_ads_product_id</code>), price, display name and review screenshot.</li>
+        <li><strong>Connect the plugin to the template</strong> Open <code>scripts/autoload/purchases.gd</code> and make the four changes below. Android code is untouched.</li>
+      </ol>
+      <p><strong>Change 1</strong> &mdash; recognise the plugin (replace the existing <code>_has_billing_plugin</code>):</p>
+<pre><code>func _has_billing_plugin() -&gt; bool:
+	return Engine.has_singleton("GodotGooglePlayBilling") or Engine.has_singleton("IOSInAppPurchase")</code></pre>
+      <p><strong>Change 2</strong> &mdash; set it up: add the first two lines at the very top of <code>_setup_billing()</code>:</p>
+<pre><code>func _setup_billing() -&gt; void:
+	if OS.has_feature("ios"):
+		_setup_ios_store()
+		return
+	# ... existing Android code stays below ...</code></pre>
+      <p><strong>Change 3</strong> &mdash; route buy and restore: add these lines at the very top of <code>_real_buy()</code> and <code>_real_restore()</code>:</p>
+<pre><code>func _real_buy(product_id: String) -&gt; void:
+	if _ios_store != null:
+		_ios_store.call("request", "purchase", {"productID": product_id})
+		return
+	# ... existing Android code ...
+
+func _real_restore() -&gt; void:
+	if _ios_store != null:
+		_restore_requested = true
+		# Silent check of what the player owns (no Apple ID popup).
+		_ios_store.call("request", "transactionCurrentEntitlements", {})
+		return
+	# ... existing Android code ...</code></pre>
+      <p><strong>Change 4</strong> &mdash; paste this block at the end of the file:</p>
+<pre><code># --- iOS StoreKit wiring (hrk4649/godot_ios_plugin_iap) -------------------------------------
+
+var _ios_store: Object
+
+
+func _setup_ios_store() -&gt; void:
+	if not Engine.has_singleton("IOSInAppPurchase"):
+		return
+	_ios_store = Engine.get_singleton("IOSInAppPurchase")
+	_ios_store.connect("response", _on_ios_response)   # connect BEFORE any request
+	_ios_store.call("request", "startUpdateTask", {})   # purchases finished outside the app
+	_ios_store.call("request", "products", {"productIDs": [App.config.remove_ads_product_id]})
+
+
+func _on_ios_response(response_name: String, data: Dictionary) -&gt; void:
+	match response_name:
+		"products":
+			for p: Variant in data.get("products", []):
+				if p is Dictionary and str((p as Dictionary).get("id", "")) == App.config.remove_ads_product_id:
+					var price: String = str((p as Dictionary).get("displayPrice", ""))
+					if price != "":
+						App.config.remove_ads_price_label = price  # localized price on the button
+		"purchase":
+			var id: String = str(data.get("productID", App.config.remove_ads_product_id))
+			if str(data.get("result", "")) == "success":
+				_grant(id)
+			else:
+				purchase_failed.emit(id, str(data.get("result", "failed")))  # cancelled, pending, error
+		"transactionCurrentEntitlements":
+			for t: Variant in data.get("transactions", []):
+				if t is Dictionary:
+					var owned_id: String = str((t as Dictionary).get("productID", ""))
+					if owned_id != "" and not owns(owned_id):
+						_grant(owned_id)
+			if _restore_requested:
+				_restore_requested = false
+				purchases_restored.emit()</code></pre>
+      <p>The response names and keys above follow the plugin's README at the time of writing; if you install a newer plugin version, compare them with its README. Optional: Apple's full "Restore" (Apple ID sign-in popup) is <code>_ios_store.call("request", "appStoreSync", {})</code>; use it only from an explicit button tap.</p>
+
+      <h3>Part C &mdash; Export and test</h3>
+      <ol class="steps">
+        <li><strong>Preset</strong> <em>Project &rarr; Export &rarr; Add&hellip; &rarr; iOS</em>. Set <em>App Store Team ID</em>, <em>Bundle Identifier</em> (same as App Store Connect), version / short version, icons, and in the <em>Resources</em> tab add <code>tests/*</code> to the exclude filter. In the <em>Plugins</em> section tick <strong>Ios In App Purchase</strong>.</li>
+        <li><strong>Export</strong> the Xcode project to a folder outside <code>Project/</code> and open the <code>.xcodeproj</code>.</li>
+        <li><strong>Signing</strong> Xcode &rarr; target &rarr; <em>Signing &amp; Capabilities</em>: choose your team, then <em>+ Capability &rarr; In-App Purchase</em>.</li>
+        <li><strong>Sandbox account</strong> Create a Sandbox tester in App Store Connect &rarr; Users and Access &rarr; Sandbox, and sign in to it on the device (Settings &rarr; App Store &rarr; Sandbox Account).</li>
+        <li><strong>Run on device</strong> Check: test ads appear (<code>use_test_ids = true</code>), the Remove Ads button shows the store price, buying hides the banner, and after deleting and reinstalling the app the purchase comes back on launch.</li>
+        <li><strong>Release</strong> <code>use_test_ids = false</code>, <em>Product &rarr; Archive</em> in Xcode, upload, and submit. Apple requires the visible <em>Restore purchases</em> button (already in the Shop) and a privacy policy URL.</li>
+      </ol>
+    </section>
+
+    <section id="export-web">
+      <h2>19. Export: Web</h2>
+      <p>Preset <em>Web</em> is included (output <code>builds/web/index.html</code>; plugin folders and binaries are excluded). Ads, purchases and Play Games run in safe mock mode, which makes the Web build ideal for a playable demo. Host the exported folder on any static host that serves <code>.wasm</code> files; if your host cannot send cross-origin isolation headers, leave <em>Thread Support</em> off in the preset.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>20. Troubleshooting</h2>
+      <h3>20.1 AdMob &amp; consent (UMP)</h3>
+      <div class="faq-item">
+        <h4>The consent form never appears</h4>
+        <ul>
+          <li>Expected outside regions that require consent (EEA, UK, Switzerland, some US states) and in the editor / Web (mock provider).</li>
+          <li>You must publish a GDPR (and/or US states) message in AdMob &rarr; Privacy &amp; messaging for <em>this</em> app; otherwise UMP reports "form not available" and the template continues without it.</li>
+          <li>To test from anywhere, force the EEA temporarily in <code>scripts/autoload/ads/poing_admob_provider.gd</code>, function <code>request_consent()</code>, right after <code>var params: Object = params_script.new()</code>:
+<pre><code>	# TEMPORARY &mdash; remove before release
+	var dbg_script: Script = _classes.get("ConsentDebugSettings")
+	if dbg_script != null and OS.is_debug_build():
+		var dbg: Object = dbg_script.new()
+		dbg.set("debug_geography", 1)  # DebugGeography.Values.EEA
+		var ids: Array[String] = ["YOUR_HASHED_DEVICE_ID"]  # printed by UMP in Logcat / Xcode console
+		dbg.set("test_device_hashed_ids", ids)
+		params.set("consent_debug_settings", dbg)</code></pre></li>
+        </ul>
+      </div>
+      <div class="faq-item">
+        <h4>The form appeared once and I want to see it again</h4>
+        <p>Consent is remembered by the device. Uninstall/reinstall the app, or call <code>UserMessagingPlatform.consent_information.reset()</code> once in a debug build before <code>AdManager.request_ump_consent()</code> runs.</p>
+      </div>
+      <div class="faq-item">
+        <h4>No ads after the user declined consent</h4>
+        <p>Expected in consent regions: Google may serve limited ads or none. The game is never blocked (the template always continues). Rewarded buttons hide themselves when no ad is ready (<code>AdManager.is_rewarded_ready()</code>).</p>
+      </div>
+      <div class="faq-item">
+        <h4>"Ad privacy choices" button missing in Settings</h4>
+        <p>It appears only when UMP says privacy options are required (consent regions with a published message), as Google requires. Outside those regions it is correctly hidden.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Only test ads appear after adding my real IDs</h4>
+        <p>Check <code>use_test_ids = false</code> and that you exported a <strong>release</strong> build: with <code>test_ids_in_debug_builds = true</code>, debug builds always use test ads. The log line <code>[AdManager] ready with provider '&hellip;' (test ids: true/false)</code> tells you which IDs are active. New ad units can take a few hours to start serving.</p>
+      </div>
+      <div class="faq-item">
+        <h4>App crashes on launch after adding AdMob (Android or iOS)</h4>
+        <p>The App ID is missing or malformed in Project Settings &rarr; AdMob (it must contain <code>~</code>, e.g. <code>ca-app-pub-1234567890123456~1234567890</code>; ad unit IDs contain <code>/</code>). Do not put an ad unit ID in the App ID field.</p>
+      </div>
+
+      <h3>20.2 Daily reward edge cases</h3>
+      <div class="faq-item">
+        <h4>"Please check your device clock" and the bonus cannot be claimed</h4>
+        <p>The clock-tamper guard (<code>scripts/core/daily_reward.gd</code>) blocks claims when the device time is more than 1 hour (<code>CLOCK_TOLERANCE_SECONDS = 3600</code>) earlier than the latest time the game has seen. It unlocks by itself once the real time passes that point. A player who had the clock set in the future and then corrected it will wait that difference; raise the tolerance if this matters for your audience. When testing with a changed clock, reset <code>daily.last_seen_utc</code> to <code>0</code> in <code>save.json</code>.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Streak went back to Day 1</h4>
+        <p>By design, missing one calendar day restarts the streak (text shown on the screen). To allow a missed day, change <code>next_streak()</code> in <code>daily_reward.gd</code> to accept <code>today - 2</code> as well.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What happens after Day 30?</h4>
+        <p>The streak keeps counting and the rewards cycle back to the Day 1 value (<code>daily_rewards</code> is used in a loop). Add more values to make a longer calendar.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Time zones, travel and daylight saving</h4>
+        <p>The day changes at local midnight of the device's current time zone. Flying west can make "today" earlier, so the bonus becomes available a few hours later; flying east, a few hours earlier. Moving the clock forward is not detectable offline; if your economy needs strict protection, validate the day with a server time.</p>
+      </div>
+      <div class="faq-item">
+        <h4>"Claim x2" ad was closed early or failed</h4>
+        <p>The player still receives the normal (x1) reward; the bonus is never lost.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Testing the daily reward quickly</h4>
+        <p>Close the game, open <code>save.json</code> (<em>Project &rarr; Open User Data Folder</em>), set <code>daily.last_claim_day</code> to a smaller number (yesterday = current value &minus; 1 keeps the streak, &minus; 2 breaks it) and run again.</p>
+      </div>
+
+      <h3>20.3 Google Play Games</h3>
+      <div class="faq-item">
+        <h4>Leaderboard / Play Games buttons do not appear</h4>
+        <ul>
+          <li><code>play_games_enabled</code> is false, or <code>play_games_app_id</code> still starts with <code>YOUR_</code> (Logcat: <code>[SocialManager] play_games_app_id is still a placeholder: Play Games is off.</code>).</li>
+          <li>The Play Game Services <code>bin/</code> folder is missing (<a href="#plugins">section 12</a>).</li>
+        </ul>
+      </div>
+      <div class="faq-item">
+        <h4>Sign-in always fails</h4>
+        <ul>
+          <li><code>godot_play_game_services/game_id</code> is still <code>0</code> or differs from the Game ID in Play Console (set it in <strong>both</strong> Android presets).</li>
+          <li>The SHA-1 of the key that signed the build is not registered in the Play Games credentials. Debug builds, your upload key and Google's Play App Signing key each have a different SHA-1: add all you use.</li>
+          <li>The package name in the preset differs from the one linked in Play Console, or your account is not in the testers list while the project is unpublished.</li>
+        </ul>
+      </div>
+      <div class="faq-item">
+        <h4>The wrong achievement unlocks, or one never unlocks</h4>
+        <ul>
+          <li>The 30 IDs in <code>play_games_achievement_ids</code> must follow the in-game order: 1&ndash;10 star goals, 11&ndash;20 coin goals, 21&ndash;30 level goals. One shifted ID shifts all the following ones.</li>
+          <li>An entry still starting with <code>YOUR_</code> is skipped. Check for spaces or line breaks copied with the ID.</li>
+          <li>Achievements created as <em>incremental</em> in Play Console will not unlock: the template calls <code>unlockAchievement</code>, so create them as standard achievements.</li>
+          <li>Each ID is reported once per session; after fixing IDs, restart the app. Unlocking only happens while signed in, and catches up on the next sync.</li>
+        </ul>
+      </div>
+
+      <h3>20.4 Purchases</h3>
+      <div class="faq-item">
+        <h4>"product_not_found" / "billing_unavailable"</h4>
+        <p>The product ID differs from <code>remove_ads_product_id</code>, the product is not active, the build was not installed from a Play testing track / with a Sandbox account, or the store plugin is missing in a release build (iOS: see <a href="#export-ios">section 18</a>).</p>
+      </div>
+
+      <h3>20.5 Generic export issues</h3>
+      <div class="faq-item">
+        <h4>Android export fails with a missing <code>.aar</code> or "Use Gradle Build must be enabled"</h4>
+        <p>Install the plugin binaries (<a href="#plugins">section 12</a>) and keep <em>Use Gradle Build</em> on.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Ads do not show in the editor or on Web</h4>
+        <p>Expected: the mock provider shows a "TEST AD" overlay there. Test real ads on a physical device.</p>
+      </div>
+      <div class="faq-item">
+        <h4>"Export templates for this version are missing"</h4>
+        <p><em>Editor &rarr; Manage Export Templates&hellip; &rarr; Download and Install</em> for your exact Godot version.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Keystore signing error</h4>
+        <p>Use JDK 17 and check the keystore path, alias and passwords in the export preset.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Editor crashes on older Intel Macs</h4>
+        <p>Start Godot with <code>--rendering-method gl_compatibility</code> (MoltenVK issue with the Mobile renderer).</p>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>21. Credits &amp; Licenses</h2>
+      <table>
+        <thead><tr><th>Component</th><th>Author / Source</th><th>License</th></tr></thead>
+        <tbody>
+          <tr><td>Game art, music, original sounds and mascot</td><td>Game Empire Studio / Harpia Studio Games (author's own assets)</td><td>Included under the Envato Market license of this item</td></tr>
+          <tr><td>UI sound effects and mascot voices</td><td>Procedurally generated by the author</td><td>Included under the Envato Market license of this item</td></tr>
+          <tr><td>Godot Engine (not included, required to open the project)</td><td><a href="https://godotengine.org" target="_blank" rel="noopener noreferrer">godotengine.org</a></td><td>MIT</td></tr>
+          <tr><td>Default UI font (bundled with Godot, not included in this package)</td><td>Open Sans, via Godot Engine</td><td>As distributed with Godot</td></tr>
+          <tr><td>AdMob plugin 5.1.0 (<code>addons/admob</code>)</td><td><a href="https://github.com/poingstudios/godot-admob-plugin" target="_blank" rel="noopener noreferrer">Poing Studios</a></td><td>MIT (<code>addons/admob/LICENSE</code>)</td></tr>
+          <tr><td>Google Play Billing plugin 3.3.0 (<code>addons/GodotGooglePlayBilling</code>)</td><td><a href="https://github.com/godot-sdk-integrations/godot-google-play-billing" target="_blank" rel="noopener noreferrer">Godot Engine contributors</a></td><td>MIT (<code>addons/GodotGooglePlayBilling/LICENSE</code>)</td></tr>
+          <tr><td>Play Game Services plugin 3.4.0 (<code>addons/GodotPlayGameServices</code>)</td><td><a href="https://github.com/godot-sdk-integrations/godot-play-game-services" target="_blank" rel="noopener noreferrer">Jacob Ib&aacute;&ntilde;ez S&aacute;nchez</a></td><td>MIT (<code>addons/GodotPlayGameServices/LICENSE</code>)</td></tr>
+          <tr><td>Recommended iOS IAP plugin (not included)</td><td><a href="https://github.com/hrk4649/godot_ios_plugin_iap" target="_blank" rel="noopener noreferrer">hrk4649</a></td><td>MIT</td></tr>
+        </tbody>
+      </table>
+      <p>Google AdMob, Google Play and Google Play Games are trademarks of Google LLC. App Store and StoreKit are trademarks of Apple Inc. The Godot logo used in the item preview is by Andrea Calabr&oacute;, licensed under CC BY 4.0.</p>
+    </section>
+
+    <section id="support">
+      <h2>22. Support &amp; Changelog</h2>
+      <p>Please include your purchase code, Godot version, target platform and the Output / Logcat lines that start with <code>[AdManager]</code>, <code>[Purchases]</code> or <code>[SocialManager]</code>: <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a></p>
+      <h3>Changelog</h3>
+      <ul>
+        <li><strong>v1.0.3:</strong> Documentation expanded: complete iOS export guide with a recommended StoreKit plugin and ready-to-paste Remove Ads wiring; save file layout and migration strategy; plain-language ad rules (Remove Ads effect, cooldown / grace / every-N interaction, frequency capping); beginner sprite-swap guide with before/after example; more GDScript examples (Profile coins, achievements, runtime theme); how to run the tests; template-specific troubleshooting (UMP consent, daily reward edge cases, Play Games IDs); full list of every AdMob ID location.</li>
+        <li><strong>v1.0.2:</strong> Clean package (no system files, build artifacts or plugin binaries), single project root, iOS AdMob placeholders, documentation aligned with the code.</li>
+        <li><strong>v1.0.0:</strong> Initial release.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 Game Empire Studio (Mobile Publishing Label: Harpia Studio Games). All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hippo Jump | Multi-Engine Arcade Platformer Game Template — Documentation Hub</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-active: #38bdf8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 270px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 28px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.brand {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.back-hub {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--sidebar-active);
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.back-hub:hover { text-decoration: underline; }
+.brand-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(56,189,248,0.15);
+  color: var(--sidebar-active);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.brand h1 { font-size: 19px; color: #ffffff; line-height: 1.25; }
+.brand p { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.nav-group {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 16px 12px 6px;
+}
+.nav-group:first-of-type { margin-top: 0; }
+.nav-list { list-style: none; }
+.nav-list li { margin-bottom: 4px; }
+.nav-list a {
+  display: block;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-list a:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+
+.main {
+  margin-left: 270px;
+  flex: 1;
+  padding: 40px 48px 80px;
+  max-width: 1060px;
+}
+.hero {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 36px;
+  border-radius: 14px;
+  margin-bottom: 32px;
+}
+.hero h2 { font-size: 28px; margin-bottom: 10px; color: #fff; border: none; padding: 0; }
+.hero p { color: #cbd5e1; font-size: 15px; max-width: 720px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.meta-pill {
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 21px;
+  color: #0f172a;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+p { margin-bottom: 12px; font-size: 15px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 18px 0 6px;
+}
+.engine-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.engine-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+.engine-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+.engine-tag.live { background: #dcfce7; color: #15803d; }
+.engine-tag.soon { background: #e2e8f0; color: #475569; }
+.engine-card h3 { font-size: 18px; color: #0f172a; margin-bottom: 8px; }
+.engine-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.engine-specs {
+  list-style: none;
+  margin: 0 0 18px 0;
+  padding: 0;
+  font-size: 13px;
+  color: #334155;
+}
+.engine-specs li { margin-bottom: 5px; }
+.btn-doc {
+  display: inline-block;
+  text-align: center;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn-doc:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+.badge-soon {
+  display: inline-block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 7px;
+}
+
+.callout {
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.success { border-left-color: var(--success); background: var(--success-soft); }
+.callout strong { display: block; margin-bottom: 4px; color: #0f172a; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.feature-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px;
+  background: #f8fafc;
+}
+.feature-box h4 { font-size: 14.5px; color: #0f172a; margin-bottom: 4px; }
+.feature-box p { font-size: 13px; color: var(--muted); margin: 0; }
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.screenshot-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+  text-align: center;
+}
+.screenshot-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+.screenshot-card figcaption {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { position: relative; width: 100%; height: auto; padding: 20px; }
+  .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-list li { margin: 0; }
+  .nav-group { width: 100%; }
+  .main { margin-left: 0; padding: 22px 18px 60px; }
+  section { padding: 20px; }
+}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <a class="back-hub" href="../index.html">&larr; All Studio Templates</a><br/>
+      <span class="brand-badge">Documentation Hub</span>
+      <h1>Hippo Jump</h1>
+      <p>Multi-Engine Game Template<br/>by Game Empire Studio</p>
+    </div>
+
+    <div class="nav-group">Engine Editions</div>
+    <ul class="nav-list">
+      <li><a href="godot.html">Godot 4 Edition (v1.0.3)</a></li>
+      <li><a href="unity.html">Unity 6 Edition (v1.0.0)</a></li>
+    </ul>
+
+    <div class="nav-group">Overview</div>
+    <ul class="nav-list">
+      <li><a href="#editions">1. Choose Your Engine</a></li>
+      <li><a href="#live-demo">2. Live Android Demo</a></li>
+      <li><a href="#features">3. Included Game Systems</a></li>
+      <li><a href="#screenshots">4. Screenshots</a></li>
+      <li><a href="#support">5. Buyer Support</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h2>Hippo Jump | Multi-Engine Documentation Hub</h2>
+      <p>Select your game engine below to access the complete setup manual, reskinning guide, AdMob &amp; In-App Purchase configuration, save migration reference, and Android / iOS / Web export checklists.</p>
+      <div class="meta-row">
+        <span class="meta-pill">300 Levels (3 Modes &times; 100)</span>
+        <span class="meta-pill">AdMob + UMP Consent</span>
+        <span class="meta-pill">Remove Ads IAP</span>
+        <span class="meta-pill">Google Play Games</span>
+        <span class="meta-pill">EN / ES / PT</span>
+      </div>
+    </div>
+
+    <section id="editions">
+      <h2>1. Choose Your Engine Documentation</h2>
+      <p>Each edition is built natively for its engine with clean architecture, a single Inspector configuration asset, and zero-setup Editor mock providers:</p>
+
+      <div class="engine-grid">
+        <div class="engine-card">
+          <div>
+            <span class="engine-tag live">Available &bull; v1.0.3</span>
+            <h3>Godot 4 Edition</h3>
+            <p>Written in strictly typed GDScript 4.x with a central <code>GameConfig</code> Resource (<code>.tres</code>) and Autoload services.</p>
+            <ul class="engine-specs">
+              <li><strong>Engine:</strong> Godot 4.7.x (Standard)</li>
+              <li><strong>Ads &amp; IAP:</strong> Poing AdMob + Play Billing + StoreKit</li>
+              <li><strong>Tests:</strong> 104 unit + 31 smoke checks</li>
+            </ul>
+          </div>
+          <a class="btn-doc" href="godot.html">Open Godot 4 Documentation &rarr;</a>
+        </div>
+
+        <div class="engine-card">
+          <div>
+            <span class="engine-tag live">Available &bull; v1.0.0</span>
+            <h3>Unity 6 Edition</h3>
+            <p>Written in modular C# with a central <code>ScriptableObject</code> config, persistent managers, and Unity Test Runner suites.</p>
+            <ul class="engine-specs">
+              <li><strong>Engine:</strong> Unity 6 (6000.x LTS)</li>
+              <li><strong>Ads &amp; IAP:</strong> Google Mobile Ads + Unity IAP</li>
+              <li><strong>Tests:</strong> EditMode + PlayMode suites</li>
+            </ul>
+          </div>
+          <a class="btn-doc" href="unity.html">Open Unity 6 Documentation &rarr;</a>
+        </div>
+
+        <div class="engine-card">
+          <div>
+            <span class="engine-tag soon">In Development</span>
+            <h3>GameMaker Edition</h3>
+            <p>Native GML 2.3+ implementation with persistent manager objects, struct-based configuration, and mobile extensions.</p>
+            <ul class="engine-specs">
+              <li><strong>Engine:</strong> GameMaker LTS</li>
+              <li><strong>Ads &amp; IAP:</strong> Official AdMob + In-App Purchases</li>
+              <li><strong>Targets:</strong> Android / iOS / HTML5</li>
+            </ul>
+          </div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-demo">
+      <h2>2. Live Android Demo</h2>
+      <div class="callout success">
+        <strong>Play the Published Release on Google Play</strong>
+        Test the live build on Android: <a href="https://play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump" target="_blank" rel="noopener noreferrer">Hippo Jumping on Google Play</a>.<br/>
+        <small><em>Brand note: <b>Game Empire Studio</b> (template publishing brand) and <b>Harpia Studio Games</b> (Google Play publishing label) are owned and operated by the same sole developer and copyright holder.</em></small>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>3. Included Game Systems (All Editions)</h2>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h4>300 Levels &amp; 3 Modes</h4>
+          <p>Easy, Normal, and Hard difficulties with 100 levels each, 3-star scoring, and coin level-unlock option.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Economy &amp; Shop</h4>
+          <p>Coin wallet, consumable items (extra spins, hearts, shields/potions), and 4 unlockable character skins.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Retention &amp; Mascot</h4>
+          <p>Lucky Spin Wheel, 30-day streak Daily Bonus, 30 goal-based Achievements, and a reactive UI Mascot.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Policy-Safe Monetization</h4>
+          <p>AdMob Banner, throttled Interstitials, opt-in Rewarded ads, Google UMP consent, and Remove Ads IAP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>4. Screenshots</h2>
+      <p>The main screens included out of the box across every engine edition:</p>
+      <div class="screenshot-grid">
+        <figure class="screenshot-card"><img src="screenshots/01_main_menu.jpg" alt="Main Menu screen" /><figcaption>Main Menu</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/02_gameplay.jpg" alt="Gameplay HUD screen" /><figcaption>Gameplay &amp; HUD</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/03_win.jpg" alt="Level complete popup" /><figcaption>Level Complete</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/04_levels.jpg" alt="Level selection grid" /><figcaption>Level Select &amp; Stars</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/05_shop_skins.jpg" alt="Shop and skins screen" /><figcaption>Shop, Skins &amp; Remove Ads</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/06_lucky_wheel.jpg" alt="Lucky wheel screen" /><figcaption>Lucky Wheel</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/07_daily_bonus.jpg" alt="Daily bonus calendar" /><figcaption>30-Day Daily Reward</figcaption></figure>
+        <figure class="screenshot-card"><img src="screenshots/08_achievements.jpg" alt="Achievements screen" /><figcaption>Achievements</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2>5. Buyer Support</h2>
+      <p>Need assistance with setup, reskinning, or store builds? Contact us with your purchase code, engine edition, and target platform: <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a>.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 Game Empire Studio (Mobile Publishing Label: Harpia Studio Games). All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
