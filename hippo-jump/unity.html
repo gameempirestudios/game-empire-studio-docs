@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hippo Jump | Unity 6 Arcade Platformer Game Template — Documentation</title>
+  <title>Hippo Jump | Complete Unity 6 Mobile Game Template — Documentation</title>
   <style>
 :root {
   --bg: #f8fafc;
@@ -216,6 +216,30 @@ th { background: #f8fafc; font-weight: 700; color: #0f172a; }
   color: #334155;
 }
 
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.engine-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f8fafc;
+}
+.engine-card h4 { font-size: 15px; color: #0f172a; margin-bottom: 6px; }
+.engine-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.badge-soon {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
 footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
 
 @media (max-width: 860px) {
@@ -248,24 +272,20 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
 .sheet-demo div { border: 2px dashed #94a3b8; border-radius: 4px; font-size: 11px; color: #475569; display: flex; align-items: flex-end; justify-content: center; padding: 4px; background: #fff; }
 .faq-item ul { font-size: 14px; margin: 6px 0 0 18px; color: #334155; }
 .faq-item ul li { margin-bottom: 4px; }
+.toc-note { font-size: 13px; color: var(--muted); }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .nav-group { width: 100%; } }
 </style>
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand">
-      <div style="display:flex;gap:12px;margin-bottom:10px;font-size:12px;">
-        <a href="../index.html" style="color:#38bdf8;text-decoration:none;">&larr; Studio Portal</a>
-        <span style="color:#475569;">|</span>
-        <a href="index.html" style="color:#38bdf8;text-decoration:none;">All Engines</a>
-      </div>
       <span class="brand-badge">Unity 6 Edition &bull; v1.0.0</span>
       <h1>Hippo Jump</h1>
-      <p>Unity 6 Arcade Platformer Game Template<br/>by Game Empire Studio</p>
+      <p>Complete Mobile Game Template<br/>by Game Empire Studio</p>
     </div>
     <div class="nav-group">Getting started</div>
     <ul class="nav-list">
-      <li><a href="#overview">1. Overview &amp; Live Demo</a></li>
+      <li><a href="#overview">1. Overview &amp; Requirements</a></li>
       <li><a href="#screenshots">2. Screenshots</a></li>
       <li><a href="#quickstart">3. Quick Start &amp; Package Contents</a></li>
       <li><a href="#architecture">4. Structure &amp; Architecture</a></li>
@@ -285,7 +305,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
     </ul>
     <div class="nav-group">Monetization &amp; services</div>
     <ul class="nav-list">
-      <li><a href="#sdks">12. SDKs &amp; Packages</a></li>
+      <li><a href="#plugins">12. Optional Plugins &amp; Defines</a></li>
       <li><a href="#admob-ids">13. AdMob IDs (where to put yours)</a></li>
       <li><a href="#ad-policy">14. Ad Rules at Runtime</a></li>
       <li><a href="#iap">15. Remove Ads IAP</a></li>
@@ -293,9 +313,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
     </ul>
     <div class="nav-group">Publishing</div>
     <ul class="nav-list">
-      <li><a href="#export-android">17. Export: Android</a></li>
-      <li><a href="#export-ios">18. Export: iOS + StoreKit IAP</a></li>
-      <li><a href="#export-web">19. Export: WebGL</a></li>
+      <li><a href="#build-android">17. Build: Android</a></li>
+      <li><a href="#build-ios">18. Build: iOS</a></li>
+      <li><a href="#build-webgl">19. Build: WebGL &amp; Desktop</a></li>
     </ul>
     <div class="nav-group">Help</div>
     <ul class="nav-list">
@@ -306,516 +326,422 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
   </aside>
 
   <main class="main">
-    <div class="hero" id="overview">
-      <h2>Hippo Jump | Unity 6 Arcade Platformer Game Template</h2>
-      <p>A complete portrait 2D vertical jumper for Unity 6 (C#): 3 modes &times; 100 levels, star rating, coin economy, item and skin shop, lucky wheel, 30-day daily reward, 30 achievements, reactive mascot, AdMob (banner, interstitial, rewarded) with Google UMP consent, Remove Ads in-app purchase, Google Play Games and English / Spanish / Portuguese localization.</p>
+    <div class="hero">
+      <h2>Hippo Jump | Complete Unity 6 Mobile Game Template</h2>
+      <p>A complete portrait 2D vertical jumper for Unity 6: 3 modes &times; 100 levels, star rating, coin economy, item and skin shop, lucky wheel, 30-day daily reward, 30 achievements, reactive mascot, AdMob (banner, interstitial, rewarded) with Google UMP consent, Remove Ads in-app purchase, optional Google Play Games and English / Spanish / Portuguese localization.</p>
       <div class="meta-row">
         <span class="meta-pill">Version: v1.0.0</span>
-        <span class="meta-pill">Engine: Unity 6 (6000.x LTS, C#)</span>
-        <span class="meta-pill">Targets: Android / iOS / WebGL</span>
-        <span class="meta-pill">AdMob + Unity IAP</span>
+        <span class="meta-pill">Unity 6000.3 LTS or newer (C#)</span>
+        <span class="meta-pill">Targets: Android / iOS / WebGL / Desktop</span>
+        <span class="meta-pill">AdMob + IAP ready</span>
         <span class="meta-pill">Languages: EN / ES / PT</span>
       </div>
     </div>
 
-    <section>
-      <h2>1. Overview &amp; Live Demo</h2>
-      <p>Thank you for purchasing <strong>Hippo Jump (Unity 6 Edition)</strong> by <strong>Game Empire Studio</strong>. The sample game inside the template is called <em>Hippo Jumping</em>; you are expected to rename and reskin it.</p>
-      <p>How the project is organised, in one sentence: <strong>game rules live in pure, engine-agnostic C# classes</strong> (<code>Assets/HippoJump/Scripts/Core/</code>), <strong>every tunable value lives in one Inspector ScriptableObject</strong> (<code>Assets/HippoJump/Resources/DefaultGameConfig.asset</code>), and <strong>ads, purchases and leaderboards sit behind persistent managers with safe mock fallbacks</strong>, so the game runs in the Unity Editor with zero SDK setup.</p>
-      <div class="callout success">
-        <strong>Live Android Demo (Google Play)</strong>
-        Play the published build: <a href="https://play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump" target="_blank" rel="noopener noreferrer">Hippo Jumping on Google Play</a>.<br/>
-        <small><em>Brand note: <b>Game Empire Studio</b> (template publishing brand) and <b>Harpia Studio Games</b> (Google Play publishing label) are owned and operated by the same sole developer and copyright holder.</em></small>
-      </div>
+    <section id="overview">
+      <h2>1. Overview &amp; Requirements</h2>
+      <p>Thank you for choosing <strong>Hippo Jump</strong> (Unity 6 Edition) by Game Empire Studio. The template is a finished, playable game that you are expected to rename, reskin and publish under your own brand.</p>
+      <p><strong>How the project is organised, in one sentence:</strong> game rules live in plain C# classes with no Unity dependency (<code>Scripts/Core/</code>, unit tested), every tunable value lives in one ScriptableObject (<code>Resources/HippoJumpingConfig.asset</code>), and ads, purchases and leaderboards sit behind small services with safe mock fallbacks, so the game runs in the Editor with zero setup and zero accounts.</p>
       <h3>Requirements</h3>
       <table>
-        <thead><tr><th>To&hellip;</th><th>You need</th></tr></thead>
-        <tbody>
-          <tr><td>Open, edit and play in the Editor / desktop / WebGL</td><td><strong>Unity 6 (6000.0 LTS or newer)</strong> with 2D Sprite and TextMeshPro packages (already listed in <code>Packages/manifest.json</code>). No external SDKs or accounts required.</td></tr>
-          <tr><td>Build for Android</td><td>Unity Android Build Support module (Android SDK, NDK &amp; OpenJDK 17) and the official AdMob / IAP packages (<a href="#sdks">section 12</a>). Step by step: <a href="#export-android">section 17</a>.</td></tr>
-          <tr><td>Build for iOS</td><td>A Mac with Xcode 15+, an Apple Developer Program membership, Unity iOS Build Support, Google Mobile Ads iOS SDK and Unity IAP (<a href="#export-ios">section 18</a>).</td></tr>
-        </tbody>
+        <tr><th>To&hellip;</th><th>You need</th></tr>
+        <tr><td>Open, edit and play in the Editor</td><td>Unity <strong>6000.3 LTS</strong> (developed and tested on 6000.3.30f1), Built-In Render Pipeline (2D). Packages: <em>uGUI 2.0</em> (TextMeshPro included) and <em>Test Framework</em>, both part of every new Unity 6 project. No accounts, no plugins.</td></tr>
+        <tr><td>Real in-app purchases on Android / iOS</td><td><em>In-App Purchasing</em> package <code>com.unity.purchasing</code> <strong>4.x</strong> (tested with 4.15.1) from the Package Manager. Optional: without it purchases are simulated in the Editor and fail safely in release builds.</td></tr>
+        <tr><td>Real AdMob ads on Android / iOS</td><td>The free <em>Google Mobile Ads Unity Plugin</em> (v9 or newer, includes UMP) from Google. Optional: without it a mock provider is used.</td></tr>
+        <tr><td>Google Play Games (Android)</td><td>The free <em>Google Play Games plugin for Unity</em> (v11 / 2.x or newer). Optional and off by default.</td></tr>
       </table>
+      <div class="callout">
+        <strong>No third-party code is included</strong>
+        The package contains only the author's own code and assets. Google Mobile Ads, Google Play Games and Unity IAP are <em>not</em> bundled: the adapters for them are compiled only when you add the plugin and a scripting define (section 12), so the project always compiles cleanly without them.
+      </div>
     </section>
 
     <section id="screenshots">
       <h2>2. Screenshots</h2>
-      <p>The main screens included out of the box:</p>
+      <p>The main screens included out of the box (all built at runtime with uGUI + TextMeshPro):</p>
       <div class="screenshot-grid">
-        <figure class="screenshot-card"><img src="screenshots/01_main_menu.jpg" alt="Main Menu screen" /><figcaption>Main Menu</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/02_gameplay.jpg" alt="Gameplay HUD screen" /><figcaption>Gameplay &amp; HUD</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/03_win.jpg" alt="Level complete popup" /><figcaption>Level Complete</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/04_levels.jpg" alt="Level selection grid" /><figcaption>Level Select &amp; Stars</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/05_shop_skins.jpg" alt="Shop and skins screen" /><figcaption>Shop, Skins &amp; Remove Ads</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/06_lucky_wheel.jpg" alt="Lucky wheel screen" /><figcaption>Lucky Wheel</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/07_daily_bonus.jpg" alt="Daily bonus calendar" /><figcaption>30-Day Daily Reward</figcaption></figure>
-        <figure class="screenshot-card"><img src="screenshots/08_achievements.jpg" alt="Achievements screen" /><figcaption>Achievements</figcaption></figure>
+        <div class="screenshot-card"><img src="screenshots/01_main_menu.png" alt="Main Menu"/><span>Main Menu</span></div>
+        <div class="screenshot-card"><img src="screenshots/04_game_playing.png" alt="Gameplay"/><span>Gameplay &amp; HUD</span></div>
+        <div class="screenshot-card"><img src="screenshots/05_win_panel.png" alt="Level Complete"/><span>Level Complete</span></div>
+        <div class="screenshot-card"><img src="screenshots/02_level_select.png" alt="Level Select"/><span>Level Select &amp; Stars</span></div>
+        <div class="screenshot-card"><img src="screenshots/10_shop_skins.png" alt="Shop"/><span>Shop, Skins &amp; Remove Ads</span></div>
+        <div class="screenshot-card"><img src="screenshots/11_roulette.png" alt="Lucky Wheel"/><span>Lucky Wheel</span></div>
+        <div class="screenshot-card"><img src="screenshots/13_daily_ready.png" alt="Daily Reward"/><span>30-Day Daily Reward</span></div>
+        <div class="screenshot-card"><img src="screenshots/15_achievements.png" alt="Achievements"/><span>Achievements</span></div>
       </div>
     </section>
 
     <section id="quickstart">
       <h2>3. Quick Start &amp; Package Contents</h2>
       <ol class="steps">
-        <li><strong>Unzip</strong> the package to a clean folder.</li>
-        <li><strong>Open in Unity Hub</strong> Click <em>Add &rarr; Add project from disk</em>, select the <code>Project/</code> folder and open it with <strong>Unity 6 (6000.x)</strong>. Unity rebuilds the <code>Library/</code> cache automatically on first open.</li>
-        <li><strong>Play</strong> Open <code>Assets/HippoJump/Scenes/Splash.unity</code>, set the Game view aspect ratio to <strong>1080&times;1920 Portrait</strong>, and press <strong>Play</strong>.</li>
+        <li><strong>Unzip</strong> Extract the downloaded ZIP to a folder on your computer. You get two folders: <code>Documentation/</code> (this guide) and <code>Project/</code> (the complete Unity project).</li>
+        <li><strong>Open the project</strong> Install Unity <strong>6000.3 LTS</strong> or newer from Unity Hub. In Unity Hub click <em>Add &rarr; Add project from disk</em>, select the <code>Project</code> folder and open it. The first opening takes a few minutes while Unity rebuilds its <code>Library</code> cache (it is not shipped, to keep the download small). If Unity Hub offers a newer 6000.x version, accepting the upgrade is fine.</li>
+        <li><strong>Automatic setup</strong> When the project finishes loading, <strong>Tools &rarr; Hippo Jumping &rarr; Setup Template</strong> runs once by itself. It imports the TextMeshPro Essential Resources, applies the texture import settings, creates <code>Resources/HippoJumpingConfig.asset</code>, <code>ScriptableObjects/GameArt.asset</code>, <code>Prefabs/Mascot.prefab</code> and the 9 scenes and registers them in Build Settings. You can run it again at any time: it only fills empty fields and never overwrites your edits.</li>
+        <li><strong>Play</strong> Open <code>Assets/HippoJumping/Scenes/Splash.unity</code> and press <strong>Play</strong>. Any scene can also be played directly. Set the Game view to a portrait resolution such as 1080&times;1920.</li>
         <li><strong>Controls</strong> Arrow keys / A-D, hold the left or right half of the screen, or tilt the phone.</li>
-        <li><strong>Customize</strong> Select <code>Assets/HippoJump/Resources/DefaultGameConfig.asset</code> in the Project window; every tunable setting appears in the Inspector with headers and tooltips.</li>
+        <li><strong>Customize</strong> <strong>Tools &rarr; Hippo Jumping &rarr; Open Game Config</strong> selects the config asset; every setting appears in the Inspector with a tooltip.</li>
       </ol>
-      <div class="callout">
-        <strong>Package contents</strong>
-        <code>Project/</code> &mdash; the Unity 6 project root (<code>Assets/</code>, <code>Packages/</code>, <code>ProjectSettings/</code>). Every path in this guide is relative to <code>Project/</code>.<br/>
-        <code>Project/README.md</code> &mdash; technical overview and test runner instructions.<br/>
-        <code>Project/STORE_SETUP.md</code> &mdash; concise publishing checklist (package name, keystore, AdMob, IAP, Play Games).<br/>
-        <code>Documentation/</code> &mdash; this guide and its screenshots.<br/>
-        Not included: <code>Library/</code>, <code>Temp/</code>, <code>Obj/</code>, <code>Logs/</code>, <code>Builds/</code>, <code>UserSettings/</code>, keystores, or any publisher account data.
+      <div class="callout warn">
+        <strong>What the setup checks in your project</strong>
+        The project already ships with the Build Settings scene list (the 9 template scenes) and Portrait orientation. The setup keeps them, and only if they still have Unity's defaults sets: Product Name (&ldquo;Hippo Jump&rdquo;), Company Name (&ldquo;YourStudio&rdquo;) and the Android / iOS application identifier (<code>com.yourstudio.hippojumping</code>). Change them to your own values before publishing (section 17).
       </div>
-      <div class="callout">
+      <h3>Download contents</h3>
+      <ul>
+        <li><code>Project/</code> &mdash; the complete Unity project (<code>Assets</code>, <code>Packages</code>, <code>ProjectSettings</code>). The whole template lives in <code>Project/Assets/HippoJumping/</code>; every path in this guide is relative to it.</li>
+        <li><code>Documentation/</code> &mdash; this guide (<code>Documentation.html</code>), its screenshots, <code>README.md</code> (technical overview) and <code>Third-Party Notices.txt</code>. The same guide is online at <a href="https://gameempirestudios.github.io/game-empire-studio-docs/hippo-jump/unity.html">gameempirestudios.github.io/game-empire-studio-docs/hippo-jump/unity.html</a>.</li>
+        <li>Want to add the template to an existing project instead? Copy <code>Project/Assets/HippoJumping</code> into your project&rsquo;s <code>Assets</code> folder (with its <code>.meta</code> files), then run <strong>Tools &rarr; Hippo Jumping &rarr; Setup Template</strong>. A new, empty project is still recommended.</li>
+        <li>Not shipped (Unity recreates them): <code>Library</code>, <code>Temp</code>, <code>Logs</code>, <code>UserSettings</code> and <code>packages-lock.json</code>.</li>
+        <li>Not included: TextMeshPro Essential Resources (imported automatically from your Unity installation), plugin SDKs, build outputs, keystores, or any publisher account data.</li>
+      </ul>
+      <div class="callout success">
         <strong>Safe mode by default</strong>
-        In the Unity Editor, on desktop and on WebGL (or whenever a native SDK is not installed) ads, purchases and Play Games automatically use mock providers: they log actions to the Console, show a "TEST AD" overlay, simulate purchases and never raise compile or runtime errors.
+        In the Editor, on desktop and on WebGL (or whenever a plugin is missing) ads, purchases and Play Games use mock providers: they log what would happen, show a &ldquo;TEST AD&rdquo; overlay, simulate purchases and never throw errors. The whole game can be tested immediately.
       </div>
     </section>
 
     <section id="architecture">
       <h2>4. Project Structure &amp; Architecture</h2>
-<pre><code>Project/
-├── Packages/manifest.json           # UPM dependencies (2D Sprite, TextMeshPro, Test Framework, Newtonsoft Json)
-├── ProjectSettings/                 # Input, Tags/Layers, Quality, Player &amp; Build Profiles (no keystore)
-├── README.md / STORE_SETUP.md
-└── Assets/HippoJump/
-    ├── Resources/
-    │   ├── DefaultGameConfig.asset  # GameConfig ScriptableObject: all buyer-editable settings
-    │   ├── SpriteSheetConfig.asset  # Sliced sprite frame mappings for gameplay entities
-    │   └── Languages/               # en.json, es.json, pt.json (UTF-8)
-    ├── Audio/                       # Music + SFX (.ogg / .wav)
-    ├── Sprites/
-    │   ├── Gameplay/                # player, platforms, thorns, coins, hearts, potion, finish flags
-    │   ├── Backgrounds/             # 4 theme backgrounds + side-wall scrollers
-    │   ├── Mascot/                  # mascot sheet + AnimatorController
-    │   └── UI/                      # 9-slice panel sprite, logo, title, wheel, stars, padlock
-    ├── Prefabs/                     # Player, Platform, CrackedPlatform, Thorn, Pickup, Mascot, Popups
-    ├── Scenes/                      # Splash, MainMenu, LevelSelect, Shop, Roulette,
-    │                                # DailyBonus, Achievements, Settings, Game
-    ├── Scripts/
-    │   ├── Managers/                # EventBus, AppManager, ProfileManager, AudioService,
-    │   │                            # AdManager, PurchaseManager, SocialManager, SceneRouter
-    │   ├── Ads/                     # IAdProvider, MockAdProvider, AdMobProvider
-    │   ├── Social/                  # ISocialProvider, MockSocialProvider, PlayGamesSocialProvider
-    │   ├── Core/                    # Pure C# rules: PlayerProgress, DailyReward, AchievementBook,
-    │   │                            # EconomyRules, AdPolicy, LevelRules, PlatformSpawner,
-    │   │                            # JumperMotor, RunSession, Localization, SeededRandom
-    │   ├── Gameplay/                # GameController, PlatformView, PickupView, PlayerView
-    │   ├── Config/                  # GameConfig.cs, SpriteSheetConfig.cs
-    │   ├── UI/                      # ScreenBase, GameHud, MascotController, UIThemeBinder, Screens/*
-    │   └── Editor/                  # Editor menu shortcuts (open save folder, SDK defines)
-    └── Tests/
-        ├── EditMode/                # CoreRulesTests.cs (104 unit checks)
-        └── PlayMode/                # SmokeTests.cs (31 integration checks)</code></pre>
-
-      <h3>Persistent Managers (<code>DontDestroyOnLoad</code> singletons)</h3>
-      <p>All code is wrapped inside <code>namespace GameEmpire.HippoJump</code>. Managers bootstrap automatically from <code>Splash.unity</code> (or on demand when playing any scene directly in the Editor):</p>
+<pre><code>Assets/HippoJumping/
+├── Resources/HippoJumpingConfig.asset   # GameConfig: every buyer-editable setting
+├── ScriptableObjects/GameArt.asset       # gameplay / UI textures (player, platforms, pickups, wheel…)
+├── Scenes/                               # Splash, MainMenu, LevelSelect, Game, Shop, Roulette,
+│                                         # DailyBonus, Achievements, Settings (demo scenes)
+├── Prefabs/Mascot.prefab                 # reactive mascot (idle / happy / hit / win / lose)
+├── Art/
+│   ├── Sprites/Gameplay/                 # player, platforms, thorns, coins, hearts, potion, flags
+│   ├── Sprites/Backgrounds/              # theme backgrounds + side-wall scrollers
+│   ├── Sprites/Mascot/                   # mascot frames
+│   ├── Sprites/UI/                       # logo placeholder, title, wheel, padlock
+│   └── Icon/app_icon.png
+├── Audio/                                # music + SFX (.wav)
+├── Localization/                         # en.json, es.json, pt.json (UTF-8)
+├── Scripts/
+│   ├── Core/        # engine-free rules (asmdef, noEngineReferences): SeededRandom, LevelRules,
+│   │                # PlatformSpawner, JumperBody, RunSession, PlayerProgress (save model),
+│   │                # AchievementBook, DailyReward, EconomyRules, AdPolicy, Localization, MiniJson
+│   ├── Data/        # GameConfig, GameArt, MascotAnimation, SoundEntry
+│   ├── Gameplay/    # GameRoot, GameEvents, ProfileService, AudioService, PurchaseService,
+│   │   │            # SceneRouter, GameController
+│   │   ├── Ads/     # AdManager, IAdProvider, MockAdProvider, NoAdProvider, GoogleMobileAdsProvider
+│   │   ├── Social/  # SocialService, ISocialProvider, PlayGamesSocialProvider
+│   │   └── World/   # PlatformView, PickupView, PlayerView, SpriteSheets, ParticleBursts, FlagAnimator
+│   ├── UI/          # UiKit (widget factory), RoundedBox, ScreenBase, GameHud, MascotController,
+│   │                # SafeAreaFitter, UiMotion, Screens/*
+│   └── Editor/      # TemplateSetup (one-click setup + Tools menu)
+├── Tests/Editor/    # CoreRulesTests (EditMode)
+├── Tests/PlayMode/  # SmokeTests (full integration tour)
+└── Documentation/</code></pre>
+      <p>Namespaces: <code>HippoJumping.Core</code>, <code>HippoJumping.Data</code>, <code>HippoJumping.Gameplay</code>, <code>.Gameplay.Ads</code>, <code>.Gameplay.Social</code>, <code>.Gameplay.World</code>, <code>HippoJumping.UI</code>, <code>HippoJumping.EditorTools</code>. Assembly definitions: <code>HippoJumping.Core</code>, <code>HippoJumping</code>, <code>HippoJumping.Editor</code>, <code>HippoJumping.Tests</code>, <code>HippoJumping.PlayModeTests</code>.</p>
+      <h3>Services (on <code>GameRoot.Instance</code>)</h3>
+      <p><code>GameRoot</code> is created on first use and kept with <code>DontDestroyOnLoad</code>, so any scene can be played directly. Screens and the mascot talk through C# events on <code>GameEvents</code>: whoever changes state raises an event, whoever displays state listens.</p>
       <table>
-        <thead><tr><th>Manager</th><th>File</th><th>Responsibility</th></tr></thead>
-        <tbody>
-          <tr><td><code>EventBus</code></td><td class="path">Scripts/Managers/EventBus.cs</td><td>Static C# events (<code>OnCoinsChanged</code>, <code>OnLevelWon</code>, <code>OnLevelLost</code>, <code>OnAchievementClaimed</code>, <code>OnDailyClaimed</code>, <code>OnAdRewarded</code>, <code>OnAdsRemovedChanged</code>, <code>OnLanguageChanged</code>, &hellip;). State owners emit; UI views subscribe.</td></tr>
-          <tr><td><code>AppManager</code></td><td class="path">Scripts/Managers/AppManager.cs</td><td>Read-only configuration &amp; helpers: <code>AppManager.Config</code> (<code>GameConfig</code>), localized strings via <code>AppManager.T(key, args)</code>, UTC day and safe-area helpers.</td></tr>
-          <tr><td><code>ProfileManager</code></td><td class="path">Scripts/Managers/ProfileManager.cs</td><td>Owner of player progress (<code>ProfileManager.Progress</code>). Every mutation goes through it and persists to <code>save.json</code> (<a href="#save-data">section 10</a>).</td></tr>
-          <tr><td><code>AudioService</code></td><td class="path">Scripts/Managers/AudioService.cs</td><td>Music and SFX <code>AudioSource</code> pool with saved volumes and mute toggles.</td></tr>
-          <tr><td><code>AdManager</code></td><td class="path">Scripts/Managers/AdManager.cs</td><td>Single entry point for ads (banner, interstitial, rewarded, UMP consent), enforcing the pacing rules of <a href="#ad-policy">section 14</a>.</td></tr>
-          <tr><td><code>PurchaseManager</code></td><td class="path">Scripts/Managers/PurchaseManager.cs</td><td>Remove Ads non-consumable: buy, restore, ownership via Unity IAP on Android &amp; iOS, simulated in Editor/desktop/WebGL (<a href="#iap">section 15</a>).</td></tr>
-          <tr><td><code>SocialManager</code></td><td class="path">Scripts/Managers/SocialManager.cs</td><td>Google Play Games sign-in, leaderboard and achievements, with a safe mock provider.</td></tr>
-          <tr><td><code>SceneRouter</code></td><td class="path">Scripts/Managers/SceneRouter.cs</td><td>Asynchronous scene transitions and the currently selected mode / level.</td></tr>
-        </tbody>
+        <tr><th>Property</th><th>Class / file</th><th>Responsibility</th></tr>
+        <tr><td><code>Config</code></td><td>GameConfig &middot; <span class="path">Scripts/Data/GameConfig.cs</span></td><td>Read-only settings loaded from <code>Resources/HippoJumpingConfig</code>.</td></tr>
+        <tr><td><code>Events</code></td><td>GameEvents &middot; <span class="path">Scripts/Gameplay/GameEvents.cs</span></td><td>Global events: <code>CoinsChanged</code>, <code>LevelWon</code>, <code>LevelLost</code>, <code>AchievementClaimed</code>, <code>DailyClaimed</code>, <code>AdRewarded</code>, <code>AdsRemovedChanged</code>, <code>LanguageChanged</code>, &hellip;</td></tr>
+        <tr><td><code>Profile</code></td><td>ProfileService &middot; <span class="path">Scripts/Gameplay/ProfileService.cs</span></td><td>Owner of player progress (<code>Profile.Progress</code>). Every change goes through it and is saved (section 10).</td></tr>
+        <tr><td><code>Audio</code></td><td>AudioService</td><td>Music and SFX with saved volumes / mute.</td></tr>
+        <tr><td><code>Ads</code></td><td>AdManager &middot; <span class="path">Scripts/Gameplay/Ads/AdManager.cs</span></td><td>The only place the game talks to ads (banner, interstitial, rewarded, UMP consent), with the pacing rules of section 14.</td></tr>
+        <tr><td><code>Purchases</code></td><td>PurchaseService</td><td>Remove Ads non-consumable: buy, restore, ownership (Unity IAP on device, simulated in the Editor).</td></tr>
+        <tr><td><code>Social</code></td><td>SocialService</td><td>Google Play Games sign-in, leaderboard and achievements, with a safe fallback.</td></tr>
+        <tr><td><code>Router</code></td><td>SceneRouter</td><td>Scene navigation and the selected mode / level.</td></tr>
+        <tr><td><code>Localization</code> / <code>T(key, args)</code></td><td>Localization (Core)</td><td>Translated texts from the JSON language files.</td></tr>
       </table>
     </section>
 
     <section id="config">
       <h2>5. GameConfig &amp; Feature Switches</h2>
-      <p>All settings live in <code>Assets/HippoJump/Resources/DefaultGameConfig.asset</code> (class <code>GameConfig</code>, <code>Scripts/Config/GameConfig.cs</code>). Every field has an Inspector <code>[Header]</code> and <code>[Tooltip]</code>: Player Movement, Health, Platforms, Modes, Unlocking, Continue, Wallet, Item Shop, Skins, Roulette, Daily Reward, Achievements, AdMob, In-App Purchases, Google Play Games, Mascot, UI Colors, Themes, Audio, Localization &amp; Links.</p>
+      <p>All settings live in <code>Resources/HippoJumpingConfig.asset</code> (class <code>GameConfig</code>, <span class="path">Scripts/Data/GameConfig.cs</span>). Every field has a tooltip in the Inspector. Groups: Player Movement, Health, Platforms, Modes, Unlocking, Continue, Wallet, Item Shop, Skins, Roulette, Daily Reward, Achievements, AdMob, In-App Purchases, Google Play Games, Mascot, UI Colors, UI Shape, Safe Area, Art, Audio, Localization &amp; Links, Debug.</p>
       <div class="callout warn">
-        <strong>Edit the .asset file, not the C# script</strong>
-        Values serialized in <code>DefaultGameConfig.asset</code> override the C# field initializers in <code>GameConfig.cs</code>. Always adjust settings in the Inspector so they are saved in the <code>.asset</code>.
+        <strong>Edit the asset, not the script</strong>
+        The values saved in <code>HippoJumpingConfig.asset</code> override the defaults written in <code>GameConfig.cs</code>. Always change settings in the Inspector so they are stored in the asset. Keep the asset inside a <code>Resources</code> folder with the same name: the game loads it with <code>Resources.Load("HippoJumpingConfig")</code>.
       </div>
       <h3>Feature switches</h3>
       <table>
-        <thead><tr><th>Field</th><th>Default</th><th>Effect</th></tr></thead>
-        <tbody>
-          <tr><td><code>enableAds</code></td><td><code>true</code></td><td>Master switch for banner, interstitial and rewarded ads.</td></tr>
-          <tr><td><code>showBannerOnMenus</code></td><td><code>true</code></td><td>Adaptive banner on menu screens (hidden during gameplay).</td></tr>
-          <tr><td><code>iapEnabled</code></td><td><code>true</code></td><td>Remove Ads and Restore Purchases buttons.</td></tr>
-          <tr><td><code>shopEnabled</code></td><td><code>true</code></td><td>Item / skin shop screen.</td></tr>
-          <tr><td><code>rouletteEnabled</code></td><td><code>true</code></td><td>Lucky wheel screen.</td></tr>
-          <tr><td><code>dailyRewardEnabled</code></td><td><code>true</code></td><td>30-day daily reward and menu notification badge.</td></tr>
-          <tr><td><code>achievementsEnabled</code></td><td><code>true</code></td><td>Achievements screen.</td></tr>
-          <tr><td><code>showMascot</code></td><td><code>true</code></td><td>Reactive mascot on menus and result popups.</td></tr>
-          <tr><td><code>unlockWithCoinsEnabled</code></td><td><code>true</code></td><td>Buy the next locked level with coins.</td></tr>
-          <tr><td><code>continueWithAdEnabled</code> / <code>winDoubleWithAd</code> / <code>dailyDoubleWithAd</code></td><td><code>true</code></td><td>Optional rewarded-ad buttons (continue, x2 level coins, x2 daily).</td></tr>
-          <tr><td><code>playGamesEnabled</code></td><td><code>false</code></td><td>Google Play Games sign-in, leaderboard and achievements.</td></tr>
-          <tr><td><code>touchSteeringEnabled</code></td><td><code>true</code></td><td>Steer by holding the left / right half of the screen.</td></tr>
-        </tbody>
+        <tr><th>Field</th><th>Default</th><th>Effect</th></tr>
+        <tr><td><code>enableAds</code></td><td>true</td><td>Master switch for banner, interstitial and rewarded ads.</td></tr>
+        <tr><td><code>showBannerOnMenus</code></td><td>true</td><td>Banner on menu screens (never over gameplay).</td></tr>
+        <tr><td><code>iapEnabled</code></td><td>true</td><td>Remove Ads and Restore Purchases buttons.</td></tr>
+        <tr><td><code>shopEnabled</code></td><td>true</td><td>Item / skin shop.</td></tr>
+        <tr><td><code>rouletteEnabled</code></td><td>true</td><td>Lucky wheel screen.</td></tr>
+        <tr><td><code>dailyRewardEnabled</code></td><td>true</td><td>30-day daily reward and menu notification.</td></tr>
+        <tr><td><code>achievementsEnabled</code></td><td>true</td><td>Achievements screen.</td></tr>
+        <tr><td><code>showMascot</code></td><td>true</td><td>Reactive mascot on menus, HUD and result panels.</td></tr>
+        <tr><td><code>unlockWithCoinsEnabled</code></td><td>true</td><td>Buy the next locked level with coins.</td></tr>
+        <tr><td><code>continueWithAdEnabled</code> / <code>winDoubleWithAd</code> / <code>dailyDoubleWithAd</code></td><td>true</td><td>Optional rewarded-ad buttons (continue, x2 level coins, x2 daily).</td></tr>
+        <tr><td><code>playGamesEnabled</code></td><td>false</td><td>Google Play Games sign-in, leaderboard and achievements.</td></tr>
+        <tr><td><code>touchSteeringEnabled</code></td><td>true</td><td>Steer by holding the left / right half of the screen.</td></tr>
+        <tr><td><code>enableDebugLogs</code></td><td>false</td><td><code>[HippoJumping]</code> logs in the Console.</td></tr>
       </table>
       <h3>Common balance values</h3>
       <table>
-        <thead><tr><th>Field</th><th>Default</th><th>Effect</th></tr></thead>
-        <tbody>
-          <tr><td><code>jumpVelocity</code> / <code>gravity</code></td><td>15.0 / 23.5</td><td>Bounce height in world units.</td></tr>
-          <tr><td><code>moveSpeed</code></td><td>3.3</td><td>Horizontal movement speed.</td></tr>
-          <tr><td><code>basePlatformsPerMode</code></td><td>20, 40, 60</td><td>Level length per mode (&times;2 from level 51).</td></tr>
-          <tr><td><code>startHearts</code></td><td>3</td><td>Hearts per run.</td></tr>
-          <tr><td><code>continuePrice</code></td><td>50</td><td>Coins to continue (or a rewarded ad).</td></tr>
-          <tr><td><code>shopItemIds</code> / <code>shopItemPrices</code></td><td>spin, heart, potion / 100, 200, 300</td><td>Item shop entries.</td></tr>
-          <tr><td><code>skinIds</code> / <code>skinPrices</code></td><td>classic, pink, mint, gold / 0, 500, 1000, 2500</td><td>Skin shop entries (tints in <code>skinTints</code>).</td></tr>
-          <tr><td><code>dailyRewards</code></td><td>30 values</td><td>Coins per streak day.</td></tr>
-          <tr><td><code>achievementStarGoals</code> / <code>CoinGoals</code> / <code>LevelGoals</code></td><td>10 values each</td><td>The 30 achievements (reward = goal &times; <code>achievementRewardMultipliers</code>).</td></tr>
-        </tbody>
+        <tr><th>Field</th><th>Default</th><th>Effect</th></tr>
+        <tr><td><code>jumpVelocity</code> / <code>gravity</code></td><td>1500 / 2350</td><td>Bounce height (&asymp; 478 px).</td></tr>
+        <tr><td><code>moveSpeed</code></td><td>330</td><td>Horizontal speed.</td></tr>
+        <tr><td><code>basePlatformsPerMode</code></td><td>20, 40, 60</td><td>Level length per mode (&times;2 from level 51, <code>levelsPerLengthStep</code> = 50).</td></tr>
+        <tr><td><code>levelsPerMode</code></td><td>100</td><td>Levels in each of the 3 modes.</td></tr>
+        <tr><td><code>startHearts</code></td><td>3</td><td>Hearts per run.</td></tr>
+        <tr><td><code>continuePrice</code></td><td>50</td><td>Coins to continue (or a rewarded ad).</td></tr>
+        <tr><td><code>shieldDurationSeconds</code></td><td>20</td><td>Shield potion length.</td></tr>
+        <tr><td><code>shopItemIds</code> / <code>shopItemPrices</code></td><td>spin, heart, potion / 100, 200, 300</td><td>Item shop.</td></tr>
+        <tr><td><code>skinIds</code> / <code>skinPrices</code></td><td>classic, pink, mint, gold / 0, 500, 1000, 2500</td><td>Skin shop (tints in <code>skinTints</code>).</td></tr>
+        <tr><td><code>dailyRewards</code></td><td>30 values</td><td>Coins per streak day.</td></tr>
+        <tr><td><code>achievementStarGoals</code> / <code>CoinGoals</code> / <code>LevelGoals</code></td><td>10 values each</td><td>The 30 achievements (reward = goal &times; <code>achievementRewardMultipliers</code>).</td></tr>
+        <tr><td><code>interstitialEveryNLevels</code> / <code>CooldownSeconds</code> / <code>GraceSeconds</code></td><td>3 / 90 / 60</td><td>Interstitial pacing (section 14).</td></tr>
       </table>
     </section>
 
     <section id="reskinning">
       <h2>6. Reskinning Overview</h2>
-      <p>UI panels and buttons use a white 9-slice sprite tinted at runtime via <code>UIThemeBinder</code>, so primary/accent colors, button tints and text styles update directly from the <em>UI Colors</em> section of <code>DefaultGameConfig.asset</code>.</p>
+      <p>Panels and buttons are drawn in code with the <code>RoundedBox</code> graphic (no UI images), so colors, corner radius, shadows and font sizes change from the <em>UI Colors</em> and <em>UI Shape</em> groups of GameConfig. A custom TMP font can be assigned in the <em>Art</em> group (<code>font</code>).</p>
       <table>
-        <thead><tr><th>Asset</th><th>Where</th><th>How</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Gameplay art</strong></td><td><code>Assets/HippoJump/Sprites/Gameplay/</code></td><td>See the beginner guide in <a href="#sprites">section 7</a>.</td></tr>
-          <tr><td><strong>Themes</strong> (4)</td><td><code>Assets/HippoJump/Sprites/Backgrounds/</code></td><td>GameConfig &rarr; Themes: one background sprite per theme in <code>themeBackgrounds</code>, one tiling side wall in <code>themeScrollers</code> (same order). Each run picks a theme at random; to force one, see <a href="#csharp-examples">example 9.4</a>.</td></tr>
-          <tr><td><strong>Skins</strong></td><td>GameConfig &rarr; Skins</td><td>Add an id, price and tint color to <code>skinIds</code>, <code>skinPrices</code>, <code>skinTints</code> (same index in all three), plus a <code>skin_&lt;id&gt;</code> entry in each language JSON file.</td></tr>
-          <tr><td><strong>Mascot</strong></td><td><code>Assets/HippoJump/Sprites/Mascot/</code></td><td>Replace the sprite sheet or assign an <code>AnimatorController</code> with <code>Idle</code>, <code>Happy</code>, <code>Win</code>, and <code>Lose</code> triggers.</td></tr>
-          <tr><td><strong>Audio</strong></td><td><code>Assets/HippoJump/Audio/</code></td><td>GameConfig &rarr; Audio: assign <code>musicClip</code> and the SFX clips (<code>click</code>, <code>coin</code>, <code>heart</code>, <code>hit</code>, <code>win</code>, <code>lose</code>, <code>purchase</code>, <code>daily</code>).</td></tr>
-          <tr><td><strong>Branding</strong></td><td><code>Assets/HippoJump/Sprites/UI/</code></td><td>Replace the app icon, logo and title sprites, then set the App Icon in <em>Project Settings &rarr; Player</em>.</td></tr>
-        </tbody>
+        <tr><th>Asset</th><th>Where</th><th>How</th></tr>
+        <tr><td>Gameplay art</td><td class="path">Art/Sprites/Gameplay/</td><td>See the beginner guide in section 7.</td></tr>
+        <tr><td>Themes (4)</td><td class="path">Art/Sprites/Backgrounds/</td><td>GameConfig &rarr; Art: one background per theme in <code>themeBackgrounds</code>, one tiling side wall in <code>themeScrollers</code> (same order). Each run picks a theme at random.</td></tr>
+        <tr><td>Skins</td><td>GameConfig &rarr; Skins</td><td>Add an id, price and tint color to <code>skinIds</code>, <code>skinPrices</code>, <code>skinTints</code> (same position in all three), plus a <code>skin_&lt;id&gt;</code> text in each language file.</td></tr>
+        <tr><td>Mascot</td><td class="path">Prefabs/Mascot.prefab, Art/Sprites/Mascot/</td><td>Edit the prefab or assign any sprites to <code>mascotIdle</code>, <code>mascotHappy</code>, <code>mascotWin</code>, <code>mascotLose</code>. Turn it off with <code>showMascot</code>.</td></tr>
+        <tr><td>Audio</td><td class="path">Audio/</td><td>GameConfig &rarr; Audio: <code>music</code> and the <code>sfx</code> list (ids: click, coin, heart, hit, win, lose, purchase, daily).</td></tr>
+        <tr><td>Branding</td><td class="path">Art/Icon/app_icon.png, Art/Sprites/UI/</td><td>Replace the app icon, the title art (<code>title_game-sheet0.png</code>, used on Splash and Main Menu) and the &ldquo;Your Logo Here&rdquo; placeholder (<code>logo-sheet0.png</code>) with your own. Assign the icon in Player Settings &rarr; Icon.</td></tr>
       </table>
     </section>
 
     <section id="sprites">
       <h2>7. Swapping Gameplay Sprites (no programming needed)</h2>
-      <h3>What is a sprite sheet in Unity?</h3>
-      <p>Instead of dozens of separate PNG files, gameplay art is packed into multi-sprite PNG atlases inside <code>Assets/HippoJump/Sprites/Gameplay/</code> with <strong>Sprite Mode = Multiple</strong>. Unity slices each PNG into sub-sprites (<code>player-sheet0_0</code>, <code>player-sheet0_1</code>, etc.) stored in the texture's <code>.meta</code> file and referenced by <code>Resources/SpriteSheetConfig.asset</code>.</p>
-      <h3>What does a slice rectangle mean?</h3>
-      <p>In Unity's <strong>Sprite Editor</strong>, each sub-sprite is defined by a pixel rectangle (<code>X, Y, Width, Height</code>) measured from the <strong>bottom-left</strong> corner of the texture, plus a <code>Pivot</code> (typically <code>Center</code> or <code>Bottom</code>).</p>
-
+      <h3>What is a sprite sheet?</h3>
+      <p>Instead of one PNG per picture, the gameplay art is packed into a few big PNGs called <strong>sprite sheets</strong>. For example <code>player-sheet0.png</code> holds several poses of the hippo side by side. The game cuts each pose out of the sheet at runtime using a <strong>frame rectangle</strong> (no Sprite Editor slicing is needed).</p>
+      <h3>What does &ldquo;frame rectangle&rdquo; mean in practice?</h3>
+<pre><code>new Rect(x, y, width, height)
+         │  │    │      └─ height of the picture in pixels
+         │  │    └──────── width of the picture in pixels
+         │  └───────────── distance from the TOP edge of the PNG to the picture
+         └──────────────── distance from the LEFT edge of the PNG to the picture</code></pre>
+      <p>Example: <code>new Rect(1, 99, 256, 96)</code> means &ldquo;start 1 pixel from the left and 99 pixels from the top, then take a box 256 pixels wide and 96 pixels tall&rdquo;. Coordinates are measured from the <strong>top-left</strong> corner, exactly like in image editors. All rectangles are listed in one file: <span class="path">Scripts/Gameplay/World/SpriteSheets.cs</span>.</p>
       <h3>Option A &mdash; Same layout (easiest, zero code)</h3>
       <ol class="steps">
-        <li><strong>Open the original PNG</strong> (e.g. <code>Assets/HippoJump/Sprites/Gameplay/platform-sheet0.png</code>) in any image editor (Photoshop, GIMP, Krita, Aseprite, Photopea&hellip;).</li>
-        <li><strong>Paint your art on top</strong> in a new layer, keeping each sprite inside the exact same cell bounds. Keep the PNG dimensions identical and preserve transparency.</li>
-        <li><strong>Overwrite the PNG file</strong> with the same filename (do not delete its <code>.meta</code> file).</li>
-        <li><strong>Return to Unity</strong> Unity re-imports the PNG automatically while keeping all existing sub-sprite slices intact. Press <strong>Play</strong> &mdash; your new art is live.</li>
+        <li><strong>Open the original PNG</strong> (e.g. <code>Art/Sprites/Gameplay/platform-sheet0.png</code>) in any image editor (Photoshop, GIMP, Krita, Aseprite, Photopea&hellip;).</li>
+        <li><strong>Paint your art on top</strong> in a new layer, keeping each picture inside the same box. Keep the PNG the same width and height and keep transparent pixels transparent.</li>
+        <li><strong>Save over the original file</strong> with the same name (PNG, with transparency). Unity re-imports it automatically.</li>
+        <li><strong>Press Play</strong> &mdash; your art is in the game.</li>
       </ol>
       <table>
-        <thead><tr><th>File (in <code>Sprites/Gameplay/</code>)</th><th>What it contains</th><th>Cell size (px)</th></tr></thead>
-        <tbody>
-          <tr><td><code>player-sheet0.png</code>, <code>player-sheet1.png</code></td><td>Hippo poses: up, down, hit, win</td><td>100 &times; 170 each</td></tr>
-          <tr><td><code>platform-sheet0.png</code></td><td>Solid platform, one row per theme (4)</td><td>256 &times; 96</td></tr>
-          <tr><td><code>platform_cracked-sheet0/1.png</code></td><td>Cracked platform intact + broken, per theme</td><td>256 &times; 96</td></tr>
-          <tr><td><code>platform_win-sheet0.png</code></td><td>Finish platform, per theme</td><td>1082 &times; &asymp;130</td></tr>
-          <tr><td><code>thorn-sheet0.png</code></td><td>Thorns, per theme</td><td>127 &times; &asymp;52</td></tr>
-          <tr><td><code>coins-sheet0.png</code></td><td>6 coin animation frames (3 &times; 2 grid)</td><td>70 &times; 70</td></tr>
-          <tr><td><code>heart-sheet0.png</code>, <code>portion-sheet0.png</code>, <code>finish_flag-*.png</code>, <code>player_protection-*.png</code></td><td>Single sprites / simple frame animations</td><td>any size</td></tr>
-        </tbody>
+        <tr><th>File (in Art/Sprites/Gameplay/)</th><th>What it contains</th><th>Box size (px)</th></tr>
+        <tr><td><code>player-sheet0.png</code>, <code>player-sheet1.png</code></td><td>Hippo poses: up, down, hit, win</td><td>100 &times; 170 each</td></tr>
+        <tr><td><code>platform-sheet0.png</code></td><td>Solid platform, one row per theme (4)</td><td>256 &times; 96</td></tr>
+        <tr><td><code>platform_cracked-sheet0/1.png</code></td><td>Cracked platform intact + broken, per theme</td><td>256 &times; 96</td></tr>
+        <tr><td><code>platform_win-sheet0.png</code></td><td>Finish platform, per theme</td><td>1082 &times; &asymp;130</td></tr>
+        <tr><td><code>thorn-sheet0.png</code></td><td>Thorns, per theme</td><td>127 &times; &asymp;52</td></tr>
+        <tr><td><code>coins-sheet0.png</code></td><td>6 coin animation frames (3 &times; 2 grid)</td><td>70 &times; 70</td></tr>
+        <tr><td><code>heart-sheet0.png</code>, <code>portion-sheet0.png</code>, <code>finish_flag-*.png</code>, <code>player_protection-*.png</code></td><td>Single images / simple animations (whole file is used)</td><td>any size</td></tr>
       </table>
-
-      <h3>Option B &mdash; Your own layout (visual slicing, no code)</h3>
-      <p>If your new art has different dimensions or frame counts, slice it visually in Unity without writing any C# code:</p>
+      <h3>Option B &mdash; Your own layout (edit numbers only)</h3>
       <ol class="steps">
-        <li><strong>Import your PNG</strong> into <code>Assets/HippoJump/Sprites/Gameplay/</code>. In the Inspector set <em>Texture Type = Sprite (2D and UI)</em>, <em>Sprite Mode = Multiple</em>, <em>Pixels Per Unit = 100</em>, and click <strong>Apply</strong>.</li>
-        <li><strong>Slice in Sprite Editor</strong> Click <strong>Sprite Editor</strong> in the Inspector, choose <em>Slice &rarr; Grid By Cell Size</em> (or <em>Automatic</em>), adjust the boxes and click <strong>Apply</strong>.</li>
-        <li><strong>Assign frames</strong> Select <code>Assets/HippoJump/Resources/SpriteSheetConfig.asset</code> and drag your sliced sub-sprites into the matching animation arrays (<code>upFrames</code>, <code>downFrames</code>, <code>hitFrames</code>, <code>winFrames</code>, or platform theme slots).</li>
-        <li><strong>Adjust the collider</strong> if your character is noticeably larger or smaller: open <code>Assets/HippoJump/Prefabs/Player.prefab</code> and resize its <code>BoxCollider2D</code> (default <code>0.70 &times; 1.50</code> world units).</li>
+        <li><strong>Measure your frames</strong> In your image editor select a frame with the rectangle tool and read its position (X, Y) and size (W, H).</li>
+        <li><strong>Open</strong> <span class="path">Scripts/Gameplay/World/SpriteSheets.cs</span> in your code editor.</li>
+        <li><strong>Replace the numbers</strong> of the matching line, keeping commas and brackets as they are. Save; Unity recompiles.</li>
+        <li><strong>Adjust the hitbox</strong> if the character is much bigger or smaller: GameConfig &rarr; Player Movement &rarr; <code>playerHitbox</code> (default 70 &times; 150). The hitbox, not the picture, decides collisions.</li>
       </ol>
       <h3>Before / after example: a bigger hippo</h3>
-      <p>Suppose you drew a new hippo whose frames are <strong>120 &times; 200</strong> px in a single horizontal strip (4 frames for "Up"):</p>
-      <div class="sheet-demo">
-        <div style="width:60px;height:100px">x=0</div><div style="width:60px;height:100px">x=120</div><div style="width:60px;height:100px">x=240</div><div style="width:60px;height:100px">x=360</div>
-      </div>
+      <p>You drew a new hippo whose frames are 120 &times; 200 px, placed in one row in a new <code>player-sheet0.png</code> (4 frames for &ldquo;up&rdquo;, starting at x = 0):</p>
       <div class="two-col">
-        <div><h4>Before (Original 100 &times; 170)</h4>
-<pre><code>Sprite Mode: Multiple
-Cell Size: 100 x 170
-SpriteSheetConfig.upFrames:
-  [0] player-sheet0_0
-  [1] player-sheet0_1
-  [2] player-sheet0_2
-  [3] player-sheet0_3
-BoxCollider2D Size: (0.70, 1.50)</code></pre></div>
-        <div><h4>After (New 120 &times; 200)</h4>
-<pre><code>Sprite Mode: Multiple
-Cell Size: 120 x 200
-SpriteSheetConfig.upFrames:
-  [0] new_player_0
-  [1] new_player_1
-  [2] new_player_2
-  [3] new_player_3
-BoxCollider2D Size: (0.84, 1.75)</code></pre></div>
+        <div><h4>Before</h4>
+<pre><code>["up"] = new PlayerAnimation { Fps = 5f, Loop = false, Frames = new[] {
+    (0, new Rect(307, 1, 100, 170)),
+    (0, new Rect(409, 1, 100, 170)),
+    (0, new Rect(1, 173, 100, 170)),
+    (0, new Rect(103, 173, 100, 170)) } },</code></pre></div>
+        <div><h4>After</h4>
+<pre><code>["up"] = new PlayerAnimation { Fps = 5f, Loop = false, Frames = new[] {
+    (0, new Rect(0, 0, 120, 200)),
+    (0, new Rect(120, 0, 120, 200)),
+    (0, new Rect(240, 0, 120, 200)),
+    (0, new Rect(360, 0, 120, 200)) } },</code></pre></div>
       </div>
-      <div class="callout">
-        <strong>Tip</strong>
-        Keep a backup copy of the original PNGs. If sprites appear clipped or off-center, open the texture in <strong>Sprite Editor</strong> and verify the slice boxes and <code>Pivot = Center</code>.
-      </div>
+      <p><strong>How to read one entry:</strong> <code>(0, new Rect(120, 0, 120, 200))</code> = &ldquo;take it from sheet 0 (<code>player-sheet0.png</code>; 1 would be <code>player-sheet1.png</code>), 120 px from the left, 0 px from the top, 120 wide, 200 tall&rdquo;. <code>Fps</code> is the animation speed and <code>Loop</code> whether it repeats. Repeat the same idea for &ldquo;down&rdquo;, &ldquo;hit&rdquo; and &ldquo;win&rdquo;.</p>
+      <div class="callout"><strong>Tip</strong> Keep a copy of the original PNGs. If something looks cut or shifted in game, the rectangle numbers do not match the picture: re-measure that frame. Sheets are listed in <code>GameArt.asset</code> (ScriptableObjects folder).</div>
     </section>
 
     <section id="localization">
       <h2>8. Languages</h2>
-      <p>Strings are stored in <code>Assets/HippoJump/Resources/Languages/&lt;code&gt;.json</code> with the format <code>{ "code": "en", "strings": { "key": "text {0}" } }</code> (UTF-8). English, Spanish and Portuguese are included; <code>Application.systemLanguage</code> selects the initial language on first launch, and players can switch anytime in Settings.</p>
+      <p>Texts are stored in <code>Localization/&lt;code&gt;.json</code> with the format <code>{ "code": "en", "strings": { "key": "text {0}" } }</code>. English, Spanish and Portuguese are included; the device language is used on first launch, and the player can change it in Settings.</p>
       <h3>Adding a language (e.g. German)</h3>
-      <ol>
-        <li>Duplicate <code>Assets/HippoJump/Resources/Languages/en.json</code> as <code>de.json</code> and set <code>"code": "de"</code>.</li>
-        <li>Translate every string value while keeping all JSON keys and <code>{0}</code> placeholders intact.</li>
-        <li>Add <code>"de"</code> to the <code>languages</code> list in <code>DefaultGameConfig.asset</code>.</li>
+      <ol class="steps">
+        <li><strong>Copy</strong> <code>Localization/en.json</code> to <code>de.json</code> and set <code>"code": "de"</code>.</li>
+        <li><strong>Translate</strong> the values, keeping every key and every <code>{0}</code> placeholder. Save as UTF-8.</li>
+        <li><strong>Register</strong> drag <code>de.json</code> into GameConfig &rarr; Localization &amp; Links &rarr; <code>languageFiles</code>.</li>
+        <li><strong>Font</strong> If the language needs characters outside the default TMP font (e.g. Cyrillic, CJK), assign a TMP font asset that contains them in GameConfig &rarr; Art &rarr; <code>font</code>.</li>
       </ol>
     </section>
 
     <section id="csharp-examples">
       <h2>9. C# Examples (common extension points)</h2>
-      <p>All snippets use the real managers and core classes inside <code>namespace GameEmpire.HippoJump</code> and work in any scene loaded after <code>Splash</code>.</p>
-
+      <p>All snippets use the real services of the project. Put them in a <code>MonoBehaviour</code> in any scene (add <code>using HippoJumping.Gameplay;</code> and <code>using HippoJumping.Core;</code>).</p>
       <h3>9.1 Reacting to global events</h3>
-<pre><code>using UnityEngine;
-using TMPro;
-using GameEmpire.HippoJump;
+<pre><code>private GameEvents events;
 
-public class HudCoinListener : MonoBehaviour
+private void OnEnable()
 {
-    [SerializeField] private TMP_Text coinLabel;
-    [SerializeField] private GameObject noAdsBadge;
+    events = GameRoot.Instance.Events;
+    events.CoinsChanged += OnCoinsChanged;
+    events.LevelWon += OnLevelWon;
+}
 
-    private void OnEnable()
-    {
-        EventBus.OnCoinsChanged += HandleCoinsChanged;
-        EventBus.OnLevelWon += HandleLevelWon;
-        EventBus.OnAdsRemovedChanged += HandleAdsRemoved;
-    }
+private void OnDisable()
+{
+    events.CoinsChanged -= OnCoinsChanged;   // always unsubscribe: GameRoot outlives scenes
+    events.LevelWon -= OnLevelWon;
+}
 
-    private void OnDisable()
-    {
-        EventBus.OnCoinsChanged -= HandleCoinsChanged;
-        EventBus.OnLevelWon -= HandleLevelWon;
-        EventBus.OnAdsRemovedChanged -= HandleAdsRemoved;
-    }
+private void OnCoinsChanged(int total) =&gt; coinLabel.text = total.ToString();
 
-    private void HandleCoinsChanged(int total) =&gt; coinLabel.text = total.ToString();
+private void OnLevelWon(int mode, int level, int stars, int coins) =&gt;
+    Debug.Log($"Won mode {mode} level {level} with {stars} stars (+{coins} coins)");</code></pre>
+      <h3>9.2 Adding and spending coins with the Profile service</h3>
+      <p>Always change coins through <code>Profile</code>: it saves and raises <code>CoinsChanged</code>, so every label updates by itself.</p>
+<pre><code>ProfileService profile = GameRoot.Instance.Profile;
 
-    private void HandleLevelWon(int mode, int level, int stars, int coins)
-        =&gt; Debug.Log($"Won mode {mode} level {level} with {stars} stars (+{coins} coins)");
-
-    private void HandleAdsRemoved(bool removed) =&gt; noAdsBadge.SetActive(removed);
-}</code></pre>
-
-      <h3>9.2 Adding and spending coins with ProfileManager</h3>
-      <p>Always modify coins through <code>ProfileManager</code>: it saves <code>save.json</code> to disk and raises <code>EventBus.OnCoinsChanged</code> automatically.</p>
-<pre><code>// Coins EARNED by playing: count toward the "Earn N coins" achievements.
-ProfileManager.Instance.AddCoins(25, earned: true);
+// Coins the player EARNED by playing: count toward the "Earn N coins" achievements.
+profile.AddCoins(25, earned: true);
 
 // Gift / reward coins (daily bonus, ads, promo codes): do NOT count toward coin achievements.
-ProfileManager.Instance.AddCoins(500, earned: false);
+profile.AddCoins(500, earned: false);
 
-// Spending: returns false (and raises EventBus.OnPurchaseFailed("not_enough_coins")) if balance is insufficient.
-if (ProfileManager.Instance.TrySpend(300))
-    Debug.Log($"Bought! Coins left: {ProfileManager.Instance.Progress.coins}");
-else
-    Debug.Log("Not enough coins");
+// Spending: returns false (and raises Events.PurchaseFailed("not_enough_coins")) if the player can't afford it.
+if (profile.TrySpend(300))
+    Debug.Log($"Bought! Coins left: {profile.Progress.Coins}");
 
-// Reading balances
-int balance = ProfileManager.Instance.Progress.coins;
-int earnedEver = ProfileManager.Instance.Progress.lifetimeCoins;</code></pre>
-
-      <h3>9.3 Unlocking / claiming achievements from code</h3>
-      <p>In-game achievements are <em>goal based</em>: an achievement becomes claimable automatically when stars, lifetime earned coins or completed levels reach its target (<code>AchievementBook</code>, <code>Scripts/Core/AchievementBook.cs</code>). Indexes: 0&ndash;9 stars, 10&ndash;19 coins, 20&ndash;29 levels.</p>
-<pre><code>var cfg = AppManager.Instance.Config;
-var progress = ProfileManager.Instance.Progress;
-
-// Check state of achievement #12 (third coin goal)
-switch (AchievementBook.GetStatus(cfg, progress, 12))
+int earnedEver = profile.Progress.LifetimeCoins;</code></pre>
+      <h3>9.3 Achievements from code</h3>
+      <p>In-game achievements are goal based: an achievement becomes claimable automatically when the player's stars, lifetime earned coins or completed levels reach its goal (<span class="path">Scripts/Core/AchievementBook.cs</span>). Indexes: 0&ndash;9 stars, 10&ndash;19 coins, 20&ndash;29 levels.</p>
+<pre><code>GameRoot root = GameRoot.Instance;
+switch (AchievementBook.Status(root.Config, root.Profile.Progress, 12))
 {
     case AchievementStatus.Locked:
-        Debug.Log($"Progress: {Mathf.RoundToInt(AchievementBook.GetRatio(cfg, progress, 12) * 100f)}%");
+        Debug.Log($"progress: {AchievementBook.Ratio(root.Config, root.Profile.Progress, 12):P0}");
         break;
-    case AchievementStatus.Claimable:
-        Debug.Log("Ready to claim");
-        break;
-    case AchievementStatus.Claimed:
-        Debug.Log("Already claimed");
-        break;
+    case AchievementStatus.Claimable: Debug.Log("ready to claim"); break;
+    case AchievementStatus.Claimed:   Debug.Log("already claimed"); break;
 }
 
-// Claim all ready achievements
-int ClaimAllReady()
-{
-    int total = 0;
-    for (int i = 0; i &lt; AchievementBook.Count(cfg); i++)
-    {
-        if (AchievementBook.GetStatus(cfg, progress, i) == AchievementStatus.Claimable)
-            total += ProfileManager.Instance.ClaimAchievement(i);
-    }
-    return total;
-}
-
-// Unlock a Google Play Games achievement for a custom event
-if (SocialManager.Instance.IsEnabled &amp;&amp; SocialManager.Instance.IsSignedIn)
-    SocialManager.Instance.UnlockPlatformAchievement("CgkIxxxxxxxxxEAIQAQ");</code></pre>
-      <p>To add more in-game achievements, append a goal to one of the three goal lists in <code>DefaultGameConfig.asset</code> and a matching Play Games ID to <code>playGamesAchievementIds</code> at the same index (<a href="#social">section 16</a>). Never reorder existing goals after release because claimed achievements are stored by index (<a href="#save-data">section 10</a>).</p>
-
-      <h3>9.4 Changing the active theme at runtime</h3>
-      <p><code>GameController</code> (<code>Scripts/Gameplay/GameController.cs</code>) picks one of the 4 visual themes when a level starts and stores it in <code>GameController.LastTheme</code>. Set it before starting a run to force a specific theme:</p>
-<pre><code>// Force theme 2 (0..3 matching themeBackgrounds / themeScrollers) for the next run
-GameController.LastTheme = 2;
-SceneRouter.Instance.StartLevel(SceneRouter.Instance.SelectedMode, SceneRouter.Instance.SelectedLevel);
-
-// Theme per mode: Easy = 0, Normal = 1, Hard = 2
-GameController.LastTheme = SceneRouter.Instance.SelectedMode;
-SceneRouter.Instance.StartLevel(SceneRouter.Instance.SelectedMode, SceneRouter.Instance.SelectedLevel);
-
-// Restore random theme selection
-GameController.LastTheme = -1;</code></pre>
-
+// Claim every achievement that is ready (pays the coins, saves, raises AchievementClaimed)
+int total = 0;
+for (int i = 0; i &lt; AchievementBook.Count(root.Config); i++)
+    if (AchievementBook.Status(root.Config, root.Profile.Progress, i) == AchievementStatus.Claimable)
+        total += root.Profile.ClaimAchievement(i);</code></pre>
+      <p>To add more achievements, append a goal to one of the three goal arrays and a matching Play Games ID to <code>playGamesAchievementIds</code> at the same position (section 16). Do not reorder existing goals after release: claimed achievements are saved by index (section 10).</p>
+      <h3>9.4 Navigating and starting levels</h3>
+<pre><code>SceneRouter router = GameRoot.Instance.Router;
+router.StartLevel(mode: 0, level: 4);       // mode 0..2 = Easy / Normal / Hard, level is 0-based
+router.Go(SceneRouter.Shop);               // any scene constant: MainMenu, LevelSelect, Roulette, Daily…
+router.NextLevel();                        // from the win panel</code></pre>
       <h3>9.5 Adding an opt-in rewarded button</h3>
-<pre><code>var cfg = AppManager.Instance.Config;
-watchAdButton.gameObject.SetActive(AdManager.Instance.IsRewardedReady());
+<pre><code>GameRoot root = GameRoot.Instance;
+watchAdButton.gameObject.SetActive(root.Ads.IsRewardedReady);
 watchAdButton.onClick.AddListener(() =&gt;
-{
-    AdManager.Instance.ShowRewarded("shop_coins", cfg.rewardedCoinsAmount, ok =&gt;
+    root.Ads.ShowRewarded("shop_coins", root.Config.RewardedCoinsAmount, rewarded =&gt;
     {
-        if (ok)
-        {
-            ProfileManager.Instance.AddCoins(cfg.rewardedCoinsAmount, earned: false);
-            AudioService.Instance.PlaySfx("coin");
-        }
-    });
-});</code></pre>
-
+        if (!rewarded) return;
+        root.Profile.AddCoins(root.Config.RewardedCoinsAmount, earned: false);
+        root.Audio.PlaySfx("coin");
+    }));</code></pre>
       <h3>9.6 Showing an interstitial at a natural break</h3>
-<pre><code>// Respects every-N-levels, cooldown and grace period (section 14); callback always runs once.
-AdManager.Instance.OnLevelFinished(() =&gt;
-{
-    SceneRouter.Instance.GoTo(SceneId.LevelSelect);
-});</code></pre>
-
+<pre><code>// Respects every-N-levels, cooldown and grace (section 14); onDone always runs exactly once.
+GameRoot.Instance.Ads.OnLevelFinished(() =&gt; GameRoot.Instance.Router.Go(SceneRouter.LevelSelect));</code></pre>
       <h3>9.7 Giving items and unlocking levels</h3>
-<pre><code>// Buy one shop item with coins (price from shopItemPrices)
-ProfileManager.Instance.BuyItem("potion");
+<pre><code>ProfileService profile = GameRoot.Instance.Profile;
+profile.BuyItem("potion");                          // price from shopItemPrices
 
-// Unlock the next locked level of mode 0 with coins
-int nextLocked = ProfileManager.Instance.Progress.FirstLockedLevel(0);
-if (nextLocked &gt;= 0)
-    ProfileManager.Instance.TryUnlockLevel(0, nextLocked);</code></pre>
+int level = profile.Progress.FirstLockedLevel(0);   // first locked level of mode 0, -1 if none
+if (level &gt;= 0)
+    profile.TryUnlockLevel(0, level);               // pays the unlock price in coins</code></pre>
     </section>
 
     <section id="save-data">
       <h2>10. Save Data &amp; Migration</h2>
       <h3>Where and how progress is saved</h3>
       <ul>
-        <li>File: <code>Application.persistentDataPath + "/save.json"</code> (constant <code>SaveFileName</code> in <code>Scripts/Managers/ProfileManager.cs</code>). In the Unity Editor use <em>Tools &rarr; Hippo Jump &rarr; Open Save Folder</em> to inspect it. On Android/iOS it is stored in the app's private sandbox directory.</li>
-        <li>Model: <code>PlayerProgress</code> (<code>Scripts/Core/PlayerProgress.cs</code>) serialized to JSON via <code>Newtonsoft.Json</code>.</li>
-        <li>When: immediately after every state mutation made through <code>ProfileManager</code>, so an unexpected close never loses completed progress.</li>
-        <li>Remove Ads is <em>also</em> persisted by Google Play / Apple App Store and automatically restored on reinstall.</li>
+        <li><strong>Storage:</strong> one JSON string in <code>PlayerPrefs</code> under the key <code>hippo_jumping_save</code> (<code>ProfileService.DefaultSaveKey</code>). This works on every platform including WebGL.</li>
+        <li><strong>Model:</strong> <code>PlayerProgress</code> (<span class="path">Scripts/Core/PlayerProgress.cs</span>) converts itself with <code>ToDict()</code> / <code>FromDict()</code>.</li>
+        <li><strong>When:</strong> after every change made through <code>Profile</code>, so a crash never loses more than the current run.</li>
+        <li><strong>Reset:</strong> Tools &rarr; Hippo Jumping &rarr; Reset Player Progress (Editor) or Settings &rarr; Erase data (in game). Remove Ads survives the in-game reset and is restored from the store on reinstall.</li>
       </ul>
       <h3>File layout (version 1)</h3>
 <pre><code>{
   "version": 1,                       // PlayerProgress.SaveVersion
-  "economy":   { "coins": 1250, "lifetimeCoins": 3400,
-                 "ownedSkins": ["classic", "pink"], "equippedSkin": "pink" },
-  "inventory": { "spins": 1, "extraHearts": 0, "potions": 2 },
+  "economy":   { "coins": 1250, "lifetime_coins": 3400,
+                 "owned_skins": ["classic", "pink"], "equipped_skin": "pink" },
+  "inventory": { "spins": 1, "extra_hearts": 0, "potions": 2 },
   "levels":    { "stars": [[3, 3, 2, 0, -1, ...],     // mode 0 (Easy), 100 entries
                            [0, -1, ...],              // mode 1 (Normal)
                            [0, -1, ...]] },           // mode 2 (Hard)
                                                       // -1 locked, 0 unlocked, 1..3 best stars
-  "achievements": { "claimed": [0, 1, 10] },          // indexes, see section 9.3
-  "daily":     { "lastClaimDay": 20431, "streak": 4, "lastSeenUtc": 1765327000 },
-  "settings":  { "musicVolume": 0.7, "sfxVolume": 1.0, "musicMuted": false,
-                 "sfxMuted": false, "language": "en" },
-  "ads":       { "removed": false, "levelsSinceInterstitial": 2 }
+  "achievements": { "claimed": [0, 1, 10] },
+  "daily":     { "last_claim_day": 20431, "streak": 4, "last_seen_utc": 1765327000 },
+  "settings":  { "music_volume": 0.7, "sfx_volume": 1.0, "music_muted": false,
+                 "sfx_muted": false, "language": "en" },
+  "ads":       { "removed": false, "levels_since_interstitial": 2 }
 }</code></pre>
       <h3>What is already safe without any migration</h3>
-      <p>Deserialization populates missing properties with defaults, so these changes in an update do <strong>not</strong> break existing player saves:</p>
-      <ul>
-        <li>Adding a new field with a default value to <code>PlayerProgress</code>.</li>
-        <li>Increasing <code>levelsPerMode</code> or adding a difficulty mode (new levels start locked; existing stars are preserved).</li>
-        <li>Adding new skins, shop items, daily reward days or languages.</li>
-        <li>Corrupted or unreadable JSON: the loader logs a warning and initializes a fresh save instead of throwing an unhandled exception.</li>
-      </ul>
+      <p><code>FromDict()</code> reads every value with a default, so these changes in an update do not break old saves: adding a new field (with a default), increasing <code>levelsPerMode</code> or adding a mode, adding skins, shop items, daily values or languages. A corrupted save logs a warning and starts fresh instead of crashing.</p>
       <div class="callout warn">
-        <strong>Changes that require a migration (or must be avoided post-launch)</strong>
-        Renaming or moving JSON keys &middot; changing units or semantics of an existing field &middot; reordering or deleting achievement goals (saved by <em>index</em>) &middot; decreasing <code>levelsPerMode</code> &middot; renaming existing skin IDs.
+        <strong>Changes that need a migration (or must be avoided after release)</strong>
+        Renaming or moving a key &middot; changing the meaning or unit of a value &middot; reordering or removing achievement goals (saved by index) &middot; reducing <code>levelsPerMode</code> &middot; renaming skin ids (owned skins are saved by id).
       </div>
       <h3>Migration strategy (copy this pattern)</h3>
       <ol class="steps">
-        <li><strong>Bump the version</strong> in <code>Scripts/Core/PlayerProgress.cs</code>: <code>public const int SaveVersion = 2;</code>.</li>
-        <li><strong>Add a static migration method</strong> to <code>PlayerProgress</code> that upgrades older JSON objects step-by-step:
-<pre><code>using Newtonsoft.Json.Linq;
-
-public static JObject Migrate(JObject data)
+        <li><strong>Bump the version</strong> in <code>PlayerProgress.cs</code>: <code>public const int SaveVersion = 2;</code></li>
+        <li><strong>Add a migrate method</strong> that upgrades old dictionaries one version at a time, and call it at the start of <code>FromDict()</code>:</li>
+      </ol>
+<pre><code>/// &lt;summary&gt;Upgrades a save dictionary from any older version to SaveVersion.&lt;/summary&gt;
+public static Dictionary&lt;string, object&gt; Migrate(Dictionary&lt;string, object&gt; data)
 {
-    int version = data.Value&lt;int?&gt;("version") ?? 1;
+    int version = data.TryGetValue("version", out object v) ? Convert.ToInt32(v) : 1;
     if (version &lt; 2)
     {
-        // Example: v2 renamed inventory "potions" to "shields"
-        if (data["inventory"] is JObject inv &amp;&amp; inv["potions"] != null)
+        // Example: v2 renamed inventory "potions" to "shields".
+        if (data.TryGetValue("inventory", out object inv) &amp;&amp; inv is Dictionary&lt;string, object&gt; d &amp;&amp; d.ContainsKey("potions"))
         {
-            inv["shields"] = inv["potions"];
-            inv.Remove("potions");
+            d["shields"] = d["potions"];
+            d.Remove("potions");
         }
         version = 2;
     }
-    // if (version &lt; 3) { ... }
+    // if (version &lt; 3) { ... next migration goes here }
     data["version"] = version;
     return data;
-}</code></pre></li>
-        <li><strong>Back up and migrate before deserializing</strong> inside <code>ProfileManager.Load()</code>:
-<pre><code>JObject raw = JObject.Parse(json);
-int oldVersion = raw.Value&lt;int?&gt;("version") ?? 1;
-if (oldVersion &lt; PlayerProgress.SaveVersion)
-{
-    string backupPath = savePath.Replace(".json", $"_v{oldVersion}_backup.json");
-    File.Copy(savePath, backupPath, overwrite: true);
-    raw = PlayerProgress.Migrate(raw);
-}
-return raw.ToObject&lt;PlayerProgress&gt;() ?? PlayerProgress.CreateDefault(AppManager.Instance.Config);</code></pre></li>
-        <li><strong>Test</strong> by placing a real v1 <code>save.json</code> into <code>Application.persistentDataPath</code>, launching the game and verifying coins, stars and Remove Ads, plus adding a unit test in <code>CoreRulesTests.cs</code>.</li>
-      </ol>
+}</code></pre>
+      <p>Keep a backup of the old JSON (e.g. copy it to <code>hippo_jumping_save_v1_backup</code> in PlayerPrefs) before migrating, update <code>ToDict()</code> / <code>FromDict()</code> to the new keys, and add an EditMode test that feeds an old dictionary to <code>Migrate()</code>. Never skip a version number.</p>
     </section>
 
     <section id="tests">
       <h2>11. Running the Tests</h2>
-      <p>The project includes Unity Test Framework suites (<code>Tests/EditMode/</code> and <code>Tests/PlayMode/</code>) so you can verify rule or balance changes in seconds. Test assemblies are excluded from player builds automatically.</p>
+      <p>The template ships with automated tests (Unity Test Framework) so you can confirm your changes did not break anything essential. Test assemblies are never included in player builds.</p>
       <table>
-        <thead><tr><th>Suite</th><th>What it checks</th></tr></thead>
-        <tbody>
-          <tr><td><code>Tests/EditMode/CoreRulesTests.cs</code></td><td>Unit tests of pure C# rules: seeded RNG, level rules, platform spawner, jumper physics, run session, save serialization &amp; migration, achievements, daily reward, economy, ad policy, localization (104 checks).</td></tr>
-          <tr><td><code>Tests/PlayMode/SmokeTests.cs</code></td><td>Integration tour: runs an automated playthrough, wins, loses, continues, buys items, spins the wheel, claims rewards and switches languages using an isolated temporary save file (31 checks).</td></tr>
-        </tbody>
+        <tr><th>Test</th><th>What it checks</th></tr>
+        <tr><td><span class="path">Tests/Editor/CoreRulesTests.cs</span> (EditMode)</td><td>Engine-free rules with the same reference values as the other editions: random generator, level rules, spawner, physics, run session, save model, achievements, daily reward, economy, ad policy, localization.</td></tr>
+        <tr><td><span class="path">Tests/PlayMode/SmokeTests.cs</span> (PlayMode)</td><td>Full integration tour: plays a level with an autopilot and wins, loses, continues with coins, uses a potion, buys / equips, spins, claims daily and an achievement, checks ad pacing and Remove Ads, switches language and verifies the save. It uses its own save key, so your real progress is untouched.</td></tr>
       </table>
-      <h3>From the Unity Editor (easiest)</h3>
-      <ol>
-        <li>Open <em>Window &rarr; General &rarr; Test Runner</em>.</li>
-        <li>Select the <strong>EditMode</strong> tab and click <strong>Run All</strong> (completes in ~1 second).</li>
-        <li>Select the <strong>PlayMode</strong> tab and click <strong>Run All</strong> to run the automated integration tour.</li>
-      </ol>
+      <h3>From the Editor (easiest)</h3>
+      <p><strong>Window &rarr; General &rarr; Test Runner</strong> &rarr; <em>EditMode</em> tab &rarr; <em>Run All</em>; then the <em>PlayMode</em> tab &rarr; <em>Run All</em>. Everything should be green.</p>
       <h3>From the command line (CI-friendly)</h3>
-<pre><code># macOS:   U="/Applications/Unity/Hub/Editor/6000.0.32f1/Unity.app/Contents/MacOS/Unity"
-# Windows: set U="C:\Program Files\Unity\Hub\Editor\6000.0.32f1\Editor\Unity.exe"
-# Linux:   U=~/Unity/Hub/Editor/6000.0.32f1/Editor/Unity
-
-"$U" -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults ./editmode-results.xml -quit
-"$U" -batchmode -nographics -projectPath . -runTests -testPlatform PlayMode -testResults ./playmode-results.xml -quit</code></pre>
-      <div class="callout">
-        <strong>When to run them</strong>
-        After editing <code>DefaultGameConfig.asset</code> balance values, modifying anything inside <code>Scripts/Core/</code>, updating save migration logic, and before every store submission.
-      </div>
+<pre><code># macOS example; on Windows use the path to Unity.exe
+U=/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity
+$U -batchmode -nographics -projectPath . -executeMethod HippoJumping.EditorTools.TemplateSetup.RunAndExit   # first time (no -quit)
+$U -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults edit.xml
+$U -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults play.xml</code></pre>
+      <div class="callout"><strong>When to run them</strong> After changing balance values, editing anything in <code>Scripts/Core/</code>, changing the save format, and before every store upload. If you deliberately change a rule (e.g. daily rewards), update the matching expected value in <code>CoreRulesTests.cs</code>.</div>
     </section>
 
-    <section id="sdks">
-      <h2>12. SDKs &amp; Packages (required for device builds only)</h2>
-      <p>Third-party SDK binaries are <strong>not bundled</strong> inside the template archive so the project opens cleanly without dependency conflicts. Native integrations compile conditionally via Scripting Define Symbols (<code>HIPPO_ADMOB</code>, <code>HIPPO_IAP</code>, <code>HIPPO_PLAY_GAMES</code>), which you can toggle with one click under <em>Tools &rarr; Hippo Jump &rarr; SDK Setup</em>:</p>
+    <section id="plugins">
+      <h2>12. Optional Plugins &amp; Scripting Defines</h2>
+      <p>Nothing here is needed to open, play or test the template. Add a plugin only when you are ready to build for devices with real ads, purchases or leaderboards.</p>
       <table>
-        <thead><tr><th>SDK / Package</th><th>How to install</th><th>Scripting Define</th></tr></thead>
-        <tbody>
-          <tr><td>Google Mobile Ads Unity Plugin (AdMob) v9.x+</td><td>Download the official <code>GoogleMobileAds-v*.unitypackage</code> from <a href="https://github.com/googleads/googleads-mobile-unity/releases" target="_blank" rel="noopener noreferrer">GitHub</a> and import via <em>Assets &rarr; Import Package &rarr; Custom Package</em> (includes External Dependency Manager / EDM4U).</td><td><code>HIPPO_ADMOB</code></td></tr>
-          <tr><td>Unity In-App Purchasing (<code>com.unity.purchasing</code> 4.12+)</td><td>Open <em>Window &rarr; Package Manager &rarr; Unity Registry</em>, search <strong>In App Purchasing</strong> and click <strong>Install</strong>. Supports both Google Play Billing and Apple StoreKit 2.</td><td><code>HIPPO_IAP</code></td></tr>
-          <tr><td>Google Play Games Plugin for Unity v11.x+ (optional, Android)</td><td>Download the official <code>.unitypackage</code> from <a href="https://github.com/playgameservices/play-games-plugin-for-unity" target="_blank" rel="noopener noreferrer">GitHub</a> and import into the project.</td><td><code>HIPPO_PLAY_GAMES</code></td></tr>
-        </tbody>
+        <tr><th>Feature</th><th>Install</th><th>Then</th></tr>
+        <tr><td>AdMob ads</td><td>Google Mobile Ads Unity Plugin (v9+), from Google's official GitHub releases or OpenUPM.</td><td>Add the scripting define <code>HIPPO_GOOGLE_MOBILE_ADS</code> for Android and iOS (Project Settings &rarr; Player &rarr; Other Settings &rarr; Scripting Define Symbols). This compiles <code>GoogleMobileAdsProvider</code>.</td></tr>
+        <tr><td>Remove Ads purchase</td><td>Package Manager &rarr; Unity Registry &rarr; <em>In-App Purchasing</em> 4.x.</td><td>Nothing else: the define <code>HIPPO_UNITY_IAP</code> is set automatically by the assembly definition when the package (version 4.x) is present.</td></tr>
+        <tr><td>Google Play Games</td><td>Google Play Games plugin for Unity (v11 / 2.x+), from Google's official GitHub releases.</td><td>Add the define <code>HIPPO_PLAY_GAMES</code> for Android. This compiles <code>PlayGamesSocialProvider</code> (section 16).</td></tr>
       </table>
       <div class="callout warn">
-        <strong>Enable defines only after importing the SDK</strong>
-        Only enable <code>HIPPO_ADMOB</code>, <code>HIPPO_IAP</code>, or <code>HIPPO_PLAY_GAMES</code> after importing the corresponding package into your project; otherwise the compiler will report missing SDK namespaces.
+        <strong>Adapters are written against the plugins' current public APIs</strong>
+        <code>GoogleMobileAdsProvider</code> and <code>PlayGamesSocialProvider</code> are only compiled when you add their define. If a future plugin version renames an API, the compiler points to the exact line; both files are short and commented.
       </div>
     </section>
 
@@ -823,279 +749,173 @@ return raw.ToObject&lt;PlayerProgress&gt;() ?? PlayerProgress.CreateDefault(AppM
       <h2>13. AdMob IDs &mdash; where to put yours</h2>
       <div class="callout warn">
         <strong>No publisher data is included &mdash; you must use your own IDs</strong>
-        This package contains <strong>no real AdMob publisher ID, App ID or Ad Unit ID</strong>. Only Google's official public test IDs (<code>ca-app-pub-3940256099942544&hellip;</code>) and placeholders (<code>ca-app-pub-XXXXXXXXXXXXXXXX&hellip;</code>) are shipped. Replace every placeholder with IDs from <strong>your own</strong> AdMob account before releasing.
+        This package contains no real AdMob publisher ID, App ID or Ad Unit ID. Only Google's official public test IDs (<code>ca-app-pub-3940256099942544&hellip;</code>) and obvious placeholders (<code>ca-app-pub-XXXXXXXXXXXXXXXX/&hellip;</code>) are shipped. Revenue goes only to the account whose IDs you enter.
       </div>
       <h3>Every place an AdMob ID lives in the project</h3>
       <table>
-        <thead><tr><th>Location</th><th>What is stored there</th><th>Do you edit it?</th></tr></thead>
-        <tbody>
-          <tr><td class="path">Assets/HippoJump/Resources/DefaultGameConfig.asset</td><td>The 8 fields <code>admobAppIdAndroid/Ios</code>, <code>admobBannerAndroid/Ios</code>, <code>admobInterstitialAndroid/Ios</code>, <code>admobRewardedAndroid/Ios</code>.</td><td><span class="tag on">YES</span> In the Inspector &rarr; AdMob header. The 6 ad-unit fields are used when <code>useTestIds = false</code>.</td></tr>
-          <tr><td class="path">Assets &rarr; Google Mobile Ads &rarr; Settings<br/>(<code>GoogleMobileAdsSettings.asset</code>)</td><td>Native App IDs written into <code>AndroidManifest.xml</code> and iOS <code>Info.plist</code> (<code>GADApplicationIdentifier</code>) during build.</td><td><span class="tag on">YES</span> Required once the Google Mobile Ads plugin is imported, or the app will crash on startup.</td></tr>
-          <tr><td class="path">Assets/HippoJump/Scripts/Config/GameConfig.cs</td><td>Class default values (overridden by <code>DefaultGameConfig.asset</code>).</td><td><span class="tag off">NO</span></td></tr>
-          <tr><td class="path">Assets/HippoJump/Scripts/Managers/AdManager.cs</td><td>Google's official public test unit IDs, used while <code>useTestIds = true</code> and in Development Builds.</td><td><span class="tag off">NO</span></td></tr>
-        </tbody>
+        <tr><th>Where</th><th>What is there</th><th>Do you edit it?</th></tr>
+        <tr><td class="path">Resources/HippoJumpingConfig.asset &rarr; AdMob group</td><td><code>admobBannerAndroid/Ios</code>, <code>admobInterstitialAndroid/Ios</code>, <code>admobRewardedAndroid/Ios</code>: Android placeholders, iOS empty.</td><td><span class="tag on">YES</span> Your 6 ad unit IDs. Used when <code>useTestIds = false</code>.</td></tr>
+        <tr><td>Assets &rarr; Google Mobile Ads &rarr; Settings (created by Google's plugin)</td><td>Android and iOS <strong>App IDs</strong>.</td><td><span class="tag on">YES</span> This is the App ID the SDK really uses: the plugin writes it into the Android manifest / iOS <code>Info.plist</code>.</td></tr>
+        <tr><td class="path">Scripts/Gameplay/Ads/AdManager.cs (class TestIds)</td><td>Google's official public test IDs, used while <code>useTestIds = true</code> and in Development builds.</td><td><span class="tag off">NO</span></td></tr>
+        <tr><td class="path">Scripts/Data/GameConfig.cs</td><td>Class defaults (overridden by the asset).</td><td><span class="tag off">NO</span></td></tr>
       </table>
       <h3>Go-live order</h3>
       <ol class="steps">
-        <li><strong>Create</strong> your app and 3 ad units (Banner, Interstitial, Rewarded) per platform in your AdMob console.</li>
-        <li><strong>App ID</strong> Open <em>Assets &rarr; Google Mobile Ads &rarr; Settings</em> and enter your Android and iOS AdMob App IDs.</li>
-        <li><strong>Unit IDs</strong> Paste your 6 Ad Unit IDs into <code>DefaultGameConfig.asset</code> (AdMob section).</li>
-        <li><strong>Test</strong> on a physical device with <code>useTestIds = true</code>. Never click your own live ads.</li>
-        <li><strong>Release</strong> Set <code>useTestIds = false</code>. With <code>testIdsInDebugBuilds = true</code> (default), Development Builds continue serving test ads while non-development Release builds serve live ads.</li>
-        <li><strong>app-ads.txt</strong> Publish your <code>app-ads.txt</code> file at the root of the developer website listed on your store page.</li>
+        <li><strong>Create</strong> your app and 3 ad units (Banner, Interstitial, Rewarded) per platform in your AdMob account.</li>
+        <li><strong>App ID</strong> in Assets &rarr; Google Mobile Ads &rarr; Settings.</li>
+        <li><strong>Unit IDs</strong> in the AdMob group of <code>HippoJumpingConfig.asset</code>.</li>
+        <li><strong>Test</strong> on a device with <code>useTestIds = true</code>. Never click your own live ads.</li>
+        <li><strong>Release</strong> set <code>useTestIds = false</code>. With <code>testIdsInDebugBuilds = true</code> (default) Development builds keep showing test ads, so only release builds show live ads.</li>
+        <li><strong>app-ads.txt</strong> publish it on the developer website listed in your store page.</li>
       </ol>
-      <p>Other placeholders to replace: <code>removeAdsProductId</code> (<code>remove_ads</code>), <code>privacyPolicyUrl</code> (<code>https://your-website.com/privacy-policy.html</code>), <code>moreGamesUrl</code>, Package Name / Bundle ID (<code>com.yourcompany.hippojump</code>) in <em>Project Settings &rarr; Player</em>, and Play Games IDs (<a href="#social">section 16</a>).</p>
+      <p>Other fields to replace: <code>removeAdsProductId</code> (<code>remove_ads</code>), <code>privacyPolicyUrl</code> (<code>https://your-website.com/privacy-policy.html</code>), <code>moreGamesUrl</code>, <code>facebookUrl</code> (empty = button hidden), the application identifier <code>com.yourstudio.hippojumping</code> and the Play Games IDs (section 16).</p>
     </section>
 
     <section id="ad-policy">
       <h2>14. Ad Rules at Runtime (plain language)</h2>
-      <p>All ad decisions are handled by two classes: <code>AdManager</code> (<code>Scripts/Managers/AdManager.cs</code>) and <code>AdPolicy</code> (<code>Scripts/Core/AdPolicy.cs</code>). Tunable parameters live in <code>DefaultGameConfig.asset</code> &rarr; AdMob.</p>
+      <p>All ad decisions are made in two files: <span class="path">Scripts/Gameplay/Ads/AdManager.cs</span> (what to show) and <span class="path">Scripts/Core/AdPolicy.cs</span> (when an interstitial is allowed). The values are in GameConfig &rarr; AdMob.</p>
       <h3>Which ads exist and where</h3>
       <table>
-        <thead><tr><th>Format</th><th>Where it appears</th><th>After "Remove Ads"</th></tr></thead>
-        <tbody>
-          <tr><td>Banner</td><td>Bottom of menu screens, inside the screen safe area. Hidden immediately when gameplay starts.</td><td><span class="tag off">OFF</span> hidden immediately, never requested again</td></tr>
-          <tr><td>Interstitial</td><td>Only when leaving a finished level (tapping Next, Retry or Home on the win / lose popup), and only when all three gates below allow it.</td><td><span class="tag off">OFF</span> never shown</td></tr>
-          <tr><td>Rewarded</td><td>Only when the player taps an opt-in button: Continue, x2 level coins, +coins in the Shop, Claim x2 daily.</td><td><span class="tag on">ON</span> kept, because the player explicitly chooses to watch for a reward</td></tr>
-        </tbody>
+        <tr><th>Format</th><th>Where it appears</th><th>After &ldquo;Remove Ads&rdquo;</th></tr>
+        <tr><td>Banner</td><td>Bottom of menu screens, inside the safe area; the UI reserves its space so it never covers buttons. Hidden as soon as a level starts.</td><td><span class="tag off">OFF</span> hidden immediately</td></tr>
+        <tr><td>Interstitial</td><td>Only when the player leaves a finished level (Next, Retry or Home on the win / lose panel), and only if the rules below allow it.</td><td><span class="tag off">OFF</span> never shown</td></tr>
+        <tr><td>Rewarded</td><td>Only when the player taps an opt-in button: Continue, x2 level coins, +coins in the Shop, Claim x2 daily.</td><td><span class="tag on">ON</span> kept, because the player chooses to watch them</td></tr>
       </table>
-      <p>The purchase is persisted in <code>save.json</code> (<code>ads.removed</code>), survives Settings &rarr; Erase Data, and is restored from Google Play / App Store on reinstall. To hide rewarded buttons after Remove Ads as well, check <code>AdManager.Instance.IsAdsRemoved</code> before showing them.</p>
       <h3>How the interstitial rules interact</h3>
-      <p>Whenever a level finishes, three gates are evaluated <strong>in order</strong>. An interstitial displays only if <em>all three</em> pass <em>and</em> an ad is already loaded:</p>
       <ol class="steps">
-        <li><strong>Frequency (every N levels)</strong> <code>interstitialEveryNLevels</code> = 3. A persistent counter (<code>levelsSinceInterstitial</code>) increments by 1 on every finished level (win or loss). Below N: no ad.</li>
-        <li><strong>Grace period</strong> <code>interstitialGraceSeconds</code> = 60. No interstitial during the first 60 seconds after app launch.</li>
-        <li><strong>Cooldown</strong> <code>interstitialCooldownSeconds</code> = 90. Minimum 90 seconds between two interstitials regardless of how fast levels finish.</li>
+        <li><strong>Frequency</strong> <code>interstitialEveryNLevels = 3</code>. A saved counter goes up on every finished level, win or loss. Below N: no ad.</li>
+        <li><strong>Grace period</strong> <code>interstitialGraceSeconds = 60</code>. No interstitial during the first 60 s after the app starts.</li>
+        <li><strong>Cooldown</strong> <code>interstitialCooldownSeconds = 90</code>. At least 90 s between two interstitials.</li>
       </ol>
-      <p>When an interstitial shows, the counter resets to 0. If a gate blocks it (or no ad is cached yet), the counter retains its value so the ad simply triggers on the next finished level that passes all gates.</p>
+      <p>When an interstitial is shown the counter goes back to 0. When a gate blocks it (or no ad is loaded yet), the counter keeps its value, so the ad moves to the next finished level that passes all gates: at most one interstitial per N levels and per cooldown, never in the first seconds of a session, never during gameplay.</p>
       <table>
-        <thead><tr><th>Example (defaults)</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td>App launched, levels finish at 20 s, 35 s, 50 s</td><td>Counter reaches 3 at 50 s, but grace (60 s) blocks it &rarr; no ad.</td></tr>
-          <tr><td>4th level finishes at 70 s</td><td>Counter 4 &ge; 3, grace passed, no prior ad &rarr; <strong>interstitial</strong>, counter = 0.</td></tr>
-          <tr><td>Next 3 levels finish at 100 s, 120 s, 140 s</td><td>Counter 3, but only 70 s since last ad (&lt; 90) &rarr; no ad.</td></tr>
-          <tr><td>Next level finishes at 170 s</td><td>Counter 4, 100 s since last ad &rarr; <strong>interstitial</strong>.</td></tr>
-        </tbody>
+        <tr><th>Example (defaults)</th><th>Result</th></tr>
+        <tr><td>App opened, levels end at 20 s, 35 s, 50 s</td><td>Counter reaches 3 at 50 s, but grace (60 s) blocks it &rarr; no ad.</td></tr>
+        <tr><td>4th level ends at 70 s</td><td>Counter 4 &ge; 3, grace passed &rarr; interstitial, counter = 0.</td></tr>
+        <tr><td>Next 3 levels end at 100 s, 120 s, 140 s</td><td>Counter 3, only 70 s since the last ad (&lt; 90) &rarr; no ad.</td></tr>
+        <tr><td>Next level ends at 170 s</td><td>Counter 4, 100 s since the last ad &rarr; interstitial.</td></tr>
       </table>
-      <h3>Hard frequency cap &amp; safe tuning</h3>
-      <p>For an absolute hourly/daily cap on top of the in-app cooldown, configure <em>Frequency capping</em> on your interstitial ad unit inside the AdMob console (Ad unit &rarr; Advanced settings).</p>
+      <h3>Tuning safely</h3>
       <table>
-        <thead><tr><th>Field</th><th>Default</th><th>Suggested range</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td><code>interstitialEveryNLevels</code></td><td>3</td><td>2 &ndash; 5</td><td>1 shows an ad after every single level, which hurts retention.</td></tr>
-          <tr><td><code>interstitialCooldownSeconds</code></td><td>90</td><td>60 &ndash; 180</td><td>Protects players clearing short levels rapidly.</td></tr>
-          <tr><td><code>interstitialGraceSeconds</code></td><td>60</td><td>30 &ndash; 120</td><td>Prevents an ad immediately after launching the app.</td></tr>
-        </tbody>
+        <tr><th>Field</th><th>Default</th><th>Suggested range</th></tr>
+        <tr><td><code>interstitialEveryNLevels</code></td><td>3</td><td>2 &ndash; 5</td></tr>
+        <tr><td><code>interstitialCooldownSeconds</code></td><td>90</td><td>60 &ndash; 180</td></tr>
+        <tr><td><code>interstitialGraceSeconds</code></td><td>60</td><td>30 &ndash; 120</td></tr>
       </table>
-      <p>Always comply with current <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob program policies</a>: show interstitials only at natural transitions, never place banners over gameplay or buttons, and keep rewarded ads strictly opt-in.</p>
+      <p>Show interstitials only at natural breaks, never place a banner over gameplay or buttons, and keep rewarded ads opt-in with the reward clearly stated. Always read the current AdMob program policies for your app. For an absolute cap, also set <em>Frequency capping</em> on the ad unit in the AdMob console.</p>
       <h3>Consent (GDPR / US states) and audience</h3>
       <ul>
-        <li><code>requestConsentOnStart = true</code>: Google UMP runs <em>before</em> the Mobile Ads SDK initializes. The consent dialog appears only in regulated regions and only after you publish a message in AdMob &rarr; Privacy &amp; messaging.</li>
-        <li>Settings displays an <strong>Ad privacy choices</strong> button automatically whenever UMP indicates privacy options are required.</li>
-        <li><code>adsChildDirected</code> (COPPA tag, default <code>false</code>) and <code>adsMaxContentRating</code> (<code>"G"</code>, <code>"PG"</code>, <code>"T"</code>, <code>"MA"</code>; default <code>"PG"</code>) must match your store age rating declaration.</li>
+        <li><code>requestConsentOnStart = true</code>: Google UMP runs before any ad request (<code>AdManager.RequestUmpConsent</code>). The form is shown only where required and only if you published a message in AdMob &rarr; Privacy &amp; messaging. The game is never blocked.</li>
+        <li>Settings shows an <strong>Ad privacy choices</strong> button when UMP reports it is required.</li>
+        <li><code>adsChildDirected</code> (COPPA tag, default false) and <code>adsMaxContentRating</code> (&ldquo;G&rdquo;, &ldquo;PG&rdquo;, &ldquo;T&rdquo;, &ldquo;MA&rdquo;; default &ldquo;PG&rdquo;) must match your real audience and store declaration. On iOS also configure App Tracking Transparency (section 18).</li>
       </ul>
     </section>
 
     <section id="iap">
       <h2>15. Remove Ads In-App Purchase</h2>
-      <p>API (<code>PurchaseManager.Instance</code>): <code>Buy(productId)</code>, <code>Restore()</code>, <code>Owns(productId)</code>; events <code>EventBus.OnPurchaseCompleted</code>, <code>EventBus.OnPurchaseFailed</code>, <code>EventBus.OnPurchasesRestored</code>. On success, <code>ProfileManager.Instance.SetAdsRemoved(true)</code> is called automatically.</p>
+      <p>API (<code>GameRoot.Instance.Purchases</code>): <code>Buy(productId)</code>, <code>Restore()</code>, <code>Owns(productId)</code>; events <code>PurchaseCompleted</code>, <code>PurchaseFailed</code>, <code>PurchasesRestored</code>. On success the purchase calls <code>Profile.SetAdsRemoved(true)</code>, which raises <code>Events.AdsRemovedChanged</code>.</p>
       <table>
-        <thead><tr><th>Platform</th><th>Behaviour</th></tr></thead>
-        <tbody>
-          <tr><td>Unity Editor / Desktop / WebGL</td><td>Simulated: purchasing always succeeds immediately for testing.</td></tr>
-          <tr><td>Android (with <code>com.unity.purchasing</code>)</td><td>Google Play Billing via Unity IAP: initialize &rarr; fetch localized price &rarr; purchase &rarr; confirm pending purchase &rarr; grant. Pending cash transactions grant only upon completion.</td></tr>
-          <tr><td>iOS (with <code>com.unity.purchasing</code>)</td><td>Apple StoreKit via Unity IAP: same unified C# flow, plus explicit <em>Restore Purchases</em> button in the Shop as required by App Store guidelines.</td></tr>
-          <tr><td>Device build without Unity IAP</td><td>Development Build: simulated. Release build: fails cleanly with <code>billing_unavailable</code> (never granted for free).</td></tr>
-        </tbody>
+        <tr><th>Platform</th><th>Behaviour</th></tr>
+        <tr><td>Editor / desktop / WebGL</td><td>Simulated: buying always succeeds (for testing).</td></tr>
+        <tr><td>Android / iOS with Unity IAP 4.x</td><td>Real store: initialize &rarr; query product &rarr; purchase &rarr; grant. Owned purchases are restored on start, and a <em>Restore purchases</em> button is shown (required by Apple).</td></tr>
+        <tr><td>Device build without Unity IAP</td><td>Development build: simulated. Release build: the purchase fails (never granted for free).</td></tr>
       </table>
-      <h3>Google Play setup</h3>
       <ol class="steps">
-        <li><strong>Package</strong> Install <code>com.unity.purchasing</code> via Package Manager and enable <code>HIPPO_IAP</code> (<a href="#sdks">section 12</a>).</li>
-        <li><strong>Product</strong> In Google Play Console &rarr; your app &rarr; Monetize &rarr; Products &rarr; In-app products, create a product with ID <code>remove_ads</code> (or match <code>removeAdsProductId</code> in GameConfig) and activate it.</li>
-        <li><strong>Testing track</strong> Upload a signed <code>.aab</code> to Internal Testing and install it via Google Play using a license tester account.</li>
-        <li><strong>Localized price</strong> The Shop button automatically displays <code>product.metadata.localizedPriceString</code> from the store, falling back to <code>removeAdsPriceLabel</code> offline.</li>
+        <li><strong>Product</strong> Create a <strong>non-consumable</strong> product with ID <code>remove_ads</code> in Google Play Console (Monetize &rarr; Products) and/or App Store Connect (In-App Purchases), or change <code>removeAdsProductId</code> to your ID.</li>
+        <li><strong>Test build</strong> Google Play products can only be bought from a build uploaded to a testing track and installed by a license tester; on iOS use a Sandbox account.</li>
+        <li><strong>Price label</strong> The button shows the localized store price; <code>removeAdsPriceLabel</code> is only the fallback text.</li>
       </ol>
     </section>
 
     <section id="social">
       <h2>16. Google Play Games (Android, optional)</h2>
-      <p>Disabled by default (<code>playGamesEnabled = false</code>). All IDs ship as placeholders: <code>playGamesAppId = "YOUR_PLAY_GAMES_APP_ID"</code>, <code>playGamesLeaderboardId = "YOUR_LEADERBOARD_ID"</code> and 30 <code>playGamesAchievementIds</code> (<code>"YOUR_ACHIEVEMENT_ID_01"</code> &hellip;). Entries starting with <code>YOUR_</code> are safely ignored at runtime.</p>
+      <p>Disabled by default (<code>playGamesEnabled = false</code>). All IDs ship as placeholders: <code>playGamesAppId = "YOUR_PLAY_GAMES_APP_ID"</code>, <code>playGamesLeaderboardId = "YOUR_LEADERBOARD_ID"</code> and 30 <code>playGamesAchievementIds</code> (<code>"YOUR_ACHIEVEMENT_ID_01"</code> &hellip;). Any ID that still starts with <code>YOUR_</code> keeps the service off.</p>
       <ol class="steps">
-        <li><strong>Play Console</strong> Create the Play Games Services project, link your Android app, and register OAuth 2.0 credentials with the SHA-1 fingerprints of every signing key (debug keystore, upload keystore, and Google Play App Signing key).</li>
-        <li><strong>Leaderboard</strong> Create 1 integer leaderboard ("larger is better") for total stars earned.</li>
-        <li><strong>Achievements</strong> Create 30 <em>standard</em> (non-incremental) achievements in exact in-game order: 1&ndash;10 star goals, 11&ndash;20 coin goals, 21&ndash;30 level goals.</li>
-        <li><strong>Unity Setup</strong> After importing the Play Games plugin, open <em>Window &rarr; Google Play Games &rarr; Setup &rarr; Android Setup</em>, paste the XML resource from Play Console and click <strong>Setup</strong>.</li>
-        <li><strong>GameConfig</strong> Set <code>playGamesEnabled = true</code>, paste <code>playGamesAppId</code>, <code>playGamesLeaderboardId</code> and the 30 achievement IDs in <code>DefaultGameConfig.asset</code>.</li>
-        <li><strong>Testers</strong> Add your Google accounts to the Play Games testers list while the project is unpublished.</li>
+        <li><strong>Play Console</strong> Create the Play Games Services project, link your app and the OAuth credentials (SHA-1 of every signing key you use: debug, upload key and Play App Signing key).</li>
+        <li><strong>Leaderboard</strong> Create 1 leaderboard: integer, &ldquo;larger is better&rdquo;. The game submits the player's total stars.</li>
+        <li><strong>Achievements</strong> Create 30 standard (not incremental) achievements in the in-game order: 1&ndash;10 stars, 11&ndash;20 coins, 21&ndash;30 levels.</li>
+        <li><strong>Plugin</strong> Import the Google Play Games plugin, paste your resources in <em>Window &rarr; Google Play Games &rarr; Setup &rarr; Android Setup</em>, and add the define <code>HIPPO_PLAY_GAMES</code> for Android.</li>
+        <li><strong>GameConfig</strong> Set <code>playGamesEnabled = true</code>, <code>playGamesAppId</code>, <code>playGamesLeaderboardId</code> and the 30 achievement IDs in the same order.</li>
+        <li><strong>Testers</strong> While the Play Games project is unpublished, add your Google accounts as testers.</li>
       </ol>
-      <p><code>SocialManager.Instance</code>: <code>SignIn()</code>, <code>ShowLeaderboard()</code>, <code>ShowAchievements()</code>, <code>SyncProgress()</code> (submits total stars and unlocks reached achievements automatically after wins, coin updates and claims).</p>
+      <p>The main menu then shows <em>Leaderboard</em> and <em>Play Games</em>, and the win / lose panels a <em>Leaderboard</em> button. <code>SocialService</code>: <code>SignIn()</code>, <code>ShowLeaderboard()</code>, <code>ShowAchievements()</code>, <code>SyncProgress()</code> (runs automatically after wins and claims), event <code>SignedInChanged</code>.</p>
     </section>
 
-    <section id="export-android">
-      <h2>17. Export: Android (step by step)</h2>
+    <section id="build-android">
+      <h2>17. Build: Android (step by step)</h2>
       <ol class="steps">
-        <li><strong>Modules</strong> In Unity Hub, ensure your Unity 6 installation includes <strong>Android Build Support</strong> (Android SDK, NDK, and OpenJDK 17).</li>
-        <li><strong>Dependencies</strong> Import Google Mobile Ads and Unity IAP (<a href="#sdks">section 12</a>), then run <em>Assets &rarr; External Dependency Manager &rarr; Android Resolver &rarr; Force Resolve</em> so Gradle resolves all <code>.aar</code> libraries cleanly.</li>
-        <li><strong>Player Settings</strong> Open <em>Project Settings &rarr; Player &rarr; Android</em>:
-          <ul>
-            <li>Set <em>Package Name</em> (replace <code>com.yourcompany.hippojump</code>), <em>Version</em> and <em>Bundle Version Code</em> (increment on every upload).</li>
-            <li><em>Other Settings</em>: Scripting Backend = <strong>IL2CPP</strong>, Target Architectures = <strong>ARM64</strong> (and ARMv7 if needed), Minimum API Level = <strong>Android 6.0 (API 23)</strong>, Target API Level = <strong>Automatic (highest installed / API 35+)</strong>.</li>
-          </ul>
-        </li>
-        <li><strong>Keystore</strong> <strong>No keystore or password is included.</strong> Open <em>Publishing Settings &rarr; Keystore Manager</em>, create a new release keystore outside the <code>Project/</code> folder, and enter your keystore &amp; key alias passwords.</li>
-        <li><strong>IDs</strong> Configure AdMob (<a href="#admob-ids">section 13</a>), Remove Ads product (<a href="#iap">section 15</a>), Play Games (<a href="#social">section 16</a>), and <code>privacyPolicyUrl</code>.</li>
-        <li><strong>Test APK</strong> In <em>File &rarr; Build Profiles &rarr; Android</em>, check <em>Development Build</em>, build a debug <code>.apk</code>, install on a device and verify test ads, UMP consent, Remove Ads purchase and Restore Purchases.</li>
-        <li><strong>Release AAB</strong> Set <code>useTestIds = false</code> in <code>DefaultGameConfig.asset</code>, uncheck <em>Development Build</em>, check <strong>Build App Bundle (Google Play)</strong>, and upload the resulting <code>.aab</code> to Google Play Console.</li>
-      </ol>
-      <p>The same checklist in plain text is in <code>Project/STORE_SETUP.md</code>.</p>
-    </section>
-
-    <section id="export-ios">
-      <h2>18. Export: iOS + StoreKit In-App Purchase (step by step)</h2>
-      <div class="callout">
-        <strong>What you need</strong>
-        A Mac with Xcode 15+ (iOS deployment target 15.0+), an Apple Developer Program membership, Unity 6 iOS Build Support, CocoaPods installed on macOS, and a physical iPhone/iPad for testing (StoreKit and AdMob do not work reliably in the Xcode Simulator).
-      </div>
-
-      <h3>Part A &mdash; AdMob on iOS</h3>
-      <ol class="steps">
-        <li><strong>App ID</strong> Open <em>Assets &rarr; Google Mobile Ads &rarr; Settings</em> and enter your iOS AdMob App ID. EDM4U writes <code>GADApplicationIdentifier</code> and Google's <code>SKAdNetworkItems</code> into <code>Info.plist</code> during the Xcode build.</li>
-        <li><strong>Unit IDs</strong> Enter <code>admobBannerIos</code>, <code>admobInterstitialIos</code>, and <code>admobRewardedIos</code> in <code>DefaultGameConfig.asset</code>.</li>
-        <li><strong>Privacy (ATT)</strong> To serve personalized ads on iOS, configure an <em>IDFA explainer</em> message in AdMob &rarr; Privacy &amp; messaging (displayed by UMP prior to the system ATT prompt) and set <code>NSUserTrackingUsageDescription</code> in <em>Project Settings &rarr; Player &rarr; iOS</em> (or directly in Xcode's <code>Info.plist</code>).</li>
-      </ol>
-
-      <h3>Part B &mdash; Unity IAP &amp; App Store Connect</h3>
-      <p>Unity's official <strong>In-App Purchasing (<code>com.unity.purchasing</code>)</strong> package supports Apple StoreKit natively out of the box with zero extra C# code:</p>
-      <ol class="steps">
-        <li><strong>Install package</strong> Ensure <code>com.unity.purchasing</code> is installed and <code>HIPPO_IAP</code> is enabled (<a href="#sdks">section 12</a>).</li>
-        <li><strong>App Store Connect</strong> Create your app matching your Bundle Identifier, complete the <em>Paid Apps</em> agreement in Business settings, then go to <em>Monetization &rarr; In-App Purchases &rarr; +</em>: choose <strong>Non-Consumable</strong>, Product ID <code>remove_ads</code> (matching <code>removeAdsProductId</code>), price tier, display name, and a review screenshot.</li>
-        <li><strong>Restore button</strong> Apple requires a visible <em>Restore Purchases</em> button for non-consumables &mdash; already built into the Shop screen and wired to <code>PurchaseManager.Instance.Restore()</code>.</li>
-      </ol>
-
-      <h3>Part C &mdash; Xcode export and device testing</h3>
-      <ol class="steps">
-        <li><strong>Build Profile</strong> Switch to <em>File &rarr; Build Profiles &rarr; iOS</em>. In <em>Project Settings &rarr; Player &rarr; iOS</em> set Bundle Identifier, Version, Build number, Target Minimum iOS Version (<code>15.0</code>), and App Icons.</li>
-        <li><strong>Export Xcode project</strong> Click <strong>Build</strong> and choose an output folder <em>outside</em> <code>Project/</code>.</li>
-        <li><strong>Open <code>.xcworkspace</code></strong> Always open <strong><code>Unity-iPhone.xcworkspace</code></strong> (not <code>.xcodeproj</code>) so CocoaPods dependencies (Google Mobile Ads SDK) are linked.</li>
-        <li><strong>Signing &amp; Capabilities</strong> In Xcode select the <em>Unity-iPhone</em> target &rarr; <em>Signing &amp; Capabilities</em>: select your Apple Developer Team, then click <em>+ Capability &rarr; In-App Purchase</em>.</li>
-        <li><strong>Sandbox testing</strong> Create a Sandbox Apple ID in App Store Connect &rarr; Users and Access &rarr; Sandbox, sign in on your test device (<em>Settings &rarr; App Store &rarr; Sandbox Account</em>), and run from Xcode.</li>
-        <li><strong>Release</strong> Set <code>useTestIds = false</code>, rebuild, run <em>Product &rarr; Archive</em> in Xcode and submit via App Store Connect.</li>
+        <li><strong>Module</strong> Install <em>Android Build Support</em> (with OpenJDK and SDK/NDK) for your Unity version in Unity Hub, then File &rarr; Build Profiles &rarr; Android &rarr; Switch Platform.</li>
+        <li><strong>Player Settings</strong> Company Name, Product Name, Icon (<code>Art/Icon/app_icon.png</code> or yours), Package Name (placeholder <code>com.yourstudio.hippojumping</code>; it cannot change after the first upload), Version and Bundle Version Code (increase on every upload). Scripting Backend <strong>IL2CPP</strong> and Target Architectures <strong>ARM64</strong> (required by Google Play). Target API level: the one currently required by Google Play.</li>
+        <li><strong>Keystore</strong> No keystore is included. Player Settings &rarr; Publishing Settings &rarr; Keystore Manager &rarr; create a new keystore and keep it (and its passwords) outside the project.</li>
+        <li><strong>IDs</strong> AdMob (section 13), Remove Ads product (section 15), Play Games (section 16), privacy policy URL.</li>
+        <li><strong>Test</strong> Build a Development APK, install it and check: test ads load, consent flow, Remove Ads purchase (from a testing track), Restore purchases.</li>
+        <li><strong>Release</strong> <code>useTestIds = false</code>, enable <em>Build App Bundle (Google Play)</em>, build the AAB and upload it to Google Play Console.</li>
       </ol>
     </section>
 
-    <section id="export-web">
-      <h2>19. Export: WebGL</h2>
-      <p>Switch to <em>File &rarr; Build Profiles &rarr; Web</em> and build to an external folder (e.g. <code>Builds/WebGL/</code>). Ads, purchases and Play Games automatically run in safe mock mode, making the WebGL build ideal for a browser playable demo. In <em>Player Settings &rarr; Web &rarr; Publishing Settings</em>, set <em>Compression Format</em> to <strong>Gzip</strong> (or <strong>Disabled</strong> if your static host does not serve <code>Content-Encoding</code> headers) and leave <em>Decompression Fallback</em> checked.</p>
+    <section id="build-ios">
+      <h2>18. Build: iOS (step by step)</h2>
+      <div class="callout"><strong>What you need</strong> A Mac with Xcode, an Apple Developer Program membership, the iOS Build Support module and a real iPhone / iPad for testing ads and purchases.</div>
+      <ol class="steps">
+        <li><strong>Switch platform</strong> File &rarr; Build Profiles &rarr; iOS &rarr; Switch Platform. Set Bundle Identifier, Version, Build and Signing Team ID in Player Settings.</li>
+        <li><strong>AdMob</strong> iOS App ID in Assets &rarr; Google Mobile Ads &rarr; Settings; <code>admobBannerIos</code>, <code>admobInterstitialIos</code>, <code>admobRewardedIos</code> in GameConfig. The plugin's iOS dependencies are installed with CocoaPods by the External Dependency Manager when you build.</li>
+        <li><strong>Privacy (ATT)</strong> For personalised ads create an IDFA explainer message in AdMob &rarr; Privacy &amp; messaging and add <code>NSUserTrackingUsageDescription</code> (Google Mobile Ads settings or Xcode). Without it ads are served non-personalised. Also add Google's current SKAdNetwork identifiers.</li>
+        <li><strong>Purchases</strong> With Unity IAP installed the App Store works out of the box. Create the non-consumable <code>remove_ads</code> in App Store Connect and accept the Paid Apps agreement.</li>
+        <li><strong>Build</strong> Build to a folder, open the generated <code>.xcworkspace</code> in Xcode, run on a device, then Product &rarr; Archive to upload.</li>
+      </ol>
+    </section>
+
+    <section id="build-webgl">
+      <h2>19. Build: WebGL &amp; Desktop</h2>
+      <p>Switch to <em>Web</em> (or Windows / macOS / Linux) in Build Profiles and build. Ads and purchases use the mock providers on these platforms (a &ldquo;TEST AD&rdquo; overlay and simulated purchases); set <code>enableAds = false</code> and <code>iapEnabled = false</code> for a clean web or desktop release. Progress is saved in <code>PlayerPrefs</code> (browser storage on Web).</p>
     </section>
 
     <section id="troubleshooting">
       <h2>20. Troubleshooting</h2>
-      <h3>20.1 AdMob, EDM4U &amp; consent (UMP)</h3>
-      <div class="faq-item">
-        <h4>The consent form never appears</h4>
-        <ul>
-          <li>Expected outside regulated regions (EEA, UK, Switzerland, applicable US states) and inside the Unity Editor / WebGL (mock provider).</li>
-          <li>Ensure you published a GDPR (and/or US states) message in AdMob &rarr; Privacy &amp; messaging for this app.</li>
-          <li>To test from any location, temporarily force EEA geography inside <code>AdMobProvider.cs</code> &rarr; <code>RequestConsent()</code>:
-<pre><code>// TEMPORARY &mdash; remove before release
-var debugSettings = new ConsentDebugSettings
-{
-    DebugGeography = DebugGeography.EEA,
-    TestDeviceHashedIds = new List&lt;string&gt; { "YOUR_HASHED_DEVICE_ID" } // printed in Logcat / Xcode console
-};
-requestParameters.ConsentDebugSettings = debugSettings;</code></pre></li>
-        </ul>
-      </div>
-      <div class="faq-item">
-        <h4>The form appeared once and I want to test it again</h4>
-        <p>UMP caches consent per installation. Reinstall the app or call <code>ConsentInformation.Reset()</code> once in a Development Build before <code>AdManager</code> initializes.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Only test ads appear after entering real Unit IDs</h4>
-        <p>Verify <code>useTestIds = false</code> in <code>DefaultGameConfig.asset</code> and uncheck <strong>Development Build</strong> in Build Profiles (when <code>testIdsInDebugBuilds = true</code>, Development Builds always use test IDs). New AdMob units can also take a few hours to begin serving.</p>
-      </div>
-      <div class="faq-item">
-        <h4>App crashes on launch after importing AdMob</h4>
-        <p>The App ID in <em>Assets &rarr; Google Mobile Ads &rarr; Settings</em> is missing or uses a unit ID (<code>/</code>) instead of an App ID (<code>~</code>, e.g. <code>ca-app-pub-1234567890123456~1234567890</code>).</p>
-      </div>
-
-      <h3>20.2 Daily reward edge cases</h3>
-      <div class="faq-item">
-        <h4>"Please check your device clock" and the bonus is locked</h4>
-        <p>The clock-tamper guard (<code>Scripts/Core/DailyReward.cs</code>) blocks claims when device UTC time is more than 1 hour (<code>ClockToleranceSeconds = 3600</code>) behind the latest timestamp recorded in <code>save.json</code>. For testing with clock changes, reset <code>daily.lastSeenUtc</code> to <code>0</code> in <code>save.json</code>.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Streak reset to Day 1 or passed Day 30</h4>
-        <p>Missing a calendar day resets the streak by design (to allow a 1-day grace, adjust <code>NextStreak()</code> in <code>DailyReward.cs</code>). After Day 30, the streak continues and rewards loop from Day 1.</p>
-      </div>
-
-      <h3>20.3 Google Play Games</h3>
-      <div class="faq-item">
-        <h4>Sign-in fails or Play Games buttons are hidden</h4>
-        <ul>
-          <li>Verify <code>playGamesEnabled = true</code>, <code>HIPPO_PLAY_GAMES</code> is defined, and IDs no longer start with <code>YOUR_</code>.</li>
-          <li>Re-run <em>Window &rarr; Google Play Games &rarr; Setup &rarr; Android Setup</em> with the XML resource from Play Console.</li>
-          <li>Register all SHA-1 signing certificates (debug keystore, upload key, and Google Play App Signing key) in Google Cloud / Play Console OAuth credentials, and add your test accounts under Play Games Testers.</li>
-        </ul>
-      </div>
-      <div class="faq-item">
-        <h4>Achievements do not unlock or unlock out of order</h4>
-        <ul>
-          <li>The 30 IDs in <code>playGamesAchievementIds</code> must match the exact order: 1&ndash;10 stars, 11&ndash;20 coins, 21&ndash;30 levels.</li>
-          <li>Create all 30 achievements as <strong>Standard</strong> (not Incremental) in Play Console.</li>
-        </ul>
-      </div>
-
-      <h3>20.4 Purchases &amp; Unity IAP</h3>
-      <div class="faq-item">
-        <h4>"product_not_found" or "billing_unavailable"</h4>
-        <p>Confirm <code>com.unity.purchasing</code> is installed, <code>HIPPO_IAP</code> is enabled, <code>removeAdsProductId</code> matches the store Product ID exactly, the product is active, and the app was installed from a Play testing track or with an Apple Sandbox account.</p>
-      </div>
-
-      <h3>20.5 Generic Unity 6 build issues</h3>
-      <div class="faq-item">
-        <h4>Android Gradle build fails with duplicate classes or missing <code>.aar</code></h4>
-        <p>Run <em>Assets &rarr; External Dependency Manager &rarr; Android Resolver &rarr; Delete Resolved Libraries</em> followed by <strong>Force Resolve</strong>, and verify Android SDK / JDK paths in <em>Unity &rarr; Settings &rarr; External Tools</em>.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Xcode build fails with "Undefined symbols for architecture arm64"</h4>
-        <p>You opened <code>Unity-iPhone.xcodeproj</code> instead of <code>Unity-iPhone.xcworkspace</code>. Close Xcode and open the <code>.xcworkspace</code> generated by CocoaPods.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Ads do not appear in the Unity Editor or WebGL</h4>
-        <p>Expected: the mock provider displays a "TEST AD" overlay in Editor and WebGL. Test live SDK ads on a physical Android or iOS device.</p>
-      </div>
+      <h3>20.1 Setup &amp; compile</h3>
+      <div class="faq-item"><h4>Texts are missing or pink after import</h4><p>The TextMeshPro Essential Resources were not imported yet. Run <strong>Tools &rarr; Hippo Jumping &rarr; Setup Template</strong> again, or Window &rarr; TextMeshPro &rarr; Import TMP Essential Resources.</p></div>
+      <div class="faq-item"><h4>A scene is empty or the config is missing</h4><p>Run <strong>Tools &rarr; Hippo Jumping &rarr; Setup Template</strong>. It recreates any missing asset, prefab or scene without touching your edits.</p></div>
+      <div class="faq-item"><h4>Compile errors after installing Unity IAP 5.x</h4><p>The template targets In-App Purchasing <strong>4.x</strong> (the IAP code is only compiled for 4.x). With 5.x installed the IAP code is skipped and purchases are simulated in the Editor; install 4.x from the Package Manager (<em>Version History</em>) for real purchases.</p></div>
+      <div class="faq-item"><h4>Errors in GoogleMobileAdsProvider or PlayGamesSocialProvider</h4><p>You added the define without the plugin, or a newer plugin renamed an API. Import the plugin first; otherwise remove the define to go back to the mock provider.</p></div>
+      <h3>20.2 AdMob &amp; consent (UMP)</h3>
+      <div class="faq-item"><h4>The consent form never appears</h4><ul><li>Expected outside regions that require consent (EEA, UK, Switzerland, some US states) and in the Editor (mock provider).</li><li>You must publish a GDPR (and/or US states) message in AdMob &rarr; Privacy &amp; messaging; otherwise UMP reports &ldquo;form not available&rdquo; and the game continues without it.</li><li>To test from anywhere, set <code>ConsentDebugSettings.DebugGeography = DebugGeography.EEA</code> with your test device hashed ID in <code>GoogleMobileAdsProvider</code> (debug builds only, remove before release).</li></ul></div>
+      <div class="faq-item"><h4>Only test ads appear after adding my real IDs</h4><p>Check <code>useTestIds = false</code> and that it is a non-Development build: with <code>testIdsInDebugBuilds = true</code>, Development builds always use test ads. Turn on <code>enableDebugLogs</code>: the line <code>[AdManager] ready with provider '&hellip;' (test ids: true/false)</code> tells you which IDs are active. New ad units can take a few hours to serve.</p></div>
+      <div class="faq-item"><h4>App crashes on launch after adding AdMob</h4><p>The App ID is missing or malformed in Google Mobile Ads &rarr; Settings (it contains <code>~</code>; ad unit IDs contain <code>/</code>).</p></div>
+      <h3>20.3 Daily reward edge cases</h3>
+      <div class="faq-item"><h4>&ldquo;Please check your device clock&rdquo; and the bonus cannot be claimed</h4><p>The clock-tamper guard (<span class="path">Scripts/Core/DailyReward.cs</span>) blocks claims when the device time is more than 1 hour (<code>ClockToleranceSeconds = 3600</code>) earlier than the latest time the game has seen. It unlocks by itself once real time passes that point. When testing with a changed clock, use Tools &rarr; Hippo Jumping &rarr; Reset Player Progress.</p></div>
+      <div class="faq-item"><h4>Streak went back to Day 1 / what happens after Day 30?</h4><p>Missing one calendar day restarts the streak (<code>DailyReward.NextStreak</code>). After Day 30 the rewards cycle back to Day 1; add values to <code>dailyRewards</code> for a longer calendar. The day changes at the device's local midnight.</p></div>
+      <h3>20.4 Google Play Games</h3>
+      <div class="faq-item"><h4>Leaderboard / Play Games buttons do not appear</h4><p><code>playGamesEnabled</code> is false, an ID still starts with <code>YOUR_</code>, or the define <code>HIPPO_PLAY_GAMES</code> / the plugin is missing.</p></div>
+      <div class="faq-item"><h4>Sign-in always fails</h4><p>The SHA-1 of the key that signed the build is not registered in the Play Games credentials, the package name differs from the one linked in Play Console, or your account is not a tester while the project is unpublished.</p></div>
+      <div class="faq-item"><h4>The wrong achievement unlocks</h4><p>The 30 IDs must follow the in-game order (1&ndash;10 stars, 11&ndash;20 coins, 21&ndash;30 levels) and be <em>standard</em>, not incremental, achievements.</p></div>
+      <h3>20.5 Purchases</h3>
+      <div class="faq-item"><h4>Purchase fails on device</h4><p>The product ID differs from <code>removeAdsProductId</code>, the product is not active, the build was not installed from a Play testing track / with a Sandbox account, or Unity IAP 4.x is not installed in a release build.</p></div>
     </section>
 
     <section id="credits">
       <h2>21. Credits &amp; Licenses</h2>
       <table>
-        <thead><tr><th>Component</th><th>Author / Source</th><th>License</th></tr></thead>
-        <tbody>
-          <tr><td>Game art, music, original sounds and mascot</td><td>Game Empire Studio / Harpia Studio Games (author's own assets)</td><td>Included under the Envato Market / Unity Asset Store license of this item</td></tr>
-          <tr><td>UI sound effects and mascot voices</td><td>Procedurally generated by the author</td><td>Included under the license of this item</td></tr>
-          <tr><td>Unity Engine &amp; TextMeshPro (not included)</td><td><a href="https://unity.com" target="_blank" rel="noopener noreferrer">unity.com</a></td><td>Unity Companion License</td></tr>
-          <tr><td>Google Mobile Ads Unity Plugin (not included)</td><td><a href="https://github.com/googleads/googleads-mobile-unity" target="_blank" rel="noopener noreferrer">Google LLC</a></td><td>Apache License 2.0</td></tr>
-          <tr><td>Unity In-App Purchasing (<code>com.unity.purchasing</code>)</td><td>Unity Technologies</td><td>Unity Companion License</td></tr>
-          <tr><td>Google Play Games Plugin for Unity (not included)</td><td><a href="https://github.com/playgameservices/play-games-plugin-for-unity" target="_blank" rel="noopener noreferrer">Google LLC</a></td><td>Apache License 2.0</td></tr>
-          <tr><td>Newtonsoft Json (<code>com.unity.nuget.newtonsoft-json</code>)</td><td>James Newton-King / Unity</td><td>MIT</td></tr>
-        </tbody>
+        <tr><th>Component</th><th>Author / Source</th><th>License</th></tr>
+        <tr><td>Code, gameplay art, music and original sounds</td><td>Game Empire Studio (author's own assets)</td><td>Envato Market license (Regular / Extended)</td></tr>
+        <tr><td>Mascot frames and app icon</td><td>Game Empire Studio, generated with Google Gemini (AI) and edited by the author</td><td>Envato Market license (Regular / Extended)</td></tr>
+        <tr><td>UI sound effects and mascot voices</td><td>Procedurally generated by the author</td><td>Envato Market license (Regular / Extended)</td></tr>
+        <tr><td>TextMeshPro and default font (Liberation Sans)</td><td>Unity Technologies, part of uGUI; not included, imported from your Unity installation</td><td>Unity Companion License / SIL OFL 1.1</td></tr>
+        <tr><td>Google Mobile Ads Unity Plugin (not included, optional)</td><td>Google LLC</td><td>Apache 2.0</td></tr>
+        <tr><td>Google Play Games plugin for Unity (not included, optional)</td><td>Google LLC</td><td>Apache 2.0</td></tr>
+        <tr><td>In-App Purchasing (not included, optional)</td><td>Unity Technologies</td><td>Unity Package Distribution License</td></tr>
       </table>
-      <p>Unity is a trademark of Unity Technologies. Google AdMob, Google Play and Google Play Games are trademarks of Google LLC. App Store and StoreKit are trademarks of Apple Inc.</p>
+      <p>See also <code>Documentation/Third-Party Notices.txt</code>. Google AdMob, Google Play and Google Play Games are trademarks of Google LLC. App Store is a trademark of Apple Inc. Unity is a trademark of Unity Technologies.</p>
     </section>
 
     <section id="support">
       <h2>22. Support &amp; Changelog</h2>
-      <p>Please include your purchase code, Unity version, target platform and the Console / Logcat lines prefixed with <code>[AdManager]</code>, <code>[PurchaseManager]</code> or <code>[SocialManager]</code>: <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a></p>
+      <p>Please include your Envato purchase code, Unity version, target platform and the Console lines that start with <code>[HippoJumping]</code>, <code>[AdManager]</code> or <code>[Purchases]</code>: <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a></p>
       <h3>Changelog</h3>
       <ul>
-        <li><strong>v1.0.0:</strong> Initial Unity 6 LTS (C#) release: full feature parity with Godot 4 Edition (300 levels across 3 modes, star ratings, coin economy, item &amp; skin shop, lucky wheel, 30-day daily bonus, 30 achievements, reactive mascot, policy-safe AdMob + UMP consent, Remove Ads via Unity IAP, optional Google Play Games, EN/ES/PT localization, and EditMode/PlayMode test suites).</li>
+        <li><strong>v1.0.0:</strong> Initial CodeCanyon release (Unity 6000.3 LTS).</li>
       </ul>
+      <p class="toc-note">&copy; 2026 Game Empire Studio. All rights reserved.</p>
     </section>
-
-    <footer>
-      &copy; 2026 Game Empire Studio (Mobile Publishing Label: Harpia Studio Games). All rights reserved.
-    </footer>
   </main>
 </body>
 </html>
