@@ -284,7 +284,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
         <span style="color:#475569;">|</span>
         <a href="index.html" style="color:#38bdf8;text-decoration:none;">All Engines</a>
       </div>
-      <span class="brand-badge">Godot 4 Edition • v1.0.3</span>
+      <span class="brand-badge">Godot 4 Edition • v1.1.0</span>
       <h1>Hippo Jump</h1>
       <p>Godot 4 Arcade Platformer Game Template<br/>by Game Empire Studio</p>
     </div>
@@ -300,6 +300,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
       <li><a href="#config">5. GameConfig &amp; Feature Switches</a></li>
       <li><a href="#reskinning">6. Reskinning Overview</a></li>
       <li><a href="#sprites">7. Swapping Gameplay Sprites (no code)</a></li>
+      <li><a href="#ui-kit">7b. UI Kit, Theme &amp; Game Juice</a></li>
       <li><a href="#localization">8. Languages</a></li>
     </ul>
     <div class="nav-group">For developers</div>
@@ -335,7 +336,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
       <h2>Hippo Jump | Godot 4 Arcade Platformer Game Template</h2>
       <p>A complete portrait 2D vertical jumper for Godot 4: 3 modes &times; 100 levels, star rating, coin economy, item and skin shop, lucky wheel, 30-day daily reward, 30 achievements, reactive mascot, AdMob (banner, interstitial, rewarded) with Google UMP consent, Remove Ads in-app purchase, Google Play Games and English / Spanish / Portuguese localization.</p>
       <div class="meta-row">
-        <span class="meta-pill">Version: v1.0.3</span>
+        <span class="meta-pill">Version: v1.1.0</span>
         <span class="meta-pill">Engine: Godot 4.7.x (GDScript)</span>
         <span class="meta-pill">Targets: Android / iOS / Web</span>
         <span class="meta-pill">AdMob + IAP</span>
@@ -348,9 +349,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
       <p>Thank you for purchasing <strong>Hippo Jump (Godot 4 Edition)</strong> by <strong>Game Empire Studio</strong>. The sample game inside the template is called <em>Hippo Jumping</em>; you are expected to rename and reskin it.</p>
       <p>How the project is organised, in one sentence: <strong>game rules live in plain GDScript classes with no nodes</strong> (<code>scripts/core/</code>), <strong>every tunable value lives in one Inspector resource</strong> (<code>resources/default_config.tres</code>), and <strong>ads, purchases and leaderboards sit behind autoloads with safe mock fallbacks</strong>, so the game runs in the editor with zero setup.</p>
       <div class="callout success">
-        <strong>Live Android Demo (Google Play)</strong>
-        Play the published build: <a href="https://play.google.com/store/apps/details?id=br.com.harpiastudiogames.hippojump" target="_blank" rel="noopener noreferrer">Hippo Jumping on Google Play</a>.<br/>
-        <small><em>Brand note: <b>Game Empire Studio</b> (template publishing brand) and <b>Harpia Studio Games</b> (Google Play publishing label) are owned and operated by the same sole developer and copyright holder.</em></small>
+        <strong>Live HTML5 Demo</strong>
+        Play the Web build of this exact version in your browser: <a href="https://hippojumping.netlify.app" target="_blank" rel="noopener noreferrer">hippojumping.netlify.app</a> (ads and purchases run in safe test mode).
       </div>
       <h3>Requirements</h3>
       <table>
@@ -416,7 +416,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
 │       ├── gameplay/              # player, platforms, thorns, coins, hearts, potion, finish flags
 │       ├── backgrounds/           # 4 theme backgrounds + side-wall scrollers
 │       ├── mascot/                # mascot sheet + mascot_frames.tres
-│       └── ui/                    # logo, title, wheel, stars, padlock
+│       └── ui/                    # cartoon UI kit: 65 ui_*.png sprites (buttons, panels, icons, wheel)
+│   ├── ui/hippo_theme.tres        # the whole UI look: 9-slice styles, fonts, outlines, shadows
+│   └── fonts/                     # Lilita One (OFL) + license
 ├── scenes/
 │   ├── ui/                        # splash, main_menu, level_select, shop, roulette,
 │   │                              # daily_bonus, achievements, settings, mascot
@@ -432,9 +434,13 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
 │   ├── entities/                  # PlatformView, PickupView, PlayerView, SpriteSheets (frame rectangles)
 │   ├── levels/game.gd             # class GameController: gameplay bridge
 │   ├── resources/game_config.gd   # class GameConfig (documented @export groups)
-│   └── ui/                        # UIKit widget factory, ScreenBase, GameHud, MascotController, screens/*
+│   ├── ui/                        # UIKit widget factory, UIBar, ScreenBase, GameHud, MascotController, screens/*
+│   │   └── juice/                 # UIButtonBounce, UIPopupAnimator, FloatingText (reusable)
+│   └── fx/game_fx.gd              # CPUParticles2D effects: coin burst, jump dust, bursts
 ├── addons/                        # AdMob, Google Play Billing, Play Game Services (scripts only, MIT)
-└── tests/                         # test_core.gd (unit), smoke_test.tscn, store_shots.tscn</code></pre>
+├── tests/                         # test_core.gd (unit), smoke_test.tscn, store_shots.tscn
+├── tools/build_hippo_theme.gd     # regenerates assets/ui/hippo_theme.tres from the sprites
+└── UI_Source_SVG/                 # 4 editable vector sources of the UI kit (ignored by Godot)</code></pre>
 
       <h3>Autoloads (global singletons)</h3>
       <table>
@@ -496,7 +502,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
 
     <section id="reskinning">
       <h2>6. Reskinning Overview</h2>
-      <p>Panels and buttons are drawn with native <code>StyleBoxFlat</code> styles (no UI images), so colors, corner radius, shadows and font sizes change from the <em>UI Colors</em> and <em>UI Shape</em> groups of GameConfig.</p>
+      <p>Buttons, panels, cards, HUD bars and icons come from a cartoon UI kit (<code>assets/sprites/ui/ui_*.png</code>) styled by a single Theme, <code>assets/ui/hippo_theme.tres</code>. Font sizes come from the <em>UI Shape</em> group of GameConfig; the <em>UI Colors</em> group decides which pill colour each action uses. Full guide: <a href="#ui-kit">section 7b</a>.</p>
       <table>
         <thead><tr><th>Asset</th><th>Where</th><th>How</th></tr></thead>
         <tbody>
@@ -505,6 +511,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
           <tr><td><strong>Skins</strong></td><td>GameConfig &rarr; Skins</td><td>Add an id, price and tint color to <code>skin_ids</code>, <code>skin_prices</code>, <code>skin_tints</code> (same position in all three), plus a <code>skin_&lt;id&gt;</code> text in each language file.</td></tr>
           <tr><td><strong>Mascot</strong></td><td><code>assets/sprites/mascot/</code></td><td>Assign any <code>SpriteFrames</code> with <code>idle</code>, <code>happy</code>, <code>win</code>, <code>lose</code> animations to <code>mascot_frames</code>.</td></tr>
           <tr><td><strong>Audio</strong></td><td><code>assets/audio/</code></td><td>GameConfig &rarr; Audio: <code>music</code> and the <code>sfx</code> dictionary (click, coin, heart, hit, win, lose, purchase, daily).</td></tr>
+          <tr><td><strong>UI kit</strong></td><td><code>assets/sprites/ui/ui_*.png</code>, <code>UI_Source_SVG/</code></td><td>Replace a PNG keeping its file name, or edit the SVG sources and re-export (<a href="#ui-kit">section 7b</a>).</td></tr>
           <tr><td><strong>Branding</strong></td><td><code>icon.png</code>, <code>assets/sprites/ui/</code></td><td>Replace the app icon, logo and title art with your own.</td></tr>
         </tbody>
       </table>
@@ -575,6 +582,58 @@ footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 2
         <strong>Tip</strong>
         Keep a copy of the original PNGs. If something looks cut or shifted in game, the rectangle numbers do not match the picture: re-measure that frame.
       </div>
+    </section>
+
+    <section id="ui-kit">
+      <h2>7b. UI Kit, Theme &amp; Game Juice</h2>
+      <p>The whole interface is built from <strong>65 hi-res cartoon sprites</strong> and <strong>one Godot Theme</strong>. Screens are created by code through <code>UIKit</code> (<code>scripts/ui/ui_kit.gd</code>), so changing the Theme or a sprite restyles every screen at once.</p>
+      <h3>Files</h3>
+      <table>
+        <thead><tr><th>What</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>Sprites (PNG, transparent)</td><td class="path">assets/sprites/ui/ui_*.png</td></tr>
+          <tr><td>Editable vector sources (Inkscape / Illustrator / Figma)</td><td class="path">UI_Source_SVG/grupo_1 &hellip; grupo_4 .svg</td></tr>
+          <tr><td>Theme (9-slice styles, font, outline, shadow)</td><td class="path">assets/ui/hippo_theme.tres</td></tr>
+          <tr><td>Font: Lilita One (SIL Open Font License)</td><td class="path">assets/fonts/LilitaOne-Regular.ttf, OFL.txt</td></tr>
+          <tr><td>Theme generator (optional)</td><td class="path">tools/build_hippo_theme.gd</td></tr>
+        </tbody>
+      </table>
+      <h3>Theme type variations</h3>
+      <p>Open <code>assets/ui/hippo_theme.tres</code> in the Inspector. Every <code>StyleBoxTexture</code> uses 9-slice margins (<code>texture_margin_*</code>), so buttons and panels stretch without distorting their rounded corners. Buttons have <em>normal</em>, <em>hover</em> (brighter), <em>pressed</em> (darker and shifted 6&nbsp;px down) and <em>disabled</em> states.</p>
+      <table>
+        <thead><tr><th>Variation</th><th>Sprite</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>PillGreen</code> / <code>PillOrange</code> / <code>PillRed</code> / <code>PillBlue</code> / <code>PillGrey</code></td><td>ui_btn_pill_*</td><td>All main buttons (modes, popups, shop, claim)</td></tr>
+          <tr><td><code>RectGreen</code> / <code>RectOrange</code></td><td>ui_btn_rect_*</td><td>Lucky wheel SPIN / Buy spin</td></tr>
+          <tr><td><code>RoundBlue</code></td><td>ui_btn_round_blue_goldring</td><td>Sound and Settings (icon on top)</td></tr>
+          <tr><td><code>TileOrange</code> / <code>TileBlue</code> / <code>TileGrey</code></td><td>ui_tile_level_*</td><td>Level select: cleared / next or buyable / locked</td></tr>
+          <tr><td><code>TileCream</code> / <code>TileToday</code> / <code>TileMilestone</code></td><td>ui_tile_daily_*, ui_tile_level_orange</td><td>Daily bonus days (milestones on days 7, 14, 21 and 30)</td></tr>
+          <tr><td><code>PanelPopup</code></td><td>ui_panel_popup_frame + ui_ribbon_red_curved</td><td>Win, Game Over, Pause, Continue and confirmation popups</td></tr>
+          <tr><td><code>PanelCard</code></td><td>ui_panel_card_wide + ui_card_icon_slot</td><td>Shop and Achievements cards</td></tr>
+          <tr><td><code>CapsuleNavy</code></td><td>ui_capsule_navy_gold</td><td>Coin counter and toasts</td></tr>
+          <tr><td><code>HudBar</code> / <code>BarTrack</code></td><td>ui_hud_top_bar_navy, ui_progress_bar_slim_*</td><td>Gameplay HUD and progress bars</td></tr>
+          <tr><td><code>TitleLabel</code> / <code>DarkLabel</code></td><td>&mdash;</td><td>Gold titles with brown outline / dark text on cream panels</td></tr>
+        </tbody>
+      </table>
+      <p>Labels default to white text with an 8&nbsp;px navy outline (<code>#0D2442</code>) and a soft shadow (offset 0,&nbsp;4). The 9-slice textures are imported with <em>Import &rarr; Process &rarr; Size Limit</em> so their corners match the in-game button height while the source PNGs stay hi-res.</p>
+      <h3>Reskinning the UI</h3>
+      <ol class="steps">
+        <li><strong>Quick swap</strong> Replace any <code>assets/sprites/ui/ui_*.png</code> with your own art using the <strong>same file name</strong> and similar proportions. Godot re-imports it and every screen updates.</li>
+        <li><strong>Edit the vectors</strong> Open the SVGs in <code>UI_Source_SVG/</code> (one sheet per group: buttons &amp; panels, HUD &amp; bars, icons, lucky wheel), change colours or shapes and batch-export the objects as PNG with the same names.</li>
+        <li><strong>Tweak styles</strong> Edit margins, colours, font sizes or outlines directly in <code>hippo_theme.tres</code>, or edit <code>tools/build_hippo_theme.gd</code> and run <code>godot --headless --path . --script res://tools/build_hippo_theme.gd</code> to regenerate it.</li>
+        <li><strong>Change the font</strong> Put your <code>.ttf</code> in <code>assets/fonts/</code> and set it as <em>Default Font</em> of the Theme.</li>
+      </ol>
+      <h3>Game juice (reusable scripts)</h3>
+      <table>
+        <thead><tr><th>Script</th><th>What it does</th><th>How to use</th></tr></thead>
+        <tbody>
+          <tr><td class="path">scripts/ui/juice/ui_button_bounce.gd</td><td>Spring scale on press/release (1.0 &rarr; 0.92 &rarr; 1.06 &rarr; 1.0, <code>TRANS_BACK</code>), pivot centred automatically.</td><td>Add as a child node of any button, or <code>UIButtonBounce.attach(button)</code>. Every UIKit button already has it.</td></tr>
+          <tr><td class="path">scripts/ui/juice/ui_popup_animator.gd</td><td>Dimmer fade-in + panel spring from 0.3 to 1.0; stars/rewards pop in sequence; closing animation.</td><td><code>UIPopupAnimator.play(dim, panel)</code>, <code>UIPopupAnimator.pop_sequence(nodes)</code>, or add the node to a popup scene and assign its exports.</td></tr>
+          <tr><td class="path">scripts/ui/juice/floating_text.gd</td><td>"+1" / "+10" text that pops, rises and fades out.</td><td><code>FloatingText.spawn(parent, "+1", position, color)</code> (works in the HUD and in the game world).</td></tr>
+          <tr><td class="path">scripts/fx/game_fx.gd</td><td>Golden coin burst, jump dust + sparkles, coloured bursts.</td><td><code>GameFX.coin_burst(world, pos)</code>, <code>GameFX.jump_dust(world, feet)</code>. Uses <code>CPUParticles2D</code>, so it looks identical on Android, iOS and WebGL.</td></tr>
+        </tbody>
+      </table>
+      <p>Also included: squash &amp; stretch on every hippo bounce, HUD counters that pop when they change, a lucky wheel built in layers (spinning disk, fixed rim with chasing lights, hub and a pointer that flicks elastically each time a divider passes) and a breathing highlight on the current daily reward.</p>
     </section>
 
     <section id="localization">
@@ -1031,7 +1090,7 @@ func _on_ios_response(response_name: String, data: Dictionary) -&gt; void:
 
     <section id="export-web">
       <h2>19. Export: Web</h2>
-      <p>Preset <em>Web</em> is included (output <code>builds/web/index.html</code>; plugin folders and binaries are excluded). Ads, purchases and Play Games run in safe mock mode, which makes the Web build ideal for a playable demo. Host the exported folder on any static host that serves <code>.wasm</code> files; if your host cannot send cross-origin isolation headers, leave <em>Thread Support</em> off in the preset.</p>
+      <p>Preset <em>Web</em> is included (output <code>builds/web/index.html</code>; plugin folders and binaries are excluded). All particle effects use <code>CPUParticles2D</code>, so they render the same in WebGL. Ads, purchases and Play Games run in safe mock mode, which makes the Web build ideal for a playable demo. Host the exported folder on any static host that serves <code>.wasm</code> files; if your host cannot send cross-origin isolation headers, leave <em>Thread Support</em> off in the preset.</p>
     </section>
 
     <section id="troubleshooting">
@@ -1163,7 +1222,8 @@ func _on_ios_response(response_name: String, data: Dictionary) -&gt; void:
           <tr><td>Game art, music, original sounds and mascot</td><td>Game Empire Studio / Harpia Studio Games (author's own assets)</td><td>Included under the Envato Market license of this item</td></tr>
           <tr><td>UI sound effects and mascot voices</td><td>Procedurally generated by the author</td><td>Included under the Envato Market license of this item</td></tr>
           <tr><td>Godot Engine (not included, required to open the project)</td><td><a href="https://godotengine.org" target="_blank" rel="noopener noreferrer">godotengine.org</a></td><td>MIT</td></tr>
-          <tr><td>Default UI font (bundled with Godot, not included in this package)</td><td>Open Sans, via Godot Engine</td><td>As distributed with Godot</td></tr>
+          <tr><td>UI kit sprites and SVG sources (<code>assets/sprites/ui/ui_*.png</code>, <code>UI_Source_SVG/</code>)</td><td>Game Empire Studio (author's own assets)</td><td>Included under the Envato Market license of this item</td></tr>
+          <tr><td>Lilita One font (<code>assets/fonts/</code>)</td><td>Juan Montoreano, via <a href="https://fonts.google.com/specimen/Lilita+One" target="_blank" rel="noopener noreferrer">Google Fonts</a></td><td>SIL Open Font License 1.1 (<code>assets/fonts/OFL.txt</code>)</td></tr>
           <tr><td>AdMob plugin 5.1.0 (<code>addons/admob</code>)</td><td><a href="https://github.com/poingstudios/godot-admob-plugin" target="_blank" rel="noopener noreferrer">Poing Studios</a></td><td>MIT (<code>addons/admob/LICENSE</code>)</td></tr>
           <tr><td>Google Play Billing plugin 3.3.0 (<code>addons/GodotGooglePlayBilling</code>)</td><td><a href="https://github.com/godot-sdk-integrations/godot-google-play-billing" target="_blank" rel="noopener noreferrer">Godot Engine contributors</a></td><td>MIT (<code>addons/GodotGooglePlayBilling/LICENSE</code>)</td></tr>
           <tr><td>Play Game Services plugin 3.4.0 (<code>addons/GodotPlayGameServices</code>)</td><td><a href="https://github.com/godot-sdk-integrations/godot-play-game-services" target="_blank" rel="noopener noreferrer">Jacob Ib&aacute;&ntilde;ez S&aacute;nchez</a></td><td>MIT (<code>addons/GodotPlayGameServices/LICENSE</code>)</td></tr>
@@ -1178,6 +1238,7 @@ func _on_ios_response(response_name: String, data: Dictionary) -&gt; void:
       <p>Please include your purchase code, Godot version, target platform and the Output / Logcat lines that start with <code>[AdManager]</code>, <code>[Purchases]</code> or <code>[SocialManager]</code>: <a href="mailto:gameempirestudios@gmail.com">gameempirestudios@gmail.com</a></p>
       <h3>Changelog</h3>
       <ul>
+        <li><strong>v1.1.0:</strong> Complete visual upgrade. New cartoon UI kit (65 hi-res sprites + 4 editable SVG sources) applied to every screen through one Theme with 9-slice <code>StyleBoxTexture</code> buttons, tiles, cards and popup frames (normal / hover / pressed / disabled states). New Lilita One font with outline and drop shadow. Game juice: spring bounce on every button, popups that fade and spring open with stars popping in sequence, floating "+1" texts, golden coin bursts, jump dust and squash &amp; stretch, HUD counters that pop, lucky wheel rebuilt in layers with chasing rim lights and an elastic pointer. New HUD (navy top bar, slim progress bar with finish flag, shield power-up button), level tiles with mini stars / price / padlock, daily-bonus milestones with gifts, shop and achievement cards with icon slots. New reusable scripts: <code>UIButtonBounce</code>, <code>UIPopupAnimator</code>, <code>FloatingText</code>, <code>GameFX</code>, <code>UIBar</code>. Documentation: new section 7b.</li>
         <li><strong>v1.0.3:</strong> Documentation expanded: complete iOS export guide with a recommended StoreKit plugin and ready-to-paste Remove Ads wiring; save file layout and migration strategy; plain-language ad rules (Remove Ads effect, cooldown / grace / every-N interaction, frequency capping); beginner sprite-swap guide with before/after example; more GDScript examples (Profile coins, achievements, runtime theme); how to run the tests; template-specific troubleshooting (UMP consent, daily reward edge cases, Play Games IDs); full list of every AdMob ID location.</li>
         <li><strong>v1.0.2:</strong> Clean package (no system files, build artifacts or plugin binaries), single project root, iOS AdMob placeholders, documentation aligned with the code.</li>
         <li><strong>v1.0.0:</strong> Initial release.</li>
